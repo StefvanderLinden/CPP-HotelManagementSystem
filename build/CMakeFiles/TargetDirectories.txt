@@ -1,3 +1,0 @@
-C:/projects/CPP/Molveno-resort/Molveno-resort/build/CMakeFiles/MolvenoResort.dir
-C:/projects/CPP/Molveno-resort/Molveno-resort/build/CMakeFiles/edit_cache.dir
-C:/projects/CPP/Molveno-resort/Molveno-resort/build/CMakeFiles/rebuild_cache.dir

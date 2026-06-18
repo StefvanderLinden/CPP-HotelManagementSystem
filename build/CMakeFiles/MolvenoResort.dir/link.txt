@@ -1,3 +1,0 @@
-C:\tools\winlibs\mingw64\bin\cmake.exe -E rm -f CMakeFiles\MolvenoResort.dir/objects.a
-C:\tools\winlibs\mingw64\bin\ar.exe qc CMakeFiles\MolvenoResort.dir/objects.a @CMakeFiles\MolvenoResort.dir\objects1.rsp
-C:\tools\winlibs\mingw64\bin\g++.exe -g -Wl,--whole-archive CMakeFiles\MolvenoResort.dir/objects.a -Wl,--no-whole-archive -o MolvenoResort.exe -Wl,--out-implib,libMolvenoResort.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\MolvenoResort.dir\linkLibs.rsp

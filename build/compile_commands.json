@@ -1,8 +1,0 @@
-[
-{
-  "directory": "C:/projects/CPP/Molveno-resort/Molveno-resort/build",
-  "command": "C:\\tools\\winlibs\\mingw64\\bin\\g++.exe  @CMakeFiles/MolvenoResort.dir/includes_CXX.rsp -g -std=gnu++20 -o CMakeFiles\\MolvenoResort.dir\\src\\main.cpp.obj -c C:\\projects\\CPP\\Molveno-resort\\Molveno-resort\\src\\main.cpp",
-  "file": "C:/projects/CPP/Molveno-resort/Molveno-resort/src/main.cpp",
-  "output": "CMakeFiles/MolvenoResort.dir/src/main.cpp.obj"
-}
-]
