@@ -16,4 +16,12 @@ file(GLOB_RECURSE SOURCES "src/*.cpp")
 add_executable(${CMAKE_PROJECT_NAME} ${SOURCES})
 
 # include own headers
-target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC include)
+target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC 
+    include
+    external
+)
+
+# Only link ws2_32 and wsock32 if compiling on a Windows environment
+if(WIN32)
+    target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE ws2_32 wsock32)
+endif()
