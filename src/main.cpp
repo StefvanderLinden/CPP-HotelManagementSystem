@@ -6,13 +6,6 @@
 int main() {
     httplib::Server svr;
 
-    svr.Get("/hi", [](const httplib::Request &, httplib::Response &res) {
-        res.set_header("Access-Control-Allow-Origin", "*");
-        
-        res.set_content("Hello World!", "text/plain");
-        std::cout << "got_request";
-    });
-
     // Handle POST requests to /post
     svr.Post("/post", [](const httplib::Request& req, httplib::Response& res) {
         std::cout << "Received body: " << req.body << std::endl;
