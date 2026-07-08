@@ -2,6 +2,7 @@
 #define _WIN32_WINNT 0x0A00  // Windows 8
 #endif
 #include "httplib.h"
+#include "model/hotelroom.h"
 
 int main() {
     httplib::Server svr;
