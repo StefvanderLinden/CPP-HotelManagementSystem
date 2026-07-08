@@ -17,7 +17,7 @@ struct HotelRoom {
     RoomType roomType;
     RoomView roomView;
 
-    std::vector<std::string> bedList;
+    std::vector<BedType> bedList;
 
     std::string comments;
 
