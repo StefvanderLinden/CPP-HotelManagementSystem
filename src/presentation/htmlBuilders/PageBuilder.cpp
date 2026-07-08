@@ -1,12 +1,12 @@
 #include "PageBuilder.h"
 
-PageBuilder &PageBuilder::withBody(std::string text)
+PageBuilder &PageBuilder::withBody(const std::string& text)
 {
     _body = text;
     return *this;
 }
 
-PageBuilder &PageBuilder::withHeader(std::string text)
+PageBuilder &PageBuilder::withHeader(const std::string& text)
 {
     _header = text;
     return *this;
