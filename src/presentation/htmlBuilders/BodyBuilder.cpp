@@ -1,4 +1,4 @@
-#include "bodyBuilder.h"
+#include "presentation/htmlBuilders/BodyBuilder.h"
 
 BodyBuilder &BodyBuilder::addTextWithoutBreak(const std::string& text)
 {
