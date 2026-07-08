@@ -1,5 +1,5 @@
 #include "Guest.h"
-#include "hotelroom.h"
+#include "HotelRoom.h"
 
 #include <chrono>
 
@@ -9,6 +9,7 @@ struct HotelReservation {
     int numberOfGuests;
     bool isPaid;
     bool hasBreakfast;
+    double totalPrice;
 
     PaymentMethod paymentMethod;
 
