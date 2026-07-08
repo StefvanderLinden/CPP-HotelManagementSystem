@@ -3,14 +3,14 @@
 
 struct Guest {
 
-    long ID;
+    long id;
 
     IDType idType;
 
-    std::string FirstName;
-    std::string Surname;
-    std::string MailAddress;
-    std::string HomeAddress;
-    std::string PhoneNum;
+    std::string firstName;
+    std::string surname;
+    std::string mailAddress;
+    std::string homeAddress;
+    std::string phoneNum;
 
 };
