@@ -1,22 +1,39 @@
-#ifndef _WIN32_WINNT
-#define _WIN32_WINNT 0x0A00  // Windows 8
-#endif
+#include <vector>
+
 #include "httplib.h"
+
 #include "model/hotelroom.h"
+#include "business/routes/IRoute.h"
+#include "business/routes/get/HotelMakeReservationPage.h"
+#include "business/routes/get/HotelReservationsPage.h"
+#include "business/routes/get/elements/HotelReservationsTableElement.h"
+#include "business/routes/post/HotelMakeReservationPost.h"
 
 int main() {
+    // make list with all routes
+    std::vector<std::unique_ptr<IRoute>> routes = {};
+    routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
+    routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
+    routes.push_back(std::make_unique<HotelReservationsTableElement>());// /get_element/hotel_reservations_table
+    routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation
+
+    // instantiate http server
     httplib::Server svr;
 
-    // Handle POST requests to /post
-    svr.Post("/post", [](const httplib::Request& req, httplib::Response& res) {
-        std::cout << "Received body: " << req.body << std::endl;
-         
-        // Echo it back as JSON
-        std::string response = "{\"received\":\"" + req.body + "\"}";
-        res.set_content(response, "application/json");
-    });
+    // add routes to server
+    for (const auto& route : routes) {
+        // add correct route based on type
+        switch (route->getRouteType())
+        {
+        case RouteType::GET:
+            svr.Get(route->getPath(), route->getHandler());
+            break;
+        case RouteType::POST:
+            svr.Post(route->getPath(), route->getHandler());
+            break;
+        }
+    }
 
-    svr.set_mount_point("/", "./public");
-
+    // open server on localhost:8080
     svr.listen("0.0.0.0", 8080);
 }
