@@ -1,18 +1,21 @@
+#include <sstream>
+#include <fstream>
 #include "presentation/htmlBuilders/PageBuilder.h"
 
-PageBuilder &PageBuilder::withBody(const std::string& text)
+std::string getStringFromFile(const std::string& fileName) {
+    std::ifstream t(fileName);
+    std::stringstream buffer;
+    buffer << t.rdbuf();
+    return buffer.str();
+}
+
+PageBuilder &PageBuilder::withTemplate(const std::string &fileName)
 {
-    _body = text;
+    _template = getStringFromFile(fileName);
     return *this;
 }
 
-PageBuilder &PageBuilder::withHeader(const std::string& text)
+std::string PageBuilder::build()  
 {
-    _header = text;
-    return *this;
-}
-
-std::string PageBuilder::build()
-{
-    return "<html>" + _header + _body + "</html>";
+    return _template;
 }
