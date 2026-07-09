@@ -14,4 +14,4 @@
 
 | Path | Type | Request body |
 |---|---|---|
-| `/post/hotel/make_reservation` | JSON/FORM object, still have to decide | A reservation that has been submitted from the `/hotel/make_reservation` page |
+| `/post/hotel/make_reservation` | JSON object, still have to decide | A reservation that has been submitted from the `/hotel/make_reservation` page |
