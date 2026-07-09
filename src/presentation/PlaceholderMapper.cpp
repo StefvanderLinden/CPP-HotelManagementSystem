@@ -4,7 +4,7 @@
 
 PlaceholderMapper::PlaceholderMapper(const std::string& filePath)
 {
-
+    // HTML bestand inlezen en dan opslaan in de html string
 }
 
 void PlaceholderMapper::set(const std::string& key,
