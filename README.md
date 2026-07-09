@@ -8,7 +8,7 @@
 | `/hotel/make_reservation` | HTML Page | Page where you can make a new reservation |
 | `/hotel/hotelrooms` | HTML Page | Page where you can see the hotel rooms and their status |
 | `/financial/financials` | HTML Page | Page with the financial dashboard |
-| `/get_element/reservation_table` | HTML Table | Html `<table>` element that is filled in with data of the current reservations |
+| `/get_element/hotel_reservation_table` | HTML Table | Html `<table>` element that is filled in with data of the current hotel reservations |
 
 ## POST (Gebruiker → Server)
 
