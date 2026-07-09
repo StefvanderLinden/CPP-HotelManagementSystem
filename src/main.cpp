@@ -12,10 +12,10 @@
 int main() {
     // make list with all routes
     std::vector<std::unique_ptr<IRoute>> routes = {};
-    routes.push_back(std::make_unique<HotelReservationsPage>());
-    routes.push_back(std::make_unique<HotelMakeReservationPage>());
-    routes.push_back(std::make_unique<HotelReservationsTableElement>());
-    routes.push_back(std::make_unique<HotelMakeReservationPost>());
+    routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
+    routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
+    routes.push_back(std::make_unique<HotelReservationsTableElement>());// /get_element/hotel_reservations_table
+    routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation
 
     // instantiate http server
     httplib::Server svr;
