@@ -3,8 +3,13 @@
 #endif
 #include "httplib.h"
 #include "model/hotelroom.h"
+#include <vector>
 
 int main() {
+    // make list with all routes
+    std::vector<std::unique_ptr<IRoute>> routes = {};
+
+
     httplib::Server svr;
 
     // Handle POST requests to /post
