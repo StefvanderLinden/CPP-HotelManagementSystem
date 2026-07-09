@@ -4,10 +4,8 @@
 
 class PageBuilder{
 public:
-    PageBuilder& withBody(const std::string& text);
-    PageBuilder& withHeader(const std::string& text);
+    PageBuilder& withTemplate(const std::string& fileName);
     std::string build();
 private:
-    std::string _body = "";
-    std::string _header = "";
+    std::string _template{};
 };
