@@ -5,8 +5,5 @@
 
 namespace PlaceholderMapper
 {
-
-
-    std::string render(std::unordered_map<std::string, std::string> placeholders, std::string filePath);
-
+    std::string render(std::unordered_map<std::string, std::string> placeholders, std::string html);
 };

@@ -1,13 +1,11 @@
 #pragma once
 
 #include "util/PlaceholderMapper.h"
-#include "util/FileUtil.h"
 #include <string>
 
 
-std::string PlaceholderMapper::render(std::unordered_map<std::string, std::string> placeholders, std::string filePath)
+std::string PlaceholderMapper::render(std::unordered_map<std::string, std::string> placeholders, std::string html)
 {
-    std::string html = MolvenoUtil::getStringFromFile(filePath);
     for (const auto& [key, value] : placeholders)
     {
         std::string token = "<$" + key + "$>";
