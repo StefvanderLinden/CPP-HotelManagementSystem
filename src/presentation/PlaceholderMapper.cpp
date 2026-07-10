@@ -1,7 +1,6 @@
 #pragma once
 
 #include "presentation/PlaceholderMapper.h"
-#include <string>
 
 
 std::string PlaceholderMapper::render(std::unordered_map<std::string, std::string> placeholders, std::string html)
