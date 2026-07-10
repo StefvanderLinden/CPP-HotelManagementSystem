@@ -1,5 +1,3 @@
-#pragma once
-
 #include "presentation/htmlBuilders/TableBuilder.h"
 
 TableBuilder &TableBuilder::withData(const std::vector<std::vector<std::string>> &data)
