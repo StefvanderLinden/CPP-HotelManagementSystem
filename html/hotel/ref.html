@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Pagina</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="pb-5">
+    <!-- navigatie balk -->
+    <nav class="container-fluid ">
+        <ul>
+            <li><strong>Molveno Hotel</strong></li>
+        </ul>
+        <ul>
+            <li><a href="http://localhost:8080/index.html" class="contrast">Main</a></li>
+            <li><a href="http://localhost:8080/hotel/hotelrooms.html" class="contrast">Hotel</a></li>
+            <li><a href="http://localhost:8080/restaurant/restaurant_reservations.html" class="contrast">Restaurant</a>
+            </li>
+            <li><a href="http://localhost:8080/management/financials.html" class="contrast">Financieel</a></li>
+        </ul>
+    </nav>
+
+    <div class="container pb-3">
+        <div class="text-center">
+            <h2>Reservering aanmaken</h2>
+        </div>
+        <form class="row g-3" action="/post/hotel/make_reservation" method="POST" id="reservation_form">
+            <div class="col-md-5">
+                <label for="inputDateStart" class="form-label">Van</label>
+                <input id="inputDateStart" type="date" name="date_start" class="form-control">
+            </div>
+            <div class="col-md-5">
+                <label for="inputDateEnd" class="form-label">Tot</label>
+                <input id="inputDateEnd" type="date" name="date_end" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label for="inputGuestAmount" class="form-label">Aantal Gasten</label>
+                <input id="inputGuestAmount" type="number" name="guest_amount" class="form-control">
+            </div>
+            <div class="col-md-6">
+                <label for="inputFirstName" class="form-label">Voornaam</label>
+                <input id="inputFirstName" type="text" name="first_name" class="form-control">
+            </div>
+            <div class="col-md-6">
+                <label for="inputLastName" class="form-label">Achternaam</label>
+                <input id="inputLastName" type="text" name="last_name" class="form-control" >
+            </div>
+            <div class="col-md-6">
+                <label for="inputEmail" class="form-label">E-Mail</label>
+                <input id="inputEmail" type="email" name="email"  class="form-control">
+            </div>
+            <div class="col-md-6">
+                <label for="inputPhoneNumber" class="form-label">TelefoonNummer</label>
+                <input id="inputPhoneNumber" type="tel" name="phone_number" class="form-control">
+            </div>
+            <div class="col-12">
+                <label for="inputAddress" class="form-label">Adres</label>
+                <input id="inputAddress" type="text" name="adress" class="form-control">
+            </div>
+            <div class="col-md-6">
+                <label for="inputPaymentMethod" class="form-label">BetaalMethode</label>
+                <select id="inputPaymentMethod" name="payment_method" class="form-select">
+                    <option selected>card</option>
+                    <option>cash</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="inputIdType" class="form-label">ID Type</label>
+                <select id="inputIdType" name="id_type" class="form-select">
+                    <option selected>Paspoort</option>
+                    <option>ID Card</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary" id="submit_button">Sign in</button>
+            </div>
+        </form>
+    </div>
+
+
+    <script src="hotelrooms.js"></script>
+
+</body>
+
+</html>

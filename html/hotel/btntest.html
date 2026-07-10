@@ -1,0 +1,17 @@
+<button onclick="toggleDiv()">Toggle Div</button>
+
+<div id="target-div">
+  <input type="text" placeholder="Type here...">
+</div>
+
+<script>
+function toggleDiv() {
+  const div = document.getElementById("target-div");
+  
+  if (div.style.display === "none") {
+    div.style.display = "block"; // Shows the div
+  } else {
+    div.style.display = "none";  // Hides and disables the div
+  }
+}
+</script>
