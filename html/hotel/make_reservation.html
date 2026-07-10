@@ -12,7 +12,7 @@
         <div class="text-center pb-2">
             <h2>Reservering aanmaken</h2>
         </div>
-        <form class="row g-3" action="/post/hotel/make_reservation" method="POST" id="reservation_form">
+        <form class="row g-3" enctype="application/json" action="/post/hotel/make_reservation" method="POST" id="hotelroom_reservation_form">
             <div class="row pt-4"> <!-- FIRST ROW -->
                 <Label for="inputDateStart" class="col-auto form-label">Van:</Label>
                 <div class="col">
@@ -271,7 +271,7 @@
                 </div>
 
                 <div class="container col d-flex align-items-end"> <!-- CONFIRM AND CANCEL BUTTONS CONTAINER -->
-                    <button type="button" class="btn btn-primary btn-lg col-4 me-2">Bevestig</button>
+                    <button type="submit" class="btn btn-primary btn-lg col-4 me-2">Bevestig</button>
                     <button type="button" class="btn btn-danger btn-lg col-4">Annuleer</button>
                 </div>
             </div>
@@ -280,6 +280,8 @@
 </body>
 
 <script>
+    let selected_rows = new Set();
+
     // GUEST SELECTION LOGIC
     const existingGuest = document.getElementById("existingGuestFields");
     const newGuest = document.getElementById("newGuestFields");
@@ -307,11 +309,13 @@
             // Select or deselect row
             if (row.classList.contains(table_selected)) {
                 row.classList.remove(table_selected);
+                selected_rows.delete(row.cells[0].textContent);
 
                 updateTotalRoomsSelected(-1);
                 updateTotalPrice(-room_price);
             } else {
                 row.classList.add(table_selected);
+                selected_rows.add(row.cells[0].textContent);
 
                 updateTotalRoomsSelected(1);
                 updateTotalPrice(room_price);
@@ -335,7 +339,25 @@
         total_price_div.innerHTML = "Prijs Totaal: " + total_price;
     }
 
+    // TODO: OVERWRITE NORMAL FORM POST AND DO IT WITH JSON
+    document.getElementById("hotelroom_reservation_form").addEventListener('submit', function(e) {
+        // Disable default behaviour of sending a multipartform
+        e.preventDefault();
 
+        const data = new FormData(e.target);
+
+        const hotelReservationJson = Object.fromEntries(data.entries());
+        hotelReservationJson.rooms = [...selected_rows];
+
+        // POST JSON TO SERVER
+        const response = fetch("/post/hotel/make_reservation", {
+            method: 'POST', 
+            headers: {
+                'Content-Type': 'application/json; charset=utf8'
+            }, 
+            body: JSON.stringify(hotelReservationJson)
+        })
+    })
 
 </script>
 

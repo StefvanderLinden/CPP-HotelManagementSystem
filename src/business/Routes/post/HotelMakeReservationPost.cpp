@@ -14,5 +14,10 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelMakeRese
 {
     return [](const httplib::Request& req, httplib::Response& res) {
         // Http request handling
+
+        // JSON body
+        std::string hotelReservationJSON = req.body;
+
+        std::cout << hotelReservationJSON << std::endl;
     };
 }
