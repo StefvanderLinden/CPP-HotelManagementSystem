@@ -3,4 +3,5 @@
 
 namespace MolvenoUtil {
     std::string getStringFromFile(const std::string& fileName);
+
 }
