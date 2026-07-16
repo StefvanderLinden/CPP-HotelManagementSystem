@@ -1,5 +1,6 @@
 #include <string>
 #include "RoomEnums.h"
+#include <vector>
 
 struct HotelRoom {
 
