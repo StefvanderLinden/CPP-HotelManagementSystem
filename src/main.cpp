@@ -9,31 +9,47 @@
 #include "business/routes/get/elements/HotelReservationsTableElement.h"
 #include "business/routes/post/HotelMakeReservationPost.h"
 
+#include "json.hpp"
+using json = nlohmann::json;
+
 int main() {
-    // make list with all routes
-    std::vector<std::unique_ptr<IRoute>> routes = {};
-    routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
-    routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
-    routes.push_back(std::make_unique<HotelReservationsTableElement>());// /get_element/hotel_reservations_table
-    routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation
+    auto file = std::ifstream{"data/GuestRepository.json"};
+    auto data = json::parse(file);
 
-    // instantiate http server
-    httplib::Server svr;
-
-    // add routes to server
-    for (const auto& route : routes) {
-        // add correct route based on type
-        switch (route->getRouteType())
+    //std::cout << data << std::endl;
+    for (auto& element : data)
+    {
+        //std::cout << element << '\n';
+        for (auto &[key, value] : element.items())
         {
-        case RouteType::GET:
-            svr.Get(route->getPath(), route->getHandler());
-            break;
-        case RouteType::POST:
-            svr.Post(route->getPath(), route->getHandler());
-            break;
+            std::cout << key << " : " << value << "\n";
         }
     }
 
-    // open server on localhost:8080
-    svr.listen("0.0.0.0", 8080);
+    // // make list with all routes
+    // std::vector<std::unique_ptr<IRoute>> routes = {};
+    // routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
+    // routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
+    // routes.push_back(std::make_unique<HotelReservationsTableElement>());// /get_element/hotel_reservations_table
+    // routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation
+
+    // // instantiate http server
+    // httplib::Server svr;
+
+    // // add routes to server
+    // for (const auto& route : routes) {
+    //     // add correct route based on type
+    //     switch (route->getRouteType())
+    //     {
+    //     case RouteType::GET:
+    //         svr.Get(route->getPath(), route->getHandler());
+    //         break;
+    //     case RouteType::POST:
+    //         svr.Post(route->getPath(), route->getHandler());
+    //         break;
+    //     }
+    // }
+
+    // // open server on localhost:8080
+    // svr.listen("0.0.0.0", 8080);
 }
