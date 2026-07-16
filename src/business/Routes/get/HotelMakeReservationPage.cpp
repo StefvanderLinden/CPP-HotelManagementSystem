@@ -1,4 +1,5 @@
 #include "business/routes/get/HotelMakeReservationPage.h"
+#include "util/FileUtil.h"
 
 RouteType HotelMakeReservationPage::getRouteType()
 {
@@ -14,6 +15,10 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelMakeRese
 {
     return [](const auto& req, auto& res) {
         // Http request handling
-        res.set_content("Make Reservation", "text/html");
+
+        // Get html from file
+        std::string html = MolvenoUtil::getStringFromFile("../html/hotel/make_reservation.html");
+
+        res.set_content(html, "text/html");
     };
 }
