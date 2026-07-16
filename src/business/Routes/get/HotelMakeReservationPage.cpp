@@ -17,7 +17,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelMakeRese
         // Http request handling
 
         // Get html from file
-        std::string html = MolvenoUtil::getStringFromFile("html/hotel/make_reservation.html");
+        std::string html = MolvenoUtil::getStringFromFile("../html/hotel/make_reservation.html");
 
         res.set_content(html, "text/html");
     };
