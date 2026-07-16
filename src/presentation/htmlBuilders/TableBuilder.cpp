@@ -24,7 +24,7 @@ std::string TableBuilder::build()
     }
     html += "<tbody>";
     for(auto row : _data){
-        html += "<tr>";
+        html += "<tr onclick=\"console.log(" + row[0] + ")\">";
         for(auto cell : row){
             html += "<td>" + cell + "</td>";
         }
