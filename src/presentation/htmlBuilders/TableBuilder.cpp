@@ -31,4 +31,5 @@ std::string TableBuilder::build()
         html += "</tr>";
     }
     html += "</tbody>";
+    return html;
 }
