@@ -19,14 +19,14 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelReservat
     };
 }
 
-std::string HotelReservationsTableElement::getTable() {
+std::string HotelReservationsTableElement::getTable(const std::vector<HotelReservation> hotelReservations) {
     TableBuilder tableBuilder;
     std::vector<std::string> headers = {"Nummer", "Startdatum", "Einddatum", "Naam", "Kamers"};
     std::vector<std::vector<std::string>> data;
 
     for (const auto& reservation : hotelReservations) {
         std::string roomNumbers;
-        for (const auto& room : reservation->roomList) {
+        for (const auto& room : reservation.roomList) {
             if (!roomNumbers.empty()) {
                 roomNumbers += ", ";
             }
@@ -36,10 +36,10 @@ std::string HotelReservationsTableElement::getTable() {
             return std::format("{:%Y-%m-%d}", date);
         };
         data.push_back({
-            std::to_string(reservation->bookingNumber),
-            formatDate(reservation->startDate),
-            formatDate(reservation->endDate),
-            reservation->contact.firstName + " " + reservation->contact.surname,
+            std::to_string(reservation.bookingNumber),
+            formatDate(reservation.startDate),
+            formatDate(reservation.endDate),
+            reservation.contact.firstName + " " + reservation.contact.surname,
             roomNumbers.length() > 0 ? roomNumbers : "Geen kamers"
         });
     }
