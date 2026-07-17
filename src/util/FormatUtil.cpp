@@ -7,7 +7,8 @@ std::chrono::year_month_day MolvenoUtil::stringToYearMonthDay(std::string dateSt
 
     std::chrono::year_month_day ymd;
 
-    if (std::chrono::from_stream(ss, "%F", ymd))
-
-
+    if (std::chrono::from_stream(ss, "%F", ymd) && ymd.ok()) {
+        return ymd;
+    }
+    return {};
 }
