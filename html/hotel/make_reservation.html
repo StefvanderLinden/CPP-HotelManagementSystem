@@ -237,20 +237,20 @@
                 </table>
             </div>
 
-            <div class="row pt-2"> <!-- ROOMS AMOUNT SELECTED ROW -->
-                <div id="roomsAmountSelected">Aantal kamers: 0</div>
-            </div>
-            <div class="row"> <!-- WITH BREAKFAST ROW -->
-                <label for="breakfastSwitch" class="col-auto form-check-label">Inclusief Ontbijt: </label>
-                <div class="col form-check form-switch">
-                    <input type="hidden" name="with_breakfast" value="false">
-                    <input id="breakfastSwitch" class="form-check-input" type="checkbox" role="switch"
-                        name="with_breakfast" value="true">
-                </div>
-            </div>
-
             <div class="row justify-content-between">
                 <div class="container col"> <!-- TOTAL PRICE AND PAYMENT CONTAINER -->
+                    <div class="row pt-2"> <!-- ROOMS AMOUNT SELECTED ROW -->
+                        <div id="roomsAmountSelected">Aantal kamers: 0</div>
+                    </div>
+
+                    <div class="row"> <!-- WITH BREAKFAST ROW -->
+                        <label for="breakfastSwitch" class="col-auto form-check-label">Inclusief Ontbijt: </label>
+                        <div class="col form-check form-switch">
+                            <input id="breakfastSwitch" class="form-check-input" type="checkbox" role="switch"
+                                name="with_breakfast">
+                        </div>
+                    </div>
+
                     <div class="row"> <!-- TOTAL PRICE -->
                         <div id="totalPrice">Prijs Totaal: 0</div>
                     </div>
@@ -274,11 +274,19 @@
                     </div>
                 </div>
 
-                <div class="container col d-flex align-items-end"> <!-- CONFIRM AND CANCEL BUTTONS CONTAINER -->
+                <div class="container col d-flex"> <!-- TEXT AREA CONTAINER -->
+                    <div class="mb-3 pt-2">
+                        <label for="commentsTextArea" class="form-label">Opmerkingen</label>
+                        <textarea class="form-control" name="comments" id="commentsTextArea" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="container col d-flex align-items-end pb-3"> <!-- CONFIRM AND CANCEL BUTTONS CONTAINER -->
                     <button type="submit" class="btn btn-primary btn-lg col-4 me-2">Bevestig</button>
                     <button type="button" class="btn btn-danger btn-lg col-4">Annuleer</button>
                 </div>
             </div>
+
         </form>
     </div>
 </body>
