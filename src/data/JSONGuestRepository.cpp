@@ -6,7 +6,7 @@
 
 using json = nlohmann::json;
 
-const std::string JSONGuestRepository::FILEPATH = "../data/GuestRepository.json";
+const std::string JSONGuestRepository::FILEPATH = "../assets/guests_repository.json";
 
 json JSONGuestRepository::getJSONData(const std::string& filePath) {
     auto inputFile = std::ifstream{filePath};
