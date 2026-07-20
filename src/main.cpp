@@ -9,12 +9,8 @@
 #include "business/routes/get/elements/HotelReservationsTableElement.h"
 #include "business/routes/post/HotelMakeReservationPost.h"
 #include "business/Routes/get/assets/ImageLogo.h"
-#include "data/JSONGuestRepository.h"
 
 int main() {
-    JSONGuestRepository jsonGuestRepository;
-    std::cout << jsonGuestRepository.getNewId();
-
     // make list with all routes
     std::vector<std::unique_ptr<IRoute>> routes = {};
     routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
