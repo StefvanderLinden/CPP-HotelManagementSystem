@@ -8,6 +8,7 @@
 #include "business/routes/get/HotelReservationsPage.h"
 #include "business/routes/get/elements/HotelReservationsTableElement.h"
 #include "business/routes/post/HotelMakeReservationPost.h"
+#include "business/Routes/get/assets/ImageLogo.h"
 
 int main() {
     // make list with all routes
@@ -16,6 +17,7 @@ int main() {
     routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
     routes.push_back(std::make_unique<HotelReservationsTableElement>());// /get_element/hotel_reservations_table
     routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation
+    routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 
     // instantiate http server
     httplib::Server svr;
