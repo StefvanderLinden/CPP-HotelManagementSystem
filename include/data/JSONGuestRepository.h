@@ -16,8 +16,6 @@ public:
 
 private:
     static const std::string FILEPATH;
-    json getJSONData(const std::string& filePath);
-    void writeJSONData(const std::string &filePath, const json &JSONData);
     json guestToJSON(const Guest& guest);
     Guest JSONToGuest(const json& guestJSON);
 };

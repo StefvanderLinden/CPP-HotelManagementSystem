@@ -1,25 +1,11 @@
 #include "data/JSONGuestRepository.h"
 #include "json.hpp"
-#include <fstream>
-#include <iostream>
 #include <string>
+#include "util/JSONUtil.h"
 
 using json = nlohmann::json;
 
 const std::string JSONGuestRepository::FILEPATH = "../assets/guests_repository.json";
-
-json JSONGuestRepository::getJSONData(const std::string& filePath) {
-    auto inputFile = std::ifstream{filePath};
-    auto output = json::parse(inputFile);
-    inputFile.close();
-    return output;
-}
-
-void JSONGuestRepository::writeJSONData(const std::string& filePath, const json& JSONData) {
-    auto outputFile = std::ofstream{filePath};
-    outputFile << std::setw(4) << JSONData << std::endl;
-    outputFile.close();
-}
 
 json JSONGuestRepository::guestToJSON(const Guest &guest) {
     return json{
@@ -48,14 +34,14 @@ Guest JSONGuestRepository::JSONToGuest(const json &guestJSON) {
 void JSONGuestRepository::save(const Guest &guest) {
     json guestJSON = guestToJSON(guest);
 
-    auto guestData = getJSONData(FILEPATH);
+    auto guestData = JSONUtil::readJSONData(FILEPATH);
     guestData.emplace_back(guestJSON);
-    writeJSONData(FILEPATH, guestData);
+    JSONUtil::writeJSONData(FILEPATH, guestData);
 }
 
 std::vector<Guest> JSONGuestRepository::findAll() {
     std::vector<Guest> guests;
-    auto guestData = getJSONData(FILEPATH);
+    auto guestData = JSONUtil::readJSONData(FILEPATH);
 
     for (auto &guestJSON : guestData) {
         Guest guest = JSONToGuest(guestJSON);
@@ -66,7 +52,7 @@ std::vector<Guest> JSONGuestRepository::findAll() {
 }
 
 Guest JSONGuestRepository::findByGuestId(long guestId) {
-    auto guestData = getJSONData(FILEPATH);
+    auto guestData = JSONUtil::readJSONData(FILEPATH);
 
     for (auto &guestJSON : guestData) {
         if (guestId == guestJSON["id"].get<long>()) {
@@ -78,7 +64,7 @@ Guest JSONGuestRepository::findByGuestId(long guestId) {
 }
 
 void JSONGuestRepository::update(const Guest &guest) {
-    auto guestData = getJSONData(FILEPATH);
+    auto guestData = JSONUtil::readJSONData(FILEPATH);
     bool guestFound = false;
 
     for (auto &guestJSON : guestData) {
@@ -90,12 +76,12 @@ void JSONGuestRepository::update(const Guest &guest) {
     }
 
     if (guestFound) {
-        writeJSONData(FILEPATH, guestData);
+        JSONUtil::writeJSONData(FILEPATH, guestData);
     }
 }
 
 void JSONGuestRepository::remove(long guestId) {
-    auto guestData = getJSONData(FILEPATH);
+    auto guestData = JSONUtil::readJSONData(FILEPATH);
     auto iterator = guestData.begin();
     bool guestFound = false;
 
@@ -110,6 +96,6 @@ void JSONGuestRepository::remove(long guestId) {
     }
 
     if (guestFound) {
-        writeJSONData(FILEPATH, guestData);
+        JSONUtil::writeJSONData(FILEPATH, guestData);
     }
 }
