@@ -8,6 +8,7 @@
 </head>
 
 <body>
+    <$navbar$>
     <div class="container pb-3 pt-5">
         <div class="text-center pb-2">
             <h2>Reservering aanmaken</h2>
@@ -266,8 +267,9 @@
                     <div class="row"> <!-- HAS PAYED ROW -->
                         <label for="hasPayedSwitch" class="col-auto form-check-label">Betaald: </label>
                         <div class="col form-check form-switch">
+                            <input type="hidden" name="has_payed" value="false">
                             <input id="hasPayedSwitch" class="form-check-input" type="checkbox" role="switch"
-                                name="has_payed">
+                                name="has_payed" value="true">
                         </div>
                     </div>
                 </div>
@@ -354,10 +356,27 @@
         // Disable default behaviour of sending a multipartform
         e.preventDefault();
 
-        const data = new FormData(e.target);
+        const formData = new FormData(e.target);
+        const data = {};
 
-        const hotelReservationJson = Object.fromEntries(data.entries());
-        hotelReservationJson.rooms = [...selected_rows];
+        for (const [key, value] of formData.entries()) {
+            if (key == "phone_number") {
+                data[key] = value;
+                continue;
+            }
+            if (value === "true") {
+                data[key] = true;
+            } else if (value === "false") {
+                data[key] = false;
+            } else if (!isNaN(value) && value.trim() !== "") {
+                data[key] = Number(value); // Converts numeric strings to actual numbers
+            } else {
+                data[key] = value;
+            }
+        }
+
+        data.rooms = [...selected_rows];
+        data.total_price = total_price;
 
         // POST JSON TO SERVER
         const response = fetch("/post/hotel/make_reservation", {
@@ -365,7 +384,7 @@
             headers: {
                 'Content-Type': 'application/json; charset=utf8'
             },
-            body: JSON.stringify(hotelReservationJson)
+            body: JSON.stringify(data)
         })
     })
 
