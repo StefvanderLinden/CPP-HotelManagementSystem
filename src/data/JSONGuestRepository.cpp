@@ -2,75 +2,113 @@
 #include "json.hpp"
 #include <fstream>
 #include <iostream>
+#include <string>
 
 using json = nlohmann::json;
 
+const std::string JSONGuestRepository::FILEPATH = "data/GuestRepository.json";
+
+json JSONGuestRepository::getJSONData(std::string filePath) {
+    auto inputFile = std::ifstream{filePath};
+    return json::parse(inputFile);
+    inputFile.close();
+}
+
+json JSONGuestRepository::writeJSONData(std::string filePath, json JSONData) {
+    auto outputFile = std::ofstream{filePath};
+    outputFile << std::setw(4) << JSONData << std::endl;
+    outputFile.close();
+}
+
+json JSONGuestRepository::guestToJSON(const Guest &guest) {
+    return json{
+        {"id", guest.id},
+        {"idType", guest.idType},
+        {"firstName", guest.firstName},
+        {"surname", guest.surname},
+        {"mailAddress", guest.mailAddress},
+        {"homeAddress", guest.homeAddress},
+        {"phoneNum", guest.phoneNum},
+    };
+}
+
+Guest JSONGuestRepository::JSONToGuest(const json &guestJSON) {
+    return Guest {
+        guestJSON["id"].get<long>(),
+        guestJSON["idType"].get<IDType>(),
+        guestJSON["firstName"].get<std::string>(),
+        guestJSON["surname"].get<std::string>(),
+        guestJSON["mailAddress"].get<std::string>(),
+        guestJSON["homeAddress"].get<std::string>(),
+        guestJSON["phoneNum"].get<std::string>(),
+    };
+}
+
 void JSONGuestRepository::save(const Guest &guest) {
-    json j;
-    j["id"] = guest.id;
-    j["idType"] = guest.idType;
-    j["firstName"] = guest.firstName;
-    j["surname"] = guest.surname;
-    j["mailAddress"] = guest.mailAddress;
-    j["homeAddress"] = guest.homeAddress;
-    j["phoneNum"] = guest.phoneNum;
+    json guestJSON = guestToJSON(guest);
 
-    auto file = std::ifstream{"data/GuestRepository.json"};
-    auto data = json::parse(file);
-
-    
+    auto guestData = getJSONData(FILEPATH);
+    guestData.emplace_back(guestJSON);
+    writeJSONData(FILEPATH, guestData);
 }
 
 std::vector<Guest> JSONGuestRepository::findAll() {
     std::vector<Guest> guests;
+    auto guestData = getJSONData(FILEPATH);
 
-    auto file = std::ifstream{"data/GuestRepository.json"};
-    auto data = json::parse(file);
-
-    int id = 0;
-
-    for (auto& element : data) {
-        Guest guest{
-            element["id"].get<long>(),
-            element["idType"].get<IDType>(),
-            element["firstName"].get<std::string>(),
-            element["surname"].get<std::string>(),
-            element["mailAddress"].get<std::string>(),
-            element["homeAddress"].get<std::string>(),
-            element["phoneNum"].get<std::string>(),
-        };
+    for (auto &guestJSON : guestData) {
+        Guest guest = JSONToGuest(guestJSON);
         guests.emplace_back(guest);
-        id++;
     }
 
     return guests;
 }
 
 Guest JSONGuestRepository::findByGuestId(long guestId) {
-    auto file = std::ifstream{"data/GuestRepository.json"};
-    auto data = json::parse(file);
+    auto guestData = getJSONData(FILEPATH);
 
-    for (auto& element : data) {
-        auto id = element["id"].get<long>();
-        if (id == guestId) {
-            Guest guest {
-                id,
-                element["idType"].get<IDType>(),
-                element["firstName"].get<std::string>(),
-                element["surname"].get<std::string>(),
-                element["mailAddress"].get<std::string>(),
-                element["homeAddress"].get<std::string>(),
-                element["phoneNum"].get<std::string>(),
-            };
+    for (auto &guestJSON : guestData) {
+        if (guestId == guestJSON["id"].get<long>()) {
+            Guest guest = JSONToGuest(guestJSON);
             return guest;
         }
     }
+    //What to return if no guest is found?
 }
 
-void JSONGuestRepository::update(const Guest &guest)
-{
+void JSONGuestRepository::update(const Guest &guest) {
+    auto guestData = getJSONData(FILEPATH);
+    bool guestFound = false;
+
+    for (auto &guestJSON : guestData) {
+        if (guest.id == guestJSON["id"].get<long>()) {
+            json guestJSON = guestToJSON(guest);
+            guestFound = true;
+            break;
+        }
+    }
+
+    if (guestFound) {
+        writeJSONData(FILEPATH, guestData);
+    }
 }
 
-void JSONGuestRepository::remove(int guestId)
-{
+void JSONGuestRepository::remove(long guestId) {
+    auto guestData = getJSONData(FILEPATH);
+    auto iterator = guestData.begin();
+    bool guestFound = false;
+
+    for (auto &guestJSON : guestData) {
+        auto id = guestJSON["id"].get<long>();
+        if (guestId == id) {
+            guestData.erase(iterator);
+            guestFound = true;
+            break;
+        }
+        iterator++;
+    }
+
+    if (guestFound) {
+        writeJSONData(FILEPATH, guestData);
+    }
 }

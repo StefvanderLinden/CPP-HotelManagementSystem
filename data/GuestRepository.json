@@ -1,20 +1,20 @@
 [
-	{
-		"id": 0,
-		"idType": "ID_CARD",
-		"firstName": "John",
-		"surname": "Doe",
-		"mailAddress": "johndoe@example.com",
-		"homeAddress": "johndoelane 20",
-		"phoneNum": "12345678"
-	},
-	{
-		"id": 1,
-		"idType": "PASSPORT",
-		"firstName": "Jane",
-		"surname": "Doe",
-		"mailAddress": "janedoe@example.com",
-		"homeAddress": "janedoelane 20",
-		"phoneNum": "123456789"
-	}
+    {
+        "firstName": "John",
+        "homeAddress": "johndoelane 20",
+        "id": 0,
+        "idType": "ID_CARD",
+        "mailAddress": "johndoe@example.com",
+        "phoneNum": "12345678",
+        "surname": "Doe"
+    },
+    {
+        "firstName": "Jane",
+        "homeAddress": "janedoelane 20",
+        "id": 1,
+        "idType": "PASSPORT",
+        "mailAddress": "janedoe@example.com",
+        "phoneNum": "123456789",
+        "surname": "Doe"
+    }
 ]
