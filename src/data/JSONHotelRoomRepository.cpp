@@ -33,7 +33,7 @@ HotelRoom JSONHotelRoomRepository::findByRoomNumber(int roomNumber)
     }
 
     std::cerr << "couldn't find hotelroom by number (JSONHotelRoomRepository.cpp l26)";
-    return HotelRoom();
+    return HotelRoom{.roomNum = -1};
 }
 
 void JSONHotelRoomRepository::update(const HotelRoom &room)
