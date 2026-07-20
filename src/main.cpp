@@ -2,11 +2,9 @@
 
 #include "httplib.h"
 
-#include "model/hotelroom.h"
 #include "business/routes/IRoute.h"
 #include "business/routes/get/HotelMakeReservationPage.h"
 #include "business/routes/get/HotelReservationsPage.h"
-#include "business/routes/get/elements/HotelReservationsTableElement.h"
 #include "business/routes/post/HotelMakeReservationPost.h"
 
 int main() {
@@ -14,7 +12,6 @@ int main() {
     std::vector<std::unique_ptr<IRoute>> routes = {};
     routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
     routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
-    routes.push_back(std::make_unique<HotelReservationsTableElement>());// /get_element/hotel_reservations_table
     routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation
 
     // instantiate http server

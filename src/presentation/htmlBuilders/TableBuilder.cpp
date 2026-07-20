@@ -12,6 +12,12 @@ TableBuilder &TableBuilder::withHeaders(const std::vector<std::string> &headers)
     return *this;
 }
 
+TableBuilder &TableBuilder::withRowLinks(const std::string& path)
+{
+    this->links = path;
+    return *this;
+}
+
 std::string TableBuilder::build()
 {
     std::string html{};
@@ -24,7 +30,7 @@ std::string TableBuilder::build()
     }
     html += "<tbody>";
     for(auto row : _data){
-        html += "<tr onclick=\"console.log(" + row[0] + ")\">";
+        html += "<tr onclick=\"window.location='" + links + row[0] + "'\" style=\"cursor: pointer;\">";
         for(auto cell : row){
             html += "<td>" + cell + "</td>";
         }
