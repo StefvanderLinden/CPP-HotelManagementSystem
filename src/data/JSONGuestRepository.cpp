@@ -6,15 +6,16 @@
 
 using json = nlohmann::json;
 
-const std::string JSONGuestRepository::FILEPATH = "data/GuestRepository.json";
+const std::string JSONGuestRepository::FILEPATH = "../data/GuestRepository.json";
 
-json JSONGuestRepository::getJSONData(std::string filePath) {
+json JSONGuestRepository::getJSONData(const std::string& filePath) {
     auto inputFile = std::ifstream{filePath};
-    return json::parse(inputFile);
+    auto output = json::parse(inputFile);
     inputFile.close();
+    return output;
 }
 
-json JSONGuestRepository::writeJSONData(std::string filePath, json JSONData) {
+void JSONGuestRepository::writeJSONData(const std::string& filePath, const json& JSONData) {
     auto outputFile = std::ofstream{filePath};
     outputFile << std::setw(4) << JSONData << std::endl;
     outputFile.close();
@@ -73,7 +74,7 @@ Guest JSONGuestRepository::findByGuestId(long guestId) {
             return guest;
         }
     }
-    //What to return if no guest is found?
+    return Guest{.id = -1};
 }
 
 void JSONGuestRepository::update(const Guest &guest) {
