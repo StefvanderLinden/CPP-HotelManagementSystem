@@ -8,6 +8,7 @@ using json = nlohmann::json;
 
 class JSONGuestRepository : public IGuestRepository {
 public:
+    JSONGuestRepository();
     void save(const Guest& guest) override;
     std::vector<Guest> findAll() override;
     Guest findByGuestId(long guestId) override;
@@ -15,7 +16,7 @@ public:
     void remove(long guestId) override;
 
 private:
-    static const std::string FILEPATH;
+    const std::string _FILEPATH;
     json guestToJSON(const Guest& guest);
     Guest JSONToGuest(const json& guestJSON);
 };
