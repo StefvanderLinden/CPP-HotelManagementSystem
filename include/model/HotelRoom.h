@@ -1,3 +1,5 @@
+#pragma once
+
 #include <string>
 #include "RoomEnums.h"
 #include <vector>
@@ -22,3 +24,19 @@ struct HotelRoom {
     std::string comments;
 
 };
+
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(
+        HotelRoom, 
+        guestNum, 
+        costPPPN,
+        roomNum,
+        hasTV, 
+        hasMiniBar, 
+        hasSauna, 
+        hasChildBed, 
+        roomstatus, 
+        roomType, 
+        roomView, 
+        bedList, 
+        comments
+    )
