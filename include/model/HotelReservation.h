@@ -1,3 +1,5 @@
+#pragma once
+
 #include "Guest.h"
 #include "HotelRoom.h"
 
