@@ -1,4 +1,5 @@
 #include "model/HotelReservationJson.h"
+#include "data/JSONGuestRepository.h"
 #include "util/FormatUtil.h"
 #include "json.hpp"
 #include "model/GuestEnums.h"
@@ -11,9 +12,9 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
         nlohmann::json resJSON = nlohmann::json::parse(reservation);
 
         // make new guest and pass the id to the HotelReservation struct
-        int newGuestId;
-        Guest{
-                .id = 0, 
+        long newGuestId = JSONGuestRepository{}.getNewId();
+        auto newGuest =  Guest{
+                .id = newGuestId,
                 .idType = GuestEnums::getIDType(resJSON["id_type"]),
                 .firstName = resJSON["first_name"],
                 .surname = resJSON["last_name"],
@@ -21,6 +22,9 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
                 .homeAddress = resJSON["adress"],
                 .phoneNum = resJSON["phone_number"]
             };
+        
+        // Save the guest to the repository
+        JSONGuestRepository{}.save(newGuest);
 
         // if number field is empty initialize to 0
         if (resJSON["guest_amount"] == "") {
@@ -36,7 +40,7 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
 
         for (std::string room : roomStrings){
             std::erase(room, '.');
-            roomsFormatted.emplace_back(room);
+            roomsFormatted.emplace_back(std::stoi(room));
         }
         
         HotelReservation newReservation{
