@@ -10,7 +10,7 @@ JSONGuestRepository::JSONGuestRepository() :
 {}
 
 json JSONGuestRepository::guestToJSON(const Guest &guest) {
-    return json{
+    return json {
         {"id", guest.id},
         {"idType", guest.idType},
         {"firstName", guest.firstName},
@@ -35,15 +35,14 @@ Guest JSONGuestRepository::JSONToGuest(const json &guestJSON) {
 
 void JSONGuestRepository::save(const Guest &guest) {
     json guestJSON = guestToJSON(guest);
-
-    auto guestData = JSONUtil::readJSONData(_FILEPATH);
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
     guestData.emplace_back(guestJSON);
-    JSONUtil::writeJSONData(_FILEPATH, guestData);
+    MolvenoUtil::writeJSONData(_FILEPATH, guestData);
 }
 
 std::vector<Guest> JSONGuestRepository::findAll() {
     std::vector<Guest> guests;
-    auto guestData = JSONUtil::readJSONData(_FILEPATH);
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
 
     for (auto &guestJSON : guestData) {
         Guest guest = JSONToGuest(guestJSON);
@@ -54,7 +53,7 @@ std::vector<Guest> JSONGuestRepository::findAll() {
 }
 
 Guest JSONGuestRepository::findByGuestId(long guestId) {
-    auto guestData = JSONUtil::readJSONData(_FILEPATH);
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
 
     for (auto &guestJSON : guestData) {
         if (guestId == guestJSON["id"].get<long>()) {
@@ -66,7 +65,7 @@ Guest JSONGuestRepository::findByGuestId(long guestId) {
 }
 
 void JSONGuestRepository::update(const Guest &guest) {
-    auto guestData = JSONUtil::readJSONData(_FILEPATH);
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
     bool guestFound = false;
 
     for (auto &guestJSON : guestData) {
@@ -78,12 +77,12 @@ void JSONGuestRepository::update(const Guest &guest) {
     }
 
     if (guestFound) {
-        JSONUtil::writeJSONData(_FILEPATH, guestData);
+        MolvenoUtil::writeJSONData(_FILEPATH, guestData);
     }
 }
 
 void JSONGuestRepository::remove(long guestId) {
-    auto guestData = JSONUtil::readJSONData(_FILEPATH);
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
     auto iterator = guestData.begin();
     bool guestFound = false;
 
@@ -98,6 +97,6 @@ void JSONGuestRepository::remove(long guestId) {
     }
 
     if (guestFound) {
-        JSONUtil::writeJSONData(_FILEPATH, guestData);
+        MolvenoUtil::writeJSONData(_FILEPATH, guestData);
     }
 }

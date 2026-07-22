@@ -4,7 +4,7 @@
 
 using json = nlohmann::json;
 
-namespace JSONUtil {
+namespace MolvenoUtil {
     json readJSONData(const std::string &filePath);
     void writeJSONData(const std::string &filePath, const json &JSONData);
 }

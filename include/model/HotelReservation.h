@@ -1,6 +1,6 @@
+#pragma once
 #include "Guest.h"
 #include "HotelRoom.h"
-
 #include <chrono>
 
 struct HotelReservation {
@@ -16,9 +16,9 @@ struct HotelReservation {
     std::chrono::year_month_day startDate;
     std::chrono::year_month_day endDate;
 
-    Guest contact;
+    long guestId;
 
-    std::vector<HotelRoom> roomList;
+    std::vector<int> roomList;
 
     std::string comments;
 };

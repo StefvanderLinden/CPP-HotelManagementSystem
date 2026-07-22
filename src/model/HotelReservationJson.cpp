@@ -29,16 +29,7 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
             .startDate = MolvenoUtil::stringToYearMonthDay(resJSON["date_start"]),
             .endDate = MolvenoUtil::stringToYearMonthDay(resJSON["date_end"]),
 
-            .contact = Guest{
-                .id = 0, 
-                .idType = GuestEnums::getIDType(resJSON["id_type"]),
-                .firstName = resJSON["first_name"],
-                .surname = resJSON["last_name"],
-                .mailAddress = resJSON["email"],
-                .homeAddress = resJSON["adress"],
-                .phoneNum = resJSON["phone_number"]
-            }, 
-
+            .guestId = 0,
             .roomList = {},
             
             .comments = ""
