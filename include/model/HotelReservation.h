@@ -1,8 +1,6 @@
 #pragma once
-#include "Guest.h"
-#include "HotelRoom.h"
 #include <chrono>
-
+#include "GuestEnums.h"
 struct HotelReservation {
 
     long bookingNumber;
