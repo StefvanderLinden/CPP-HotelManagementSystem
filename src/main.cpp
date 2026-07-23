@@ -14,6 +14,7 @@ int main() {
     routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
     routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
     routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation
+    routes.push_back(std::make_unique<HotelDeleteReservationPost>()); // //post/hotel/delete_reservation
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 
     // instantiate http server
