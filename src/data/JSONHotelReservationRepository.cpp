@@ -107,3 +107,14 @@ void JSONHotelReservationRepository::remove(long bookingNumber) {
         MolvenoUtil::writeJSONData(_FILEPATH, reservationData);
     }
 }
+
+long JSONHotelReservationRepository::getNewBookingNumber() {
+    auto reservationData = MolvenoUtil::readJSONData(_FILEPATH);
+
+    if (reservationData.size() < 1) {
+        return 1;
+    }
+
+    auto lastReservation = reservationData.at(reservationData.size() - 1);
+    return (long)lastReservation.at("bookingNumber") + 1;
+}
