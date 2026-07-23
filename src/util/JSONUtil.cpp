@@ -7,11 +7,8 @@ using json = nlohmann::json;
 
 json MolvenoUtil::readJSONData(const std::string &filePath) {
     auto inputFile = std::ifstream{filePath};
-
     auto output = json::parse(inputFile);
-
     inputFile.close();
-
     return output;
 }
 

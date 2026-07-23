@@ -25,7 +25,7 @@ json JSONHotelReservationRepository::reservationToJSON(const HotelReservation &r
 }
 
 HotelReservation JSONHotelReservationRepository::JSONToReservation(const json &reservationJSON) {
-    HotelReservation res = 
+    return 
     {
         reservationJSON["bookingNumber"].get<long>(),
         reservationJSON["numberOfGuests"].get<int>(),
@@ -39,7 +39,6 @@ HotelReservation JSONHotelReservationRepository::JSONToReservation(const json &r
         reservationJSON["roomList"].get<std::vector<int>>(),
         reservationJSON["comments"].get<std::string>()
     };
-    return res;
 }
 
 void JSONHotelReservationRepository::save(const HotelReservation &reservation) {
