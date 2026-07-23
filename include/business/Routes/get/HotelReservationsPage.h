@@ -1,7 +1,10 @@
 #pragma once
 #include "business/routes/IRoute.h"
+#include "data/IGuestRepository.h"
 #include "data/IHotelReservationRepository.h"
-//#include "data/JSONHotelReservationRepository.h"
+#include "data/JSONGuestRepository.h"
+#include "data/JSONHotelReservationRepository.h"
+#include <memory>
 
 class HotelReservationsPage : public IRoute
 {
@@ -12,8 +15,7 @@ public:
 private:
     std::string getTable(const std::unordered_map<long, HotelReservation> &hotelReservations);
 
-    std::unique_ptr<IHotelReservationRepository> hotelReservationRepository;
+    std::unique_ptr<IHotelReservationRepository> hotelReservationRepository  = std::make_unique<JSONHotelReservationRepository>();
+    std::unique_ptr<IGuestRepository> guestRepository = std::make_unique<JSONGuestRepository>();
     HotelReservation selected;
-
-    // = std::make_unique<JSONHotelReservationRepository>();
 };

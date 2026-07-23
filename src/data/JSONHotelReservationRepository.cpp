@@ -1,4 +1,5 @@
 #include "data/JSONHotelReservationRepository.h"
+#include "model/HotelReservation.h"
 #include "util/FormatUtil.h"
 #include "util/JSONUtil.h"
 
@@ -24,7 +25,8 @@ json JSONHotelReservationRepository::reservationToJSON(const HotelReservation &r
 }
 
 HotelReservation JSONHotelReservationRepository::JSONToReservation(const json &reservationJSON) {
-    return HotelReservation{
+    return 
+    {
         reservationJSON["bookingNumber"].get<long>(),
         reservationJSON["numberOfGuests"].get<int>(),
         reservationJSON["isPaid"].get<bool>(),
@@ -49,7 +51,6 @@ void JSONHotelReservationRepository::save(const HotelReservation &reservation) {
 std::unordered_map<long, HotelReservation> JSONHotelReservationRepository::findAll() {
     std::unordered_map<long, HotelReservation> reservations;
     auto reservationData = MolvenoUtil::readJSONData(_FILEPATH);
-
     for (auto &reservationJSON : reservationData) {
         HotelReservation reservation = JSONToReservation(reservationJSON);
         reservations.insert({reservationJSON["bookingNumber"].get<long>(), reservation});
@@ -76,7 +77,7 @@ void JSONHotelReservationRepository::update(const HotelReservation &reservation)
 
     for (auto &reservationJSON : reservationData) {
         if (reservation.bookingNumber == reservationJSON["bookingNumber"].get<long>()) {
-            json reservationJSON = reservationToJSON(reservation);
+            reservationJSON = reservationToJSON(reservation);
             reservationFound = true;
             break;
         }
@@ -105,4 +106,15 @@ void JSONHotelReservationRepository::remove(long bookingNumber) {
     if (reservationFound) {
         MolvenoUtil::writeJSONData(_FILEPATH, reservationData);
     }
+}
+
+long JSONHotelReservationRepository::getNewBookingNumber() {
+    auto reservationData = MolvenoUtil::readJSONData(_FILEPATH);
+
+    if (reservationData.size() < 1) {
+        return 1;
+    }
+
+    auto lastReservation = reservationData.at(reservationData.size() - 1);
+    return (long)lastReservation.at("bookingNumber") + 1;
 }

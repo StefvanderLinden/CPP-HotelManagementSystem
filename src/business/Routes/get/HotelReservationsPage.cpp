@@ -20,7 +20,7 @@ HotelReservationsPage::getHandler() {
     std::unordered_map<std::string, std::string> htmlInserts;
     std::unordered_map<std::string, std::string> replacements;
     using namespace std::chrono;
-    std::unordered_map<long, HotelReservation> reservations /*= hotelReservationRepository->findAll()*/;
+    std::unordered_map<long, HotelReservation> reservations = hotelReservationRepository->findAll();
     selected = HotelReservation{};
     
     std::string makeReservationLink = "/hotel/make_reservation";
@@ -45,7 +45,7 @@ HotelReservationsPage::getHandler() {
       if (selected.bookingNumber != 0) {
         htmlInserts["reservationDetails"] = MolvenoUtil::getStringFromFile(
             "../html/hotel/reservationdetails.html");
-        Guest guest/* = JSONGuestRepository{}.findByGuestId(selected.contactGuestID)*/;
+        Guest guest = guestRepository->findByGuestId(selected.contactGuestID);
         replacements["mailAddress"] = guest.mailAddress;
         replacements["phoneNum"] = guest.phoneNum;
         replacements["numberOfGuests"] =

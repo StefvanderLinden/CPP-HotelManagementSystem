@@ -13,6 +13,7 @@ public:
     HotelReservation findByBookingNumber(long bookingNumber) override;
     void update(const HotelReservation& reservation) override;
     void remove(long bookingNumber) override;
+    long getNewBookingNumber() override;
 
 private:
     const std::string _FILEPATH;
