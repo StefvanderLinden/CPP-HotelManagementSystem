@@ -18,7 +18,7 @@ json JSONHotelReservationRepository::reservationToJSON(const HotelReservation &r
         {"paymentMethod", reservation.paymentMethod},
         {"startDate", std::format("{:%Y-%m-%d}", reservation.startDate)},
         {"endDate", std::format("{:%Y-%m-%d}", reservation.endDate)},
-        {"guestId", reservation.guestId},
+        {"guestId", reservation.contactGuestID},
         {"roomList", reservation.roomList},
         {"comments", reservation.comments}};
 }
