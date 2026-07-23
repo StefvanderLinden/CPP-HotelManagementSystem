@@ -1,416 +1,416 @@
 [
     {
+        "bedList": [
+            "single",
+            "single"
+        ],
+        "comments": "",
+        "costPPPN": 125.0,
         "guestNum": 2,
-        "costPPPN": 125,
+        "hasChildBed": false,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": true,
         "roomNum": 101,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": false,
-        "roomstatus": "unknown",
         "roomType": "economy",
         "roomView": "standard",
+        "roomstatus": "free"
+    },
+    {
         "bedList": [
             "single",
             "single"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 125,
+        "guestNum": 2,
+        "hasChildBed": false,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 102,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": false,
-        "roomstatus": "unknown",
         "roomType": "economy",
         "roomView": "standard",
-        "bedList": [
-            "single",
-            "single"
-        ],
-        "comments": ""
+        "roomstatus": "unknown"
     },
     {
-        "guestNum": 2,
+        "bedList": [
+            "double"
+        ],
+        "comments": "",
         "costPPPN": 125,
+        "guestNum": 2,
+        "hasChildBed": false,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 103,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": false,
-        "roomstatus": "unknown",
         "roomType": "economy",
         "roomView": "standard",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 125,
+        "guestNum": 2,
+        "hasChildBed": false,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 104,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": false,
-        "roomstatus": "unknown",
         "roomType": "economy",
         "roomView": "standard",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 125,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 105,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "economy",
         "roomView": "standard",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 125,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 106,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "economy",
         "roomView": "standard",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 4,
+        "comments": "",
         "costPPPN": 125,
+        "guestNum": 4,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 107,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "economy",
         "roomView": "standard",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 4,
+        "comments": "",
         "costPPPN": 125,
-        "roomNum": 108,
-        "hasTV": false,
+        "guestNum": 4,
+        "hasChildBed": false,
         "hasMiniBar": false,
         "hasSauna": false,
-        "hasChildBed": false,
-        "roomstatus": "unknown",
+        "hasTV": false,
+        "roomNum": 108,
         "roomType": "economy",
         "roomView": "standard",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 150,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 207,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 150,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 208,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 150,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 209,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 150,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 210,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 150,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 211,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
-        "bedList": [
-            "double"
-        ],
-        "comments": ""
+        "roomstatus": "unknown"
     },
     {
-        "guestNum": 2,
+        "bedList": [
+            "single",
+            "single"
+        ],
+        "comments": "Disabled room",
         "costPPPN": 150,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 212,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
+            "double",
             "single",
             "single"
         ],
-        "comments": "Disabled room"
-    },
-    {
-        "guestNum": 4,
+        "comments": "",
         "costPPPN": 200,
+        "guestNum": 4,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 213,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double",
             "single",
             "single"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 4,
+        "comments": "",
         "costPPPN": 200,
+        "guestNum": 4,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 214,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
-            "double",
             "single",
             "single"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 150,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 215,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
-        "bedList": [
-            "single",
-            "single"
-        ],
-        "comments": ""
+        "roomstatus": "unknown"
     },
     {
-        "guestNum": 2,
+        "bedList": [
+            "double"
+        ],
+        "comments": "Disabled room",
         "costPPPN": 150,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 216,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
-        "bedList": [
-            "double"
-        ],
-        "comments": "Disabled room"
+        "roomstatus": "unknown"
     },
     {
-        "guestNum": 4,
+        "bedList": [
+            "double",
+            "single",
+            "single"
+        ],
+        "comments": "",
         "costPPPN": 200,
+        "guestNum": 4,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 217,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "mountain",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
-            "double",
             "single",
             "single"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
+        "comments": "",
         "costPPPN": 200,
+        "guestNum": 2,
+        "hasChildBed": true,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 218,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
         "roomType": "standard",
         "roomView": "lake",
-        "bedList": [
-            "single",
-            "single"
-        ],
-        "comments": ""
+        "roomstatus": "unknown"
     },
     {
-        "guestNum": 2,
-        "costPPPN": 200,
-        "roomNum": 219,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
-        "roomType": "standard",
-        "roomView": "lake",
         "bedList": [
             "double"
         ],
-        "comments": "Disabled room"
-    },
-    {
-        "guestNum": 4,
-        "costPPPN": 250,
-        "roomNum": 220,
-        "hasTV": false,
+        "comments": "Disabled room",
+        "costPPPN": 200,
+        "guestNum": 2,
+        "hasChildBed": true,
         "hasMiniBar": false,
         "hasSauna": false,
-        "hasChildBed": true,
-        "roomstatus": "unknown",
-        "roomType": "luxurious",
+        "hasTV": false,
+        "roomNum": 219,
+        "roomType": "standard",
         "roomView": "lake",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "double",
             "single",
             "single"
         ],
-        "comments": ""
-    },
-    {
-        "guestNum": 2,
-        "costPPPN": 200,
-        "roomNum": 301,
-        "hasTV": false,
+        "comments": "",
+        "costPPPN": 250,
+        "guestNum": 4,
+        "hasChildBed": true,
         "hasMiniBar": false,
         "hasSauna": false,
-        "hasChildBed": false,
-        "roomstatus": "unknown",
-        "roomType": "standard",
-        "roomView": "lake view",
+        "hasTV": false,
+        "roomNum": 220,
+        "roomType": "luxurious",
+        "roomView": "lake",
+        "roomstatus": "unknown"
+    },
+    {
         "bedList": [
             "single",
             "single"
         ],
-        "comments": ""
+        "comments": "",
+        "costPPPN": 200,
+        "guestNum": 2,
+        "hasChildBed": false,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
+        "roomNum": 301,
+        "roomType": "standard",
+        "roomView": "lake view",
+        "roomstatus": "unknown"
     },
     {
-        "guestNum": 2,
+        "bedList": [
+            "double"
+        ],
+        "comments": "",
         "costPPPN": 250,
+        "guestNum": 2,
+        "hasChildBed": false,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
         "roomNum": 302,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": false,
-        "roomstatus": "unknown",
         "roomType": "luxurious",
         "roomView": "lake view",
-        "bedList": [
-            "double"
-        ],
-        "comments": ""
+        "roomstatus": "unknown"
     },
     {
-        "guestNum": 2,
-        "costPPPN": 250,
-        "roomNum": 303,
-        "hasTV": false,
-        "hasMiniBar": false,
-        "hasSauna": false,
-        "hasChildBed": false,
-        "roomstatus": "unknown",
-        "roomType": "luxurious",
-        "roomView": "lake view",
         "bedList": [
             "double"
         ],
-        "comments": ""
+        "comments": "",
+        "costPPPN": 250,
+        "guestNum": 2,
+        "hasChildBed": false,
+        "hasMiniBar": false,
+        "hasSauna": false,
+        "hasTV": false,
+        "roomNum": 303,
+        "roomType": "luxurious",
+        "roomView": "lake view",
+        "roomstatus": "unknown"
     }
 ]
