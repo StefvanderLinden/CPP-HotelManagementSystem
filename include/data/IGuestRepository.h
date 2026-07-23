@@ -10,4 +10,5 @@ public:
     virtual Guest findByGuestId(long guestId) = 0;
     virtual void update(const Guest& guest) = 0;
     virtual void remove(long guestId) = 0;
+    virtual long getNewId() = 0;
 };

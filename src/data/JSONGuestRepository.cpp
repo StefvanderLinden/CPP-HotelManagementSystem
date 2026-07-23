@@ -99,3 +99,9 @@ void JSONGuestRepository::remove(long guestId) {
         MolvenoUtil::writeJSONData(_FILEPATH, guestData);
     }
 }
+long JSONGuestRepository::getNewId()
+{
+    auto guestData = getJSONData(FILEPATH);
+    auto lastGuest = guestData.at(guestData.size()-1);
+    return (long) lastGuest.at("id") + 1;
+}

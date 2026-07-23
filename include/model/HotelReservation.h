@@ -16,7 +16,7 @@ struct HotelReservation {
     std::chrono::year_month_day startDate;
     std::chrono::year_month_day endDate;
 
-    long guestId;
+    long contactGuestID;
 
     std::vector<int> roomList;
 
