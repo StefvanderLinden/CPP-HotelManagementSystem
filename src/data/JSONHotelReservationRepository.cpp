@@ -77,7 +77,7 @@ void JSONHotelReservationRepository::update(const HotelReservation &reservation)
 
     for (auto &reservationJSON : reservationData) {
         if (reservation.bookingNumber == reservationJSON["bookingNumber"].get<long>()) {
-            json reservationJSON = reservationToJSON(reservation);
+            reservationJSON = reservationToJSON(reservation);
             reservationFound = true;
             break;
         }

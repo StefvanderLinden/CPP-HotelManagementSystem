@@ -69,7 +69,7 @@ void JSONGuestRepository::update(const Guest &guest) {
 
     for (auto &guestJSON : guestData) {
         if (guest.id == guestJSON["id"].get<long>()) {
-            json guestJSON = guestToJSON(guest);
+            guestJSON = guestToJSON(guest);
             guestFound = true;
             break;
         }
