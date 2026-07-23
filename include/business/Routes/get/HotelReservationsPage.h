@@ -10,7 +10,7 @@ public:
     virtual std::string getPath() override;
     virtual std::function<void(const httplib::Request &, httplib::Response &)> getHandler() override;
 private:
-    std::string getTable(const std::vector<HotelReservation> hotelReservations);
+    std::string getTable(const std::unordered_map<long, HotelReservation> &hotelReservations);
 
     std::unique_ptr<IHotelReservationRepository> hotelReservationRepository;
     HotelReservation selected;
