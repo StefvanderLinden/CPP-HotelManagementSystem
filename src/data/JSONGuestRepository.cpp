@@ -1,28 +1,14 @@
 #include "data/JSONGuestRepository.h"
-#include "json.hpp"
-#include <fstream>
-#include <iostream>
-#include <string>
+#include "util/JSONUtil.h"
 
 using json = nlohmann::json;
 
-const std::string JSONGuestRepository::FILEPATH = "../data/GuestRepository.json";
-
-json JSONGuestRepository::getJSONData(const std::string& filePath) {
-    auto inputFile = std::ifstream{filePath};
-    auto output = json::parse(inputFile);
-    inputFile.close();
-    return output;
-}
-
-void JSONGuestRepository::writeJSONData(const std::string& filePath, const json& JSONData) {
-    auto outputFile = std::ofstream{filePath};
-    outputFile << std::setw(4) << JSONData << std::endl;
-    outputFile.close();
-}
+JSONGuestRepository::JSONGuestRepository() :
+    _FILEPATH{"../assets/guests_repository.json"}
+{}
 
 json JSONGuestRepository::guestToJSON(const Guest &guest) {
-    return json{
+    return json {
         {"id", guest.id},
         {"idType", guest.idType},
         {"firstName", guest.firstName},
@@ -47,26 +33,26 @@ Guest JSONGuestRepository::JSONToGuest(const json &guestJSON) {
 
 void JSONGuestRepository::save(const Guest &guest) {
     json guestJSON = guestToJSON(guest);
-
-    auto guestData = getJSONData(FILEPATH);
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
     guestData.emplace_back(guestJSON);
-    writeJSONData(FILEPATH, guestData);
+    MolvenoUtil::writeJSONData(_FILEPATH, guestData);
 }
 
-std::vector<Guest> JSONGuestRepository::findAll() {
-    std::vector<Guest> guests;
-    auto guestData = getJSONData(FILEPATH);
+std::unordered_map<long, Guest> JSONGuestRepository::findAll() {
+    std::unordered_map<long, Guest> guests;
+    //std::vector<Guest> guests;
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
 
     for (auto &guestJSON : guestData) {
         Guest guest = JSONToGuest(guestJSON);
-        guests.emplace_back(guest);
+        guests.insert({guestJSON["id"].get<long>(), guest});
     }
 
     return guests;
 }
 
 Guest JSONGuestRepository::findByGuestId(long guestId) {
-    auto guestData = getJSONData(FILEPATH);
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
 
     for (auto &guestJSON : guestData) {
         if (guestId == guestJSON["id"].get<long>()) {
@@ -78,7 +64,7 @@ Guest JSONGuestRepository::findByGuestId(long guestId) {
 }
 
 void JSONGuestRepository::update(const Guest &guest) {
-    auto guestData = getJSONData(FILEPATH);
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
     bool guestFound = false;
 
     for (auto &guestJSON : guestData) {
@@ -90,12 +76,12 @@ void JSONGuestRepository::update(const Guest &guest) {
     }
 
     if (guestFound) {
-        writeJSONData(FILEPATH, guestData);
+        MolvenoUtil::writeJSONData(_FILEPATH, guestData);
     }
 }
 
 void JSONGuestRepository::remove(long guestId) {
-    auto guestData = getJSONData(FILEPATH);
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
     auto iterator = guestData.begin();
     bool guestFound = false;
 
@@ -110,12 +96,11 @@ void JSONGuestRepository::remove(long guestId) {
     }
 
     if (guestFound) {
-        writeJSONData(FILEPATH, guestData);
+        MolvenoUtil::writeJSONData(_FILEPATH, guestData);
     }
 }
-long JSONGuestRepository::getNewId()
-{
-    auto guestData = getJSONData(FILEPATH);
+long JSONGuestRepository::getNewId() {
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
     auto lastGuest = guestData.at(guestData.size()-1);
     return (long) lastGuest.at("id") + 1;
 }
