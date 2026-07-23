@@ -4,13 +4,17 @@
 #include <iostream>
 #include "util/JSONUtil.h"
 
-void JSONHotelRoomRepository::save(const HotelRoom &room)
-{
+JSONHotelRoomRepository::JSONHotelRoomRepository()
+    : _FILEPATH{"../assets/hotelrooms_repository.json"}
+{}
+
+void JSONHotelRoomRepository::save(const HotelRoom &room){
+
 }
 
 std::unordered_map<int, HotelRoom> JSONHotelRoomRepository::findAll() {
     std::unordered_map<int, HotelRoom> hotelRooms;
-    auto hotelRoomsJson = MolvenoUtil::readJSONData("../assets/hotelrooms_repository.json");
+    auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
 
     for (auto &hotelRoom : hotelRoomsJson) {
         hotelRooms.insert({hotelRoom["roomNum"].get<int>(), hotelRoom.get<HotelRoom>()});
@@ -20,7 +24,7 @@ std::unordered_map<int, HotelRoom> JSONHotelRoomRepository::findAll() {
 }
 
 HotelRoom JSONHotelRoomRepository::findByRoomNumber(int roomNumber) {
-    auto hotelRoomsJson = MolvenoUtil::readJSONData("../assets/hotelrooms_repository.json");
+    auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
 
     for (auto &hotelRoom : hotelRoomsJson) {
         if (hotelRoom["roomNum"].get<int>() == roomNumber) {
