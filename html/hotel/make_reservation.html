@@ -90,6 +90,7 @@
                     <select name="id_type" id="selectIdType" class="col-md-4">
                         <option>ID Kaart</option>
                         <option>Paspoort</option>
+                        <option>Rijbewijs</option>
                     </select>
                 </div>
             </div>
@@ -246,8 +247,9 @@
                     <div class="row"> <!-- WITH BREAKFAST ROW -->
                         <label for="breakfastSwitch" class="col-auto form-check-label">Inclusief Ontbijt: </label>
                         <div class="col form-check form-switch">
+                            <input type="hidden", name="with_breakfast" value="false">
                             <input id="breakfastSwitch" class="form-check-input" type="checkbox" role="switch"
-                                name="with_breakfast">
+                                name="with_breakfast" value="true">
                         </div>
                     </div>
 

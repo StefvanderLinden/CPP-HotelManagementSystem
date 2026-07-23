@@ -1,6 +1,7 @@
 #include "business/routes/get/HotelReservationsPage.h"
 #include "presentation/htmlBuilders/PageBuilder.h"
 #include "presentation/htmlBuilders/TableBuilder.h"
+#include "data/JSONGuestRepository.h"
 #include "util/FileUtil.h"
 #include "util/GuestEnumToString.h"
 #include <string>
@@ -98,7 +99,7 @@ HotelReservationsPage::getHandler() {
       if (selected.bookingNumber != 0) {
         htmlInserts["reservationDetails"] = MolvenoUtil::getStringFromFile(
             "../html/hotel/reservationdetails.html");
-        auto guest = selected.contact;
+        Guest guest = JSONGuestRepository{}.findByGuestId(selected.contactGuestID);
         replacements["mailAddress"] = guest.mailAddress;
         replacements["phoneNum"] = guest.phoneNum;
         replacements["numberOfGuests"] =
@@ -121,7 +122,7 @@ HotelReservationsPage::getHandler() {
             if (!roomNumbers.empty()) {
               roomNumbers += ", ";
             }
-            roomNumbers += std::to_string(room.roomNum);
+            roomNumbers += std::to_string(room);
           }
           return roomNumbers.empty() ? "Geen kamers" : roomNumbers;
         }();
@@ -147,15 +148,16 @@ std::string HotelReservationsPage::getTable(
       if (!roomNumbers.empty()) {
         roomNumbers += ", ";
       }
-      roomNumbers += std::to_string(room.roomNum);
+      roomNumbers += std::to_string(room);
     }
     auto formatDate = [](std::chrono::year_month_day date) {
       return std::format("{:%Y-%m-%d}", date);
     };
+    Guest guest = JSONGuestRepository{}.findByGuestId(reservation.contactGuestID);
     data.push_back(
         {std::to_string(reservation.bookingNumber),
          formatDate(reservation.startDate), formatDate(reservation.endDate),
-         reservation.contact.firstName + " " + reservation.contact.surname,
+         guest.firstName + " " + guest.surname,
          roomNumbers.length() > 0 ? roomNumbers : "Geen kamers"});
   }
   std::vector<std::string> selectedRows;

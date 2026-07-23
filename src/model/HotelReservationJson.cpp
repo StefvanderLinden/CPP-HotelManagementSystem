@@ -1,13 +1,30 @@
 #include "model/HotelReservationJson.h"
+#include "data/JSONGuestRepository.h"
 #include "util/FormatUtil.h"
 #include "json.hpp"
 #include "model/GuestEnums.h"
 #include "iostream"
+#include <string>
 
 HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reservation)
 {
     try {
         nlohmann::json resJSON = nlohmann::json::parse(reservation);
+
+        // make new guest and pass the id to the HotelReservation struct
+        long newGuestId = JSONGuestRepository{}.getNewId();
+        auto newGuest =  Guest{
+                .id = newGuestId,
+                .idType = GuestEnums::getIDType(resJSON["id_type"]),
+                .firstName = resJSON["first_name"],
+                .surname = resJSON["last_name"],
+                .mailAddress = resJSON["email"],
+                .homeAddress = resJSON["adress"],
+                .phoneNum = resJSON["phone_number"]
+            };
+        
+        // Save the guest to the repository
+        JSONGuestRepository{}.save(newGuest);
 
         // if number field is empty initialize to 0
         if (resJSON["guest_amount"] == "") {
@@ -17,6 +34,14 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
             resJSON["total_price"] = 0;
         }
 
+        // format rooms to int vector
+        std::vector<int> roomsFormatted;
+        auto roomStrings = resJSON["rooms"];
+
+        for (std::string room : roomStrings){
+            std::erase(room, '.');
+            roomsFormatted.emplace_back(std::stoi(room));
+        }
         
         HotelReservation newReservation{
             .bookingNumber = 0, 
@@ -29,17 +54,9 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
             .startDate = MolvenoUtil::stringToYearMonthDay(resJSON["date_start"]),
             .endDate = MolvenoUtil::stringToYearMonthDay(resJSON["date_end"]),
 
-            .contact = Guest{
-                .id = 0, 
-                .idType = GuestEnums::getIDType(resJSON["id_type"]),
-                .firstName = resJSON["first_name"],
-                .surname = resJSON["last_name"],
-                .mailAddress = resJSON["email"],
-                .homeAddress = resJSON["adress"],
-                .phoneNum = resJSON["phone_number"]
-            }, 
+            .contactGuestID = newGuestId,
 
-            .roomList = {},
+            .roomList = roomsFormatted,
             
             .comments = ""
         };
