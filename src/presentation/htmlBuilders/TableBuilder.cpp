@@ -1,4 +1,5 @@
 #include "presentation/htmlBuilders/TableBuilder.h"
+#include <string>
 
 TableBuilder &TableBuilder::withData(const std::vector<std::vector<std::string>> &data)
 {
@@ -14,7 +15,13 @@ TableBuilder &TableBuilder::withHeaders(const std::vector<std::string> &headers)
 
 TableBuilder &TableBuilder::withRowLinks(const std::string& path)
 {
-    this->links = path;
+    this->_links = path;
+    return *this;
+}
+
+TableBuilder &TableBuilder::withSelectedRows(const std::vector<std::string>& selectedRows)
+{
+    this->_selectedRows = selectedRows;
     return *this;
 }
 
@@ -28,9 +35,17 @@ std::string TableBuilder::build()
         }
         html += "</tr></thead>";
     }
+    std::string selectedRowClass = " class=\"table-primary\"";
     html += "<tbody>";
     for(auto row : _data){
-        html += "<tr onclick=\"window.location='" + links + row[0] + "'\" style=\"cursor: pointer;\">";
+        bool isSelectedRow = false;
+        for(std::string selectedRow : _selectedRows){
+            if(selectedRow == row[0]){
+                isSelectedRow = true;
+                break;
+            }
+        }
+        html += "<tr " + (isSelectedRow ? selectedRowClass : "") + "onclick=\"window.location='" + _links + row[0] + "'\" style=\"cursor: pointer;\">";
         for(auto cell : row){
             html += "<td>" + cell + "</td>";
         }
