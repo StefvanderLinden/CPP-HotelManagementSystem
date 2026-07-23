@@ -1,5 +1,6 @@
 #include "data/JSONGuestRepository.h"
 #include "util/JSONUtil.h"
+#include <iostream>
 
 using json = nlohmann::json;
 
@@ -39,6 +40,7 @@ void JSONGuestRepository::save(const Guest &guest) {
 }
 
 std::unordered_map<long, Guest> JSONGuestRepository::findAll() {
+    std::cout << "heeeeeenk";
     std::unordered_map<long, Guest> guests;
     //std::vector<Guest> guests;
     auto guestData = MolvenoUtil::readJSONData(_FILEPATH);

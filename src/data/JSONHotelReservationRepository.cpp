@@ -1,6 +1,7 @@
 #include "data/JSONHotelReservationRepository.h"
 #include "util/FormatUtil.h"
 #include "util/JSONUtil.h"
+#include <iostream>
 
 using json = nlohmann::json;
 
@@ -47,12 +48,19 @@ void JSONHotelReservationRepository::save(const HotelReservation &reservation) {
 }
 
 std::unordered_map<long, HotelReservation> JSONHotelReservationRepository::findAll() {
+        std::cout << "vis";
+
     std::unordered_map<long, HotelReservation> reservations;
     auto reservationData = MolvenoUtil::readJSONData(_FILEPATH);
+    std::cout << "john";
 
     for (auto &reservationJSON : reservationData) {
+            std::cout << "we gaan ff gekke henkie doen";
+
         HotelReservation reservation = JSONToReservation(reservationJSON);
         reservations.insert({reservationJSON["bookingNumber"].get<long>(), reservation});
+            std::cout << "dolfje weerwolfje";
+
     }
 
     return reservations;
