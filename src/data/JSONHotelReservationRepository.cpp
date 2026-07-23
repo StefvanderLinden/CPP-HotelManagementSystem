@@ -1,7 +1,7 @@
 #include "data/JSONHotelReservationRepository.h"
+#include "model/HotelReservation.h"
 #include "util/FormatUtil.h"
 #include "util/JSONUtil.h"
-#include <iostream>
 
 using json = nlohmann::json;
 
@@ -25,7 +25,8 @@ json JSONHotelReservationRepository::reservationToJSON(const HotelReservation &r
 }
 
 HotelReservation JSONHotelReservationRepository::JSONToReservation(const json &reservationJSON) {
-    return HotelReservation{
+    HotelReservation res = 
+    {
         reservationJSON["bookingNumber"].get<long>(),
         reservationJSON["numberOfGuests"].get<int>(),
         reservationJSON["isPaid"].get<bool>(),
@@ -38,6 +39,7 @@ HotelReservation JSONHotelReservationRepository::JSONToReservation(const json &r
         reservationJSON["roomList"].get<std::vector<int>>(),
         reservationJSON["comments"].get<std::string>()
     };
+    return res;
 }
 
 void JSONHotelReservationRepository::save(const HotelReservation &reservation) {
@@ -48,19 +50,11 @@ void JSONHotelReservationRepository::save(const HotelReservation &reservation) {
 }
 
 std::unordered_map<long, HotelReservation> JSONHotelReservationRepository::findAll() {
-        std::cout << "vis";
-
     std::unordered_map<long, HotelReservation> reservations;
     auto reservationData = MolvenoUtil::readJSONData(_FILEPATH);
-    std::cout << "john";
-
     for (auto &reservationJSON : reservationData) {
-            std::cout << "we gaan ff gekke henkie doen";
-
         HotelReservation reservation = JSONToReservation(reservationJSON);
         reservations.insert({reservationJSON["bookingNumber"].get<long>(), reservation});
-            std::cout << "dolfje weerwolfje";
-
     }
 
     return reservations;
