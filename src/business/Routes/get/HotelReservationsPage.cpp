@@ -68,7 +68,7 @@ HotelReservationsPage::getHandler() {
         for (const auto &room : selected.roomList) {
           rooms.push_back(allHotelRooms[room]);
         }
-        htmlInserts["rooms"] = rooms.empty() ? "Geen kamers" : getRoomsTable(rooms);
+        replacements["rooms"] = rooms.empty() ? "Geen kamers" : getRoomsTable(rooms);
       }
     }
     std::string tableHtml = getTable(reservations);
@@ -121,9 +121,9 @@ std::string HotelReservationsPage::getRoomsTable(const std::vector<HotelRoom> &r
   TableBuilder tableBuilder;
   std::vector<std::string> headers = {"nr", "type", "aantal gasten"};
   std::vector<std::vector<std::string>> data;
-
   for (const auto &room : rooms) {
+
     data.push_back({std::to_string(room.roomNum), EnumToString::getRoomTypeString(room.roomType), std::to_string(room.guestNum)});
   }
-  return tableBuilder.withHeaders(headers).withData(data).build();
+  return "<table class=\"table\">" + tableBuilder.withHeaders(headers).withData(data).build() + "</table>";
 }
