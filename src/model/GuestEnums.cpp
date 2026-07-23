@@ -17,7 +17,8 @@ PaymentMethod GuestEnums::getPaymentMethod(std::string method)
 IDType GuestEnums::getIDType(std::string idType) {
     static std::map<std::string, IDType> IDTypeMap {
         {"ID Kaart", IDType::ID_CARD}, 
-        {"Paspoort", IDType::PASSPORT}
+        {"Paspoort", IDType::PASSPORT},
+        {"Rijbewijs", IDType::DRIVERS_LICENSE}
     };
 
     return IDTypeMap[idType];

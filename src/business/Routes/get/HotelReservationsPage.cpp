@@ -5,6 +5,7 @@
 #include "util/FileUtil.h"
 #include "util/GuestEnumToString.h"
 #include <string>
+#include <unordered_map>
 
 RouteType HotelReservationsPage::getRouteType() { return RouteType::GET; }
 
@@ -15,14 +16,16 @@ HotelReservationsPage::getHandler() {
   return [&](const httplib::Request &req, httplib::Response &res) {
     PageBuilder pageBuilder;
     pageBuilder.withTemplate("../html/hotel/reservations.html");
+
+    std::unordered_map<std::string, std::string> htmlInserts;
     std::unordered_map<std::string, std::string> replacements;
-    std::vector<HotelReservation>
-        reservations /* = hotelReservationRepository->findAll()*/;
-    std::string tableHtml = getTable(reservations);
-    replacements["table"] = tableHtml;
+    using namespace std::chrono;
+    std::unordered_map<long, HotelReservation> reservations = hotelReservationRepository->findAll();
+    selected = HotelReservation{};
+    
     std::string makeReservationLink = "/hotel/make_reservation";
     replacements["makeReservationLink"] = makeReservationLink;
-    replacements["reservationDetails"] = R"(
+    htmlInserts["reservationDetails"] = R"(
         <div class="border rounded-3 p-3 h-100
                     d-flex align-items-center
                     justify-content-center">
@@ -36,15 +39,13 @@ HotelReservationsPage::getHandler() {
     if (req.has_param("bookingNumber")) {
       int bookingNumber = std::stoi(req.get_param_value("bookingNumber"));
 
-      HotelReservation selected /*=
-          hotelReservationRepository
-              ->findByBookingNumber(bookingNumber)*/
-          ;
+      selected = reservations[bookingNumber];
       
+
       if (selected.bookingNumber != 0) {
-        replacements["reservationDetails"] = MolvenoUtil::getStringFromFile(
+        htmlInserts["reservationDetails"] = MolvenoUtil::getStringFromFile(
             "../html/hotel/reservationdetails.html");
-        Guest guest = JSONGuestRepository{}.findByGuestId(selected.contactGuestID);
+        Guest guest = guestRepository->findByGuestId(selected.contactGuestID);
         replacements["mailAddress"] = guest.mailAddress;
         replacements["phoneNum"] = guest.phoneNum;
         replacements["numberOfGuests"] =
@@ -73,13 +74,16 @@ HotelReservationsPage::getHandler() {
         }();
       }
     }
-    pageBuilder.fillPlaceHolders(replacements);
+    std::string tableHtml = getTable(reservations);
+    htmlInserts["table"] = tableHtml;
+    htmlInserts["navbar"] = MolvenoUtil::getStringFromFile("../html/navigationBar.html");
+    pageBuilder.fillPlaceHolders(htmlInserts).fillPlaceHolders(replacements);
     res.set_content(pageBuilder.build(), "text/html");
   };
 }
 
 std::string HotelReservationsPage::getTable(
-    const std::vector<HotelReservation> hotelReservations) {
+    const std::unordered_map<long, HotelReservation> &hotelReservations) {
   TableBuilder tableBuilder;
   std::vector<std::string> headers = {"Nummer", "Startdatum", "Einddatum",
                                       "Naam", "Kamers"};
@@ -87,7 +91,7 @@ std::string HotelReservationsPage::getTable(
 
   for (const auto &reservation : hotelReservations) {
     std::string roomNumbers;
-    for (const auto &room : reservation.roomList) {
+    for (const auto &room : reservation.second.roomList) {
       if (!roomNumbers.empty()) {
         roomNumbers += ", ";
       }
@@ -96,15 +100,18 @@ std::string HotelReservationsPage::getTable(
     auto formatDate = [](std::chrono::year_month_day date) {
       return std::format("{:%Y-%m-%d}", date);
     };
-    Guest guest = JSONGuestRepository{}.findByGuestId(reservation.contactGuestID);
+    Guest guest = JSONGuestRepository{}.findByGuestId(reservation.second.contactGuestID);
     data.push_back(
-        {std::to_string(reservation.bookingNumber),
-         formatDate(reservation.startDate), formatDate(reservation.endDate),
+        {std::to_string(reservation.second.bookingNumber),
+         formatDate(reservation.second.startDate), formatDate(reservation.second.endDate),
          guest.firstName + " " + guest.surname,
          roomNumbers.length() > 0 ? roomNumbers : "Geen kamers"});
   }
-
+  std::vector<std::string> selectedRows;
+  if (selected.bookingNumber != 0) {
+    selectedRows.push_back(std::to_string(selected.bookingNumber));
+  }
   tableBuilder.withHeaders(headers).withData(data).withRowLinks(
-      getPath() + "?bookingNumber=");
+      getPath() + "?bookingNumber=").withSelectedRows(selectedRows);
   return "<table class=\"table\">" + tableBuilder.build() + "</table>";
 }

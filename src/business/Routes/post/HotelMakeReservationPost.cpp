@@ -1,5 +1,6 @@
 #include "business/routes/post/HotelMakeReservationPost.h"
 #include "model/HotelReservationJson.h"
+#include "data/JSONHotelReservationRepository.h"
 RouteType HotelMakeReservationPost::getRouteType()
 {
     return RouteType::POST;
@@ -22,7 +23,8 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelMakeRese
         HotelReservation hotelReservation = HotelReservationJson::JSONToHotelReservation(hotelReservationJSON);
 
         // TODO: save the hotel reservation
+        JSONHotelReservationRepository{}.save(hotelReservation);
 
-        std::cout << hotelReservationJSON << std::endl;
+        std::cout << "saved reservation: " << hotelReservation.bookingNumber << std::endl;
     };
 }

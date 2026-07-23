@@ -4,42 +4,71 @@
 #include <iostream>
 #include "util/JSONUtil.h"
 
-void JSONHotelRoomRepository::save(const HotelRoom &room)
-{
+JSONHotelRoomRepository::JSONHotelRoomRepository()
+    : _FILEPATH{"../assets/hotelrooms_repository.json"}
+{}
+
+void JSONHotelRoomRepository::save(const HotelRoom &room){
+    auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
+    hotelRoomsJson.emplace_back(room);
+    MolvenoUtil::writeJSONData(_FILEPATH, hotelRoomsJson);
 }
 
-std::vector<HotelRoom> JSONHotelRoomRepository::findAll()
-{
-    // initialize emty hotelrooms vector
-    std::vector<HotelRoom> hotelRooms;
+std::unordered_map<int, HotelRoom> JSONHotelRoomRepository::findAll() {
+    std::unordered_map<int, HotelRoom> hotelRooms;
+    auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
 
-    // load json from file into hotelRoomsJson object
-    auto hotelRoomsJson = MolvenoUtil::readJSONData("../assets/hotelrooms_repository.json");
-
-    for (auto hotelRoom : hotelRoomsJson) {
-        hotelRooms.emplace_back(hotelRoom.get<HotelRoom>());
+    for (auto &hotelRoom : hotelRoomsJson) {
+        hotelRooms.insert({hotelRoom["roomNum"].get<int>(), hotelRoom.get<HotelRoom>()});
     }
 
     return hotelRooms;
 }
 
-HotelRoom JSONHotelRoomRepository::findByRoomNumber(int roomNumber)
-{
-    auto hotelRooms = findAll();
-    for (auto hotelRoom : hotelRooms) {
-        if (hotelRoom.roomNum == roomNumber) {
-            return hotelRoom;
+HotelRoom JSONHotelRoomRepository::findByRoomNumber(int roomNumber) {
+    auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
+
+    for (auto &hotelRoom : hotelRoomsJson) {
+        if (hotelRoom["roomNum"].get<int>() == roomNumber) {
+            return hotelRoom.get<HotelRoom>();
         }
     }
 
-    std::cerr << "couldn't find hotelroom by number (JSONHotelRoomRepository.cpp l26)";
     return HotelRoom{.roomNum = -1};
 }
 
-void JSONHotelRoomRepository::update(const HotelRoom &room)
-{
+void JSONHotelRoomRepository::update(const HotelRoom &room) {
+    auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
+    bool roomFound = false;
+
+    for (auto &hotelRoom : hotelRoomsJson) {
+        if (hotelRoom["roomNum"].get<int>() == room.roomNum) {
+            hotelRoom = room;
+            roomFound = true;
+            break;
+        }
+    }
+
+    if (roomFound) {
+        MolvenoUtil::writeJSONData(_FILEPATH, hotelRoomsJson);
+    }
 }
 
-void JSONHotelRoomRepository::remove(int roomNumber)
-{
+void JSONHotelRoomRepository::remove(int roomNumber) {
+    auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
+    auto iterator = hotelRoomsJson.begin();
+    auto roomFound = false;
+
+    for (auto &hotelRoom : hotelRoomsJson) {
+        if (hotelRoom["roomNum"].get<int>() == roomNumber) {
+            hotelRoomsJson.erase(iterator);
+            roomFound = true;
+            break;
+        }
+        iterator++;
+    }
+
+    if (roomFound) {
+        MolvenoUtil::writeJSONData(_FILEPATH, hotelRoomsJson);
+    }
 }

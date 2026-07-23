@@ -7,7 +7,8 @@
         {
         {IDType::UNKNOWN, "Onbekend"},
         {IDType::PASSPORT, "Paspoort"},
-        {IDType::ID_CARD, "ID-kaart"}
+        {IDType::ID_CARD, "ID-kaart"},
+        {IDType::DRIVERS_LICENSE, "Rijbewijs"}
         };
         return idTypeMap[idType];
     }
