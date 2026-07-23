@@ -5,6 +5,7 @@
 #include "model/GuestEnums.h"
 #include "iostream"
 #include <string>
+#include "data/JSONHotelReservationRepository.h"
 
 HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reservation)
 {
@@ -42,10 +43,10 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
             std::erase(room, '.');
             roomsFormatted.emplace_back(std::stoi(room));
         }
-        
+
         HotelReservation newReservation{
-            .bookingNumber = 0, 
-            .numberOfGuests = resJSON["guest_amount"], 
+            .bookingNumber = JSONHotelReservationRepository{}.getNewBookingNumber(),
+            .numberOfGuests = resJSON["guest_amount"],
             .isPaid = resJSON["has_payed"],
             .hasBreakfast = resJSON["with_breakfast"],
             .totalPrice = resJSON["total_price"],
@@ -57,10 +58,9 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
             .contactGuestID = newGuestId,
 
             .roomList = roomsFormatted,
-            
-            .comments = ""
-        };
-        
+
+            .comments = ""};
+
         return newReservation;
     } catch (const nlohmann::json::exception& e) {
         std::cerr << "JSON Parsing Error: " << e.what() << '\n';
