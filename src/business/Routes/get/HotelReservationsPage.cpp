@@ -5,6 +5,7 @@
 #include "util/FileUtil.h"
 #include "util/GuestEnumToString.h"
 #include <string>
+#include <unordered_map>
 
 RouteType HotelReservationsPage::getRouteType() { return RouteType::GET; }
 
@@ -19,57 +20,7 @@ HotelReservationsPage::getHandler() {
     std::unordered_map<std::string, std::string> htmlInserts;
     std::unordered_map<std::string, std::string> replacements;
     using namespace std::chrono;
-    std::vector<HotelReservation> reservations = {
-        // Reservation 1: Paid luxury stay
-        {.bookingNumber = 1001,
-         .numberOfGuests = 2,
-         .isPaid = true,
-         .hasBreakfast = true,
-         .totalPrice = 600.00,
-         .paymentMethod = PaymentMethod::CREDIT,
-         .startDate = 2026y / August / 1d,
-         .endDate = 2026y / August / 5d,
-         .contact = {101, IDType::PASSPORT, "Sarah", "Connor",
-                     "sarah@example.com", "123 Main St", "+123456789"},
-         .roomList = {{2,
-                       75.0,
-                       101,
-                       true,
-                       true,
-                       true,
-                       false,
-                       RoomStatus::OCCUPIED,
-                       RoomType::LUXURY,
-                       RoomView::LAKE,
-                       {BedType::DOUBLE},
-                       "VIP Guest"}},
-         .comments = "Anniversary stay"},
-        // Reservation 2: Unpaid budget stay
-        {.bookingNumber = 1002,
-         .numberOfGuests = 1,
-         .isPaid = false,
-         .hasBreakfast = false,
-         .totalPrice = 150.00,
-         .paymentMethod = PaymentMethod::CASH,
-         .startDate = 2026y / September / 10d,
-         .endDate = 2026y / September / 12d,
-         .contact = {102, IDType::ID_CARD, "John", "Doe", "johndoe@example.com",
-                     "456 Oak Rd", "+987654321"},
-         .roomList = {{1,
-                       75.0,
-                       202,
-                       true,
-                       false,
-                       false,
-                       false,
-                       RoomStatus::FREE,
-                       RoomType::ECONOMY,
-                       RoomView::STANDARD,
-                       {BedType::SINGLE},
-                       ""}},
-         .comments = "Will pay upon arrival"}};
-
-    /* = hotelReservationRepository->findAll()*/;
+    std::unordered_map<long, HotelReservation> reservations /*= hotelReservationRepository->findAll()*/;
     selected = HotelReservation{};
     
     std::string makeReservationLink = "/hotel/make_reservation";
@@ -88,18 +39,13 @@ HotelReservationsPage::getHandler() {
     if (req.has_param("bookingNumber")) {
       int bookingNumber = std::stoi(req.get_param_value("bookingNumber"));
 
-      for (const auto &res : reservations) {
-        if (res.bookingNumber == bookingNumber) {
-          selected = res;
-          break;
-        }
-      }
+      selected = reservations[bookingNumber];
       
 
       if (selected.bookingNumber != 0) {
         htmlInserts["reservationDetails"] = MolvenoUtil::getStringFromFile(
             "../html/hotel/reservationdetails.html");
-        Guest guest = JSONGuestRepository{}.findByGuestId(selected.contactGuestID);
+        Guest guest/* = JSONGuestRepository{}.findByGuestId(selected.contactGuestID)*/;
         replacements["mailAddress"] = guest.mailAddress;
         replacements["phoneNum"] = guest.phoneNum;
         replacements["numberOfGuests"] =
@@ -130,13 +76,14 @@ HotelReservationsPage::getHandler() {
     }
     std::string tableHtml = getTable(reservations);
     htmlInserts["table"] = tableHtml;
+    htmlInserts["navbar"] = MolvenoUtil::getStringFromFile("../html/navigationBar.html");
     pageBuilder.fillPlaceHolders(htmlInserts).fillPlaceHolders(replacements);
     res.set_content(pageBuilder.build(), "text/html");
   };
 }
 
 std::string HotelReservationsPage::getTable(
-    const std::vector<HotelReservation> hotelReservations) {
+    const std::unordered_map<long, HotelReservation> &hotelReservations) {
   TableBuilder tableBuilder;
   std::vector<std::string> headers = {"Nummer", "Startdatum", "Einddatum",
                                       "Naam", "Kamers"};
@@ -144,7 +91,7 @@ std::string HotelReservationsPage::getTable(
 
   for (const auto &reservation : hotelReservations) {
     std::string roomNumbers;
-    for (const auto &room : reservation.roomList) {
+    for (const auto &room : reservation.second.roomList) {
       if (!roomNumbers.empty()) {
         roomNumbers += ", ";
       }
@@ -153,10 +100,10 @@ std::string HotelReservationsPage::getTable(
     auto formatDate = [](std::chrono::year_month_day date) {
       return std::format("{:%Y-%m-%d}", date);
     };
-    Guest guest = JSONGuestRepository{}.findByGuestId(reservation.contactGuestID);
+    Guest guest = JSONGuestRepository{}.findByGuestId(reservation.second.contactGuestID);
     data.push_back(
-        {std::to_string(reservation.bookingNumber),
-         formatDate(reservation.startDate), formatDate(reservation.endDate),
+        {std::to_string(reservation.second.bookingNumber),
+         formatDate(reservation.second.startDate), formatDate(reservation.second.endDate),
          guest.firstName + " " + guest.surname,
          roomNumbers.length() > 0 ? roomNumbers : "Geen kamers"});
   }
