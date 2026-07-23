@@ -1,8 +1,8 @@
- #include "util/GuestEnumToString.h"
+ #include "util/EnumToString.h"
  #include <unordered_map>
 
     
-    std::string GuestEnums::getIDTypeString(IDType idType) {
+    std::string EnumToString::getIDTypeString(IDType idType) {
         static std::unordered_map<IDType, std::string> idTypeMap = 
         {
         {IDType::UNKNOWN, "Onbekend"},
@@ -13,7 +13,7 @@
         return idTypeMap[idType];
     }
 
-    std::string GuestEnums::getPaymentMethodString(PaymentMethod paymentMethod) {
+    std::string EnumToString::getPaymentMethodString(PaymentMethod paymentMethod) {
         static std::unordered_map<PaymentMethod, std::string> paymentMethodMap = 
         {
         {PaymentMethod::UNKNOWN, "Onbekend"},
@@ -22,4 +22,15 @@
         {PaymentMethod::DEBIT, "Pinpas"}
         };
         return paymentMethodMap[paymentMethod];
+    }
+
+    std::string EnumToString::getRoomTypeString(RoomType roomType) {
+        static std::unordered_map<RoomType, std::string> roomTypeMap = 
+        {
+        {RoomType::UNKNOWN, "Onbekend"},
+        {RoomType::ECONOMY, "Economy"},
+        {RoomType::NORMAL, "Standaard"},
+        {RoomType::LUXURY, "Luxurieus"}
+        };
+        return roomTypeMap[roomType];
     }
