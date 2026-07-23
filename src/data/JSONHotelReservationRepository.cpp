@@ -1,6 +1,4 @@
 #include "data/JSONHotelReservationRepository.h"
-#include "json.hpp"
-#include "model/HotelReservation.h"
 #include "util/FormatUtil.h"
 #include "util/JSONUtil.h"
 
@@ -48,13 +46,13 @@ void JSONHotelReservationRepository::save(const HotelReservation &reservation) {
     MolvenoUtil::writeJSONData(_FILEPATH, reservationData);
 }
 
-std::vector<HotelReservation> JSONHotelReservationRepository::findAll() {
-    std::vector<HotelReservation> reservations;
+std::unordered_map<long, HotelReservation> JSONHotelReservationRepository::findAll() {
+    std::unordered_map<long, HotelReservation> reservations;
     auto reservationData = MolvenoUtil::readJSONData(_FILEPATH);
 
     for (auto &reservationJSON : reservationData) {
         HotelReservation reservation = JSONToReservation(reservationJSON);
-        reservations.emplace_back(reservation);
+        reservations.insert({reservationJSON["bookingNumber"].get<long>(), reservation});
     }
 
     return reservations;
