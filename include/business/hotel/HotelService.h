@@ -1,8 +1,9 @@
 #pragma once
 #include "model/HotelRoom.h"
-#include <vector>
+#include <chrono>
 
 class HotelService {
     public:
-        std::vector<HotelRoom> getFreeHotelRoomsDuring();
+        std::unordered_map<int, HotelRoom> getFreeHotelRoomsDuring(std::chrono::year_month_day startDate, std::chrono::year_month_day endDate);
+        std::string getHtmlTableFromHotelrooms(std::unordered_map<int, HotelRoom> hotelRooms);
 };
