@@ -13,6 +13,7 @@ public:
     Guest findByGuestId(long guestId) override;
     void update(const Guest& guest) override;
     void remove(long guestId) override;
+    long getNewId() override;
 
 private:
     static const std::string FILEPATH;
