@@ -13,5 +13,7 @@ private:
     std::string getTable(const std::vector<HotelReservation> hotelReservations);
 
     std::unique_ptr<IHotelReservationRepository> hotelReservationRepository;
+    HotelReservation selected;
+
     // = std::make_unique<JSONHotelReservationRepository>();
 };

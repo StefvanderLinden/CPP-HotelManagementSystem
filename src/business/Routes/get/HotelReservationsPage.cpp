@@ -14,14 +14,66 @@ HotelReservationsPage::getHandler() {
   return [&](const httplib::Request &req, httplib::Response &res) {
     PageBuilder pageBuilder;
     pageBuilder.withTemplate("../html/hotel/reservations.html");
+
+    std::unordered_map<std::string, std::string> htmlInserts;
     std::unordered_map<std::string, std::string> replacements;
-    std::vector<HotelReservation>
-        reservations /* = hotelReservationRepository->findAll()*/;
-    std::string tableHtml = getTable(reservations);
-    replacements["table"] = tableHtml;
+    using namespace std::chrono;
+    std::vector<HotelReservation> reservations = {
+        // Reservation 1: Paid luxury stay
+        {.bookingNumber = 1001,
+         .numberOfGuests = 2,
+         .isPaid = true,
+         .hasBreakfast = true,
+         .totalPrice = 600.00,
+         .paymentMethod = PaymentMethod::CREDIT,
+         .startDate = 2026y / August / 1d,
+         .endDate = 2026y / August / 5d,
+         .contact = {101, IDType::PASSPORT, "Sarah", "Connor",
+                     "sarah@example.com", "123 Main St", "+123456789"},
+         .roomList = {{2,
+                       75.0,
+                       101,
+                       true,
+                       true,
+                       true,
+                       false,
+                       RoomStatus::OCCUPIED,
+                       RoomType::LUXURY,
+                       RoomView::LAKE,
+                       {BedType::DOUBLE},
+                       "VIP Guest"}},
+         .comments = "Anniversary stay"},
+        // Reservation 2: Unpaid budget stay
+        {.bookingNumber = 1002,
+         .numberOfGuests = 1,
+         .isPaid = false,
+         .hasBreakfast = false,
+         .totalPrice = 150.00,
+         .paymentMethod = PaymentMethod::CASH,
+         .startDate = 2026y / September / 10d,
+         .endDate = 2026y / September / 12d,
+         .contact = {102, IDType::ID_CARD, "John", "Doe", "johndoe@example.com",
+                     "456 Oak Rd", "+987654321"},
+         .roomList = {{1,
+                       75.0,
+                       202,
+                       true,
+                       false,
+                       false,
+                       false,
+                       RoomStatus::FREE,
+                       RoomType::ECONOMY,
+                       RoomView::STANDARD,
+                       {BedType::SINGLE},
+                       ""}},
+         .comments = "Will pay upon arrival"}};
+
+    /* = hotelReservationRepository->findAll()*/;
+    selected = HotelReservation{};
+    
     std::string makeReservationLink = "/hotel/make_reservation";
     replacements["makeReservationLink"] = makeReservationLink;
-    replacements["reservationDetails"] = R"(
+    htmlInserts["reservationDetails"] = R"(
         <div class="border rounded-3 p-3 h-100
                     d-flex align-items-center
                     justify-content-center">
@@ -35,13 +87,16 @@ HotelReservationsPage::getHandler() {
     if (req.has_param("bookingNumber")) {
       int bookingNumber = std::stoi(req.get_param_value("bookingNumber"));
 
-      HotelReservation selected /*=
-          hotelReservationRepository
-              ->findByBookingNumber(bookingNumber)*/
-          ;
+      for (const auto &res : reservations) {
+        if (res.bookingNumber == bookingNumber) {
+          selected = res;
+          break;
+        }
+      }
       
+
       if (selected.bookingNumber != 0) {
-        replacements["reservationDetails"] = MolvenoUtil::getStringFromFile(
+        htmlInserts["reservationDetails"] = MolvenoUtil::getStringFromFile(
             "../html/hotel/reservationdetails.html");
         auto guest = selected.contact;
         replacements["mailAddress"] = guest.mailAddress;
@@ -72,7 +127,9 @@ HotelReservationsPage::getHandler() {
         }();
       }
     }
-    pageBuilder.fillPlaceHolders(replacements);
+    std::string tableHtml = getTable(reservations);
+    htmlInserts["table"] = tableHtml;
+    pageBuilder.fillPlaceHolders(htmlInserts).fillPlaceHolders(replacements);
     res.set_content(pageBuilder.build(), "text/html");
   };
 }
@@ -101,8 +158,11 @@ std::string HotelReservationsPage::getTable(
          reservation.contact.firstName + " " + reservation.contact.surname,
          roomNumbers.length() > 0 ? roomNumbers : "Geen kamers"});
   }
-
+  std::vector<std::string> selectedRows;
+  if (selected.bookingNumber != 0) {
+    selectedRows.push_back(std::to_string(selected.bookingNumber));
+  }
   tableBuilder.withHeaders(headers).withData(data).withRowLinks(
-      getPath() + "?bookingNumber=");
+      getPath() + "?bookingNumber=").withSelectedRows(selectedRows);
   return "<table class=\"table\">" + tableBuilder.build() + "</table>";
 }
