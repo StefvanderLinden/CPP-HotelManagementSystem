@@ -69,3 +69,8 @@ Testing/
 
 # vs code config
 .vscode/
+
+# json repositories
+assets/guest_repository.json
+assets/hotelrooms_repository.json
+assets/reservations_repository.json
