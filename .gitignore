@@ -71,6 +71,6 @@ Testing/
 .vscode/
 
 # json repositories
-assets/guest_repository.json
+assets/guests_repository.json
 assets/hotelrooms_repository.json
 assets/reservations_repository.json
