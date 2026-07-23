@@ -1,6 +1,7 @@
 #include "data/JSONHotelReservationRepository.h"
 #include "util/FormatUtil.h"
 #include "util/JSONUtil.h"
+#include <iostream>
 
 using json = nlohmann::json;
 
