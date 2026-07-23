@@ -59,7 +59,8 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
 
             .roomList = roomsFormatted,
 
-            .comments = ""};
+            .comments = ""
+        };
 
         return newReservation;
     } catch (const nlohmann::json::exception& e) {
