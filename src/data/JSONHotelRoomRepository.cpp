@@ -8,31 +8,26 @@ void JSONHotelRoomRepository::save(const HotelRoom &room)
 {
 }
 
-std::vector<HotelRoom> JSONHotelRoomRepository::findAll()
-{
-    // initialize emty hotelrooms vector
-    std::vector<HotelRoom> hotelRooms;
-
-    // load json from file into hotelRoomsJson object
+std::unordered_map<int, HotelRoom> JSONHotelRoomRepository::findAll() {
+    std::unordered_map<int, HotelRoom> hotelRooms;
     auto hotelRoomsJson = MolvenoUtil::readJSONData("../assets/hotelrooms_repository.json");
 
-    for (auto hotelRoom : hotelRoomsJson) {
-        hotelRooms.emplace_back(hotelRoom.get<HotelRoom>());
+    for (auto &hotelRoom : hotelRoomsJson) {
+        hotelRooms.insert({hotelRoom["roomNum"].get<int>(), hotelRoom.get<HotelRoom>()});
     }
 
     return hotelRooms;
 }
 
-HotelRoom JSONHotelRoomRepository::findByRoomNumber(int roomNumber)
-{
-    auto hotelRooms = findAll();
-    for (auto hotelRoom : hotelRooms) {
-        if (hotelRoom.roomNum == roomNumber) {
-            return hotelRoom;
+HotelRoom JSONHotelRoomRepository::findByRoomNumber(int roomNumber) {
+    auto hotelRoomsJson = MolvenoUtil::readJSONData("../assets/hotelrooms_repository.json");
+
+    for (auto &hotelRoom : hotelRoomsJson) {
+        if (hotelRoom["roomNum"].get<int>() == roomNumber) {
+            return hotelRoom.get<HotelRoom>();
         }
     }
 
-    std::cerr << "couldn't find hotelroom by number (JSONHotelRoomRepository.cpp l26)";
     return HotelRoom{.roomNum = -1};
 }
 
