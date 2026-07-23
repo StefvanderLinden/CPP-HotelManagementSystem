@@ -9,10 +9,13 @@ JSONHotelRoomRepository::JSONHotelRoomRepository()
 {}
 
 void JSONHotelRoomRepository::save(const HotelRoom &room){
-
+    auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
+    hotelRoomsJson.emplace_back(room);
+    MolvenoUtil::writeJSONData(_FILEPATH, hotelRoomsJson);
 }
 
-std::unordered_map<int, HotelRoom> JSONHotelRoomRepository::findAll() {
+std::unordered_map<int, HotelRoom> JSONHotelRoomRepository::findAll()
+{
     std::unordered_map<int, HotelRoom> hotelRooms;
     auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
 
