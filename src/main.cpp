@@ -6,6 +6,7 @@
 #include "business/routes/get/HotelMakeReservationPage.h"
 #include "business/routes/get/HotelReservationsPage.h"
 #include "business/routes/post/HotelMakeReservationPost.h"
+#include "business/Routes/post/HotelDeleteReservationPost.h"
 #include "business/Routes/get/assets/ImageLogo.h"
 
 int main() {
