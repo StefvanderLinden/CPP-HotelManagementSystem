@@ -4,6 +4,8 @@
 #include "data/JSONHotelReservationRepository.h"
 #include "data/JSONHotelRoomRepository.h"
 #include "presentation/htmlBuilders/TableBuilder.h"
+#include "util/RoomEnumToString.h"
+#include <iostream>
 
 std::unordered_map<int, HotelRoom> HotelService::getFreeHotelRoomsDuring(std::chrono::year_month_day selectedStartDate, std::chrono::year_month_day selectedEndDate)
 {
@@ -13,7 +15,7 @@ std::unordered_map<int, HotelRoom> HotelService::getFreeHotelRoomsDuring(std::ch
     
     // add rooms to blockedrooms if reservation overlaps given time range
     for (const auto& [resNum, reservation] : reservations) {
-        if (selectedStartDate <= reservation.startDate && selectedEndDate >= reservation.endDate) {
+        if (selectedStartDate <= reservation.endDate && reservation.startDate <= selectedEndDate) {
             blockedRooms.insert(reservation.roomList.begin(), reservation.roomList.end());
         }
     }
@@ -37,13 +39,14 @@ std::string HotelService::getHtmlTableFromHotelrooms(std::unordered_map<int, Hot
     for (auto& [roomNum, room] : hotelRooms) {
         data.push_back({
             std::to_string(room.roomNum), 
-            room.roomType, 
-            room.guestNum, 
-            room.roomView, 
-            room.bedList, 
-            room.hasChildBed, 
+            RoomEnums::getRoomTypeString(room.roomType), 
+            std::to_string(room.guestNum), 
+            RoomEnums::getRoomViewString(room.roomView), 
+            RoomEnums::getBedTypeFromVector(room.bedList), 
+            room.hasChildBed ? "Yes" : "No", 
             room.comments, 
-            room.costPPPN
+            std::to_string(room.costPPPN)
         });
     }
+    return tableBuilder.withHeaders(headers).withData(data).build();
 }

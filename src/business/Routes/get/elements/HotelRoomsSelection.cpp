@@ -1,4 +1,6 @@
 #include "business/routes/get/elements/HotelRoomsSelection.h"
+#include "util/FormatUtil.h"
+#include "business/hotel/HotelService.h"
 
 RouteType HotelRoomsSelection::getRouteType()
 {
@@ -16,11 +18,23 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelRoomsSel
         // Http request handling
         
         // get startDate and endDate from path parameters
-
-        // get HotelRooms list with availability on those dates
-
-        // convert that list into a table
-
-        // add that table to body response
+        if (req.has_param("selected_start_date") && req.has_param("selected_end_date")) {
+            std::string startDateString =  req.get_param_value("selected_start_date");
+            std::string endDateString = req.get_param_value("selected_end_date");
+            
+            auto startDate = MolvenoUtil::stringToYearMonthDay(startDateString);
+            auto endDate = MolvenoUtil::stringToYearMonthDay(endDateString);
+            
+            // get HotelRooms list with availability on those dates
+            auto freeRooms = HotelService{}.getFreeHotelRoomsDuring(startDate, endDate);
+            
+            // convert that list into a table
+            auto htmlTable = HotelService{}.getHtmlTableFromHotelrooms(freeRooms);
+            
+            // add that table to body response
+            res.set_content(htmlTable, "text/html");
+        } else {
+            std::cerr << "couldnt find start or end date in path params";
+        }
     };
 }
