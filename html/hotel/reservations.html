@@ -17,6 +17,9 @@
 
 
         <div class="col-md-8">
+            <div class="row g-3">
+                <input id="search" class="form-control">
+            </div>
             <div id="reserveringen-table"></div>
                 <$table$>
             <a
@@ -32,3 +35,22 @@
 
 </div>
 </body>
+<script>
+    const search = document.getElementById("search");
+
+let timeout;
+
+search.addEventListener("input", () => {
+    clearTimeout(timeout);
+
+    timeout = setTimeout(async () => {
+        const response = await fetch(
+            "/hotel/elements/table?search=" +
+            encodeURIComponent(search.value)
+        );
+
+        document.getElementById("reserveringen-table").innerHTML =
+            await response.text();
+    }, 150);
+});
+</script>
