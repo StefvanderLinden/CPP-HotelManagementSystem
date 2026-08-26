@@ -50,15 +50,24 @@
             <script>
                 document.getElementById("btnDeleteReservation").addEventListener("click", function (e) {
                     e.preventDefault();
-                    let bookingNumber = parseInt(document.getElementById("bookingNumber").innerText);
 
-                    // POST JSON TO SERVER
-                    const response = fetch("/post/hotel/delete_reservation", {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json; charset=utf8'
-                        },
-                        body: JSON.stringify(bookingNumber)
-                    })
+                    if (confirm("Weet je zeker dat je deze reservering wil verwijderen?")) {
+                        let bookingNumber = parseInt(document.getElementById("bookingNumber").innerText);
+
+                        // POST JSON TO SERVER
+                        const response = fetch("/post/hotel/delete_reservation", {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json; charset=utf8'
+                            },
+                            body: JSON.stringify(bookingNumber)
+                        })
+
+                        setTimeout(reload, 1000);
+                    }
                 })
+
+                function reload() {
+                    window.location.replace("/hotel/reservations");
+                }
             </script>
