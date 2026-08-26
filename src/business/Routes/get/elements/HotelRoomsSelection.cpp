@@ -26,7 +26,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelRoomsSel
             auto endDate = MolvenoUtil::stringToYearMonthDay(endDateString);
             
             // get HotelRooms list with availability on those dates
-            auto freeRooms = HotelService{}.getFreeHotelRoomsDuring(startDate, endDate);
+            auto freeRooms = HotelService{}.getAvailableHotelRoomsDuring(startDate, endDate);
             
             // convert that list into a table
             auto htmlTable = HotelService{}.getHtmlTableFromHotelrooms(freeRooms);

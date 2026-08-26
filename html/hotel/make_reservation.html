@@ -188,15 +188,15 @@
         newGuest.style.display = "block";
         console.log("new");
     }
-    
+
     // TABLE LOGIC
     const table_selected = "table-primary";
     const rooms_selected_div = document.getElementById("roomsAmountSelected");
     const total_price_div = document.getElementById("totalPrice");
-    
+
     let total_selected = 0;
     let total_price = 0;
-    
+
     function addTableSelectionListeners() {
         //for each row in the table
         document.querySelectorAll('#rooms_table tbody tr').forEach(row => {
