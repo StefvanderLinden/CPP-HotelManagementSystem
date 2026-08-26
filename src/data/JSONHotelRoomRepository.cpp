@@ -3,10 +3,15 @@
 #include <fstream>
 #include <iostream>
 #include "util/JSONUtil.h"
+#include <iostream>
+#include <fstream>
 
 JSONHotelRoomRepository::JSONHotelRoomRepository()
     : _FILEPATH{"../assets/hotelrooms_repository.json"}
-{}
+{
+    auto fileToMake = std::ofstream{_FILEPATH};
+    fileToMake << "[\n \n]\n" << std::endl;
+}
 
 void JSONHotelRoomRepository::save(const HotelRoom &room){
     auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
