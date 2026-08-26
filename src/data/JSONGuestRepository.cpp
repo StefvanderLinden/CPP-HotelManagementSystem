@@ -2,14 +2,18 @@
 #include "util/JSONUtil.h"
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 
 using json = nlohmann::json;
 
 JSONGuestRepository::JSONGuestRepository() :
     _FILEPATH{"../assets/guests_repository.json"}
 {
+    if(!std::ifstream{_FILEPATH}){
     auto fileToMake = std::ofstream{_FILEPATH};
     fileToMake << "[\n \n]\n" << std::endl;
+    fileToMake.close();
+    }
 }
 
 json JSONGuestRepository::guestToJSON(const Guest &guest) {
