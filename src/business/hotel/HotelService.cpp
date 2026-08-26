@@ -48,5 +48,11 @@ std::string HotelService::getHtmlTableFromHotelrooms(std::unordered_map<int, Hot
             std::to_string(room.costPPPN)
         });
     }
+
+    // sort data vec by room number
+    std::sort(data.begin(), data.end(), [](const auto& a, const auto&b) {
+        return a.at(0) < b.at(0);
+    });
+
     return tableBuilder.withHeaders(headers).withData(data).build();
 }

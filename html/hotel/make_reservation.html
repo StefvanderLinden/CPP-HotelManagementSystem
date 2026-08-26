@@ -112,129 +112,6 @@
                                 <th scope="col">€PPN</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>1.01</td>
-                                <td>Economy</td>
-                                <td>2</td>
-                                <td>Standard</td>
-                                <td>2 single bed</td>
-                                <td>no</td>
-                                <td></td>
-                                <td>125,00</td>
-                            </tr>
-                            <tr>
-                                <td>1.02</td>
-                                <td>Economy</td>
-                                <td>2</td>
-                                <td>Standard</td>
-                                <td>2 single bed</td>
-                                <td>no</td>
-                                <td></td>
-                                <td>125,00</td>
-                            </tr>
-                            <tr>
-                                <td>1.03</td>
-                                <td>Economy</td>
-                                <td>2</td>
-                                <td>Standard</td>
-                                <td>Double bed</td>
-                                <td>no</td>
-                                <td></td>
-                                <td>125,00</td>
-                            </tr>
-                            <tr>
-                                <td>1.04</td>
-                                <td>Economy</td>
-                                <td>2</td>
-                                <td>Standard</td>
-                                <td>Double bed</td>
-                                <td>no</td>
-                                <td></td>
-                                <td>125,00</td>
-                            </tr>
-                            <tr>
-                                <td>1.05</td>
-                                <td>Economy</td>
-                                <td>2</td>
-                                <td>Standard</td>
-                                <td>Double bed</td>
-                                <td>yes</td>
-                                <td></td>
-                                <td>125,00</td>
-                            </tr>
-                            <tr>
-                                <td>1.06</td>
-                                <td>Economy</td>
-                                <td>2</td>
-                                <td>Standard</td>
-                                <td>Double bed</td>
-                                <td>yes</td>
-                                <td></td>
-                                <td>125,00</td>
-                            </tr>
-                            <tr>
-                                <td>1.07</td>
-                                <td>Economy</td>
-                                <td>4</td>
-                                <td>Standard</td>
-                                <td>Double bed</td>
-                                <td>yes</td>
-                                <td></td>
-                                <td>125,00</td>
-                            </tr>
-                            <tr>
-                                <td>1.08</td>
-                                <td>Economy</td>
-                                <td>4</td>
-                                <td>Standard</td>
-                                <td>Double bed</td>
-                                <td>no</td>
-                                <td></td>
-                                <td>125,00</td>
-                            </tr>
-
-                            <tr>
-                                <td>2.07</td>
-                                <td>Standard</td>
-                                <td>2</td>
-                                <td>Mountain</td>
-                                <td>Double bed</td>
-                                <td>yes</td>
-                                <td></td>
-                                <td>150,00</td>
-                            </tr>
-                            <tr>
-                                <td>2.08</td>
-                                <td>Standard</td>
-                                <td>2</td>
-                                <td>Mountain</td>
-                                <td>Double bed</td>
-                                <td>yes</td>
-                                <td></td>
-                                <td>150,00</td>
-                            </tr>
-                            <tr>
-                                <td>2.09</td>
-                                <td>Standard</td>
-                                <td>2</td>
-                                <td>Mountain</td>
-                                <td>Double bed</td>
-                                <td>yes</td>
-                                <td></td>
-                                <td>150,00</td>
-                            </tr>
-                            <tr>
-                                <td>2.10</td>
-                                <td>Standard</td>
-                                <td>2</td>
-                                <td>Mountain</td>
-                                <td>Double bed</td>
-                                <td>yes</td>
-                                <td></td>
-                                <td>150,00</td>
-                            </tr>
-                        </tbody>
                     </table>
                 </div>
 
@@ -425,6 +302,9 @@
             document.getElementById("rooms_table").innerHTML = tableString;
 
             addTableSelectionListeners();
+
+            // make it so the headers stay at the top
+            document.getElementById("rooms_table").querySelector("thead").classList.add("sticky-top");
         }
     }
 
