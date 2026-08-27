@@ -63,6 +63,19 @@ Guest JSONGuestRepository::findByGuestId(long guestId) {
     return Guest{.id = -1};
 }
 
+Guest JSONGuestRepository::findByGuestEmail(const std::string &email)
+{
+    auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
+
+    for (auto &guestJSON : guestData) {
+        if (email == guestJSON["mailAddress"].get<std::string>()) {
+            Guest guest = JSONToGuest(guestJSON);
+            return guest;
+        }
+    }
+    return Guest{.id = -1};
+}
+
 void JSONGuestRepository::update(const Guest &guest) {
     auto guestData = MolvenoUtil::readJSONData(_FILEPATH);
     bool guestFound = false;
