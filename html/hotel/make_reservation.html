@@ -96,7 +96,9 @@
                 </div>
 
                 <div class="text-center row pt-5"> <!-- ROOMS TABLE HEADER ROW -->
-                    <h3>HotelKamers</h3>
+                    <p class="col"></p>
+                    <h3 class="col">HotelKamers</h3>
+                    <h5 class="col pt-2" id="guest_capacity">Geboekte ruimte/Gasten: 0/0</h3>
                 </div>
                 <div class="row overflow-auto" style="max-height: 250px;"> <!-- ROOMS TABLE ROW -->
                     <table class="table" id="rooms_table">
@@ -177,6 +179,7 @@
     // GUEST SELECTION LOGIC
     const existingGuest = document.getElementById("existingGuestFields");
     const newGuest = document.getElementById("newGuestFields");
+    const guest_amount_input = document.getElementById("inputGuestAmount")
 
     function showExistingGuestFields() {
         existingGuest.style.display = "block";
@@ -188,14 +191,19 @@
         newGuest.style.display = "block";
         console.log("new");
     }
+    function getGuestAmount() {
+        return guest_amount_input.value;
+    }
 
     // TABLE LOGIC
     const table_selected = "table-primary";
     const rooms_selected_div = document.getElementById("roomsAmountSelected");
     const total_price_div = document.getElementById("totalPrice");
+    const guest_capacity_div = document.getElementById("guest_capacity");
 
     let total_selected = 0;
     let total_price = 0;
+    let selected_guest_capacity = 0;
 
     function addTableSelectionListeners() {
         //for each row in the table
@@ -211,12 +219,14 @@
 
                     updateTotalRoomsSelected(-1);
                     updateTotalPrice(-room_price);
+                    updateGuestCapacity(-row.cells[2].textContent);
                 } else {
                     row.classList.add(table_selected);
-                    selected_rows.add(row.cells[0].textContent);
+                    selected_rows.add(parseInt(row.cells[0].textContent));
 
                     updateTotalRoomsSelected(1);
                     updateTotalPrice(room_price);
+                    updateGuestCapacity(parseInt(row.cells[2].textContent));
                 }
             })
         })
@@ -229,7 +239,10 @@
 
     addTableSelectionListeners();
 
-
+    // when amount of guests is changec, change the guest capacity above the table
+    guest_amount_input.addEventListener('change', () => {
+        updateGuestCapacity(0);
+    })
 
     function updateTotalRoomsSelected(amount) {
         total_selected += amount;
@@ -240,6 +253,11 @@
     function updateTotalPrice(amount) {
         total_price += amount;
         total_price_div.innerHTML = "Prijs Totaal: " + total_price;
+    }
+
+    function updateGuestCapacity(amount) {
+        selected_guest_capacity += amount;
+        guest_capacity_div.innerHTML = "Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount();
     }
 
     // TODO: OVERWRITE NORMAL FORM POST AND DO IT WITH JSON
@@ -310,6 +328,10 @@
 
     startDateSelector.addEventListener("change", onDateChange);
     endDateSelector.addEventListener("change", onDateChange);
+
+    //initialize page on refresh
+    updateGuestCapacity(0);
+    onDateChange();
 
 </script>
 
