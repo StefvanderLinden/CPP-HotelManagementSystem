@@ -59,7 +59,7 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
 
             .roomList = roomsFormatted,
 
-            .comments = ""
+            .comments = resJSON.at("comments")
         };
 
         return newReservation;
