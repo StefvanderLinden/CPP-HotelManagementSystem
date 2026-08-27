@@ -1,5 +1,6 @@
 #include "util/FileUtil.h"
 #include "presentation/htmlBuilders/PageBuilder.h"
+#include "util/FormatUtil.h"
 
 PageBuilder &PageBuilder::withTemplate(const std::string &fileName)
 {
@@ -17,7 +18,7 @@ PageBuilder &PageBuilder::fillPlaceHolders(std::unordered_map<std::string, std::
 
         while ((pos = _template.find(token, pos)) != std::string::npos)
         {
-            _template.replace(pos, token.length(), value);
+            _template.replace(pos, token.length(), MolvenoUtil::formatDate(value));
             pos += value.length();
         }
     }

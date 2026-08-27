@@ -1,5 +1,6 @@
 #include "presentation/htmlBuilders/TableBuilder.h"
 #include <string>
+#include "util/FormatUtil.h"
 
 TableBuilder &TableBuilder::withData(const std::vector<std::vector<std::string>> &data)
 {
@@ -50,7 +51,7 @@ std::string TableBuilder::build()
                 " style=\"cursor: pointer;\">";
                 
         for(auto cell : row){
-            html += "<td>" + cell + "</td>";
+            html += "<td>" + MolvenoUtil::formatDate(cell) + "</td>";
         }
         html += "</tr>";
     }
