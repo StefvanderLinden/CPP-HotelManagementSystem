@@ -6,15 +6,31 @@
 #include "iostream"
 #include <string>
 #include "data/JSONHotelReservationRepository.h"
+#include <regex>
 
 HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reservation)
 {
     try {
         nlohmann::json resJSON = nlohmann::json::parse(reservation);
 
-        // make new guest and pass the id to the HotelReservation struct
-        long newGuestId = JSONGuestRepository{}.getNewId();
-        auto newGuest =  Guest{
+        long newGuestId;
+        if(resJSON["guest_btn"]){
+            std::regex pattern{R"raw(.* .* \((.*)\))raw"};
+            std::smatch matches;
+            std::string guestData = resJSON["selected_guest"].get<std::string>();
+            if(std::regex_search(guestData, matches, pattern)){
+                Guest guest = JSONGuestRepository{}.findByGuestEmail(matches[1]);
+                newGuestId = guest.id;
+            }
+            else{
+                std::cout << "guest email not found (" << guestData << ")" << std::endl;
+            }
+        }
+        else
+        {
+            // make new guest and pass the id to the HotelReservation struct
+            newGuestId = JSONGuestRepository{}.getNewId();
+            auto newGuest =  Guest{
                 .id = newGuestId,
                 .idType = GuestEnums::getIDType(resJSON["id_type"]),
                 .firstName = resJSON["first_name"],
@@ -24,8 +40,9 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
                 .phoneNum = resJSON["phone_number"]
             };
         
-        // Save the guest to the repository
-        JSONGuestRepository{}.save(newGuest);
+            // Save the guest to the repository
+            JSONGuestRepository{}.save(newGuest);
+        }
 
         // if number field is empty initialize to 0
         if (resJSON["guest_amount"] == "") {
