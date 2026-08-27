@@ -165,7 +165,9 @@
                     <div class="container col d-flex align-items-end pb-3">
                         <!-- CONFIRM AND CANCEL BUTTONS CONTAINER -->
                         <button type="submit" class="btn btn-primary btn-lg col-4 me-2">Bevestig</button>
-                        <button type="button" class="btn btn-danger btn-lg col-4">Annuleer</button>
+                        <a href="/hotel/reservations" class="col-4">
+                            <button type="button" class="btn btn-danger btn-lg"> Annuleer </button>
+                        </a>
                     </div>
                 </div>
 
@@ -249,7 +251,6 @@
         rooms_selected_div.innerHTML = "Aantal kamers: " + total_selected;
     }
 
-
     function updateTotalPrice(amount) {
         total_price += amount;
         total_price_div.innerHTML = "Prijs Totaal: " + total_price;
@@ -260,42 +261,53 @@
         guest_capacity_div.innerHTML = "Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount();
     }
 
+    let busy = false;
+
     // TODO: OVERWRITE NORMAL FORM POST AND DO IT WITH JSON
     document.getElementById("hotelroom_reservation_form").addEventListener('submit', function (e) {
         // Disable default behaviour of sending a multipartform
         e.preventDefault();
 
-        const formData = new FormData(e.target);
-        const data = {};
+        if (!busy) {
+            busy = true;
+            const formData = new FormData(e.target);
+            const data = {};
 
-        for (const [key, value] of formData.entries()) {
-            if (key == "phone_number") {
-                data[key] = value;
-                continue;
+            for (const [key, value] of formData.entries()) {
+                if (key == "phone_number") {
+                    data[key] = value;
+                    continue;
+                }
+                if (value === "true") {
+                    data[key] = true;
+                } else if (value === "false") {
+                    data[key] = false;
+                } else if (!isNaN(value) && value.trim() !== "") {
+                    data[key] = Number(value); // Converts numeric strings to actual numbers
+                } else {
+                    data[key] = value;
+                }
             }
-            if (value === "true") {
-                data[key] = true;
-            } else if (value === "false") {
-                data[key] = false;
-            } else if (!isNaN(value) && value.trim() !== "") {
-                data[key] = Number(value); // Converts numeric strings to actual numbers
-            } else {
-                data[key] = value;
-            }
+
+            data.rooms = [...selected_rows];
+            data.total_price = total_price;
+
+            // POST JSON TO SERVER
+            const response = fetch("/post/hotel/make_reservation", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json; charset=utf8'
+                },
+                body: JSON.stringify(data)
+            })
+
+            setTimeout(reload, 1000)
         }
-
-        data.rooms = [...selected_rows];
-        data.total_price = total_price;
-
-        // POST JSON TO SERVER
-        const response = fetch("/post/hotel/make_reservation", {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json; charset=utf8'
-            },
-            body: JSON.stringify(data)
-        })
     })
+
+    function reload() {
+        window.location.replace("/hotel/reservations");
+    }
 
     const startDateSelector = document.getElementById("inputDateStart");
     const endDateSelector = document.getElementById("inputDateEnd");
