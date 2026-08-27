@@ -10,6 +10,7 @@ public:
     void save(const Guest& guest) override;
     std::unordered_map<long, Guest> findAll() override;
     Guest findByGuestId(long guestId) override;
+    Guest findByGuestEmail(const std::string& email) override;
     void update(const Guest& guest) override;
     void remove(long guestId) override;
     long getNewId() override;
