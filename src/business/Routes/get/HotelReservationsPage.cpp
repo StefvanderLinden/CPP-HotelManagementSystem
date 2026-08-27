@@ -36,13 +36,6 @@ HotelReservationsPage::getHandler() {
 
         </div>
     )";
-    // if (req.has_param("bookingNumber")) {
-    //   int bookingNumber = std::stoi(req.get_param_value("bookingNumber"));
-    //   selected = reservations[bookingNumber];
-    //   if (selected.bookingNumber != 0) {
-    //     htmlInserts["reservationDetails"] = details.getDetails(selected);
-    //   }
-    // }
     std::string tableHtml = table.getTable(reservations,-1, "/hotel/reservations?bookingNumber=");
     htmlInserts["table"] = tableHtml;
     htmlInserts["navbar"] =
