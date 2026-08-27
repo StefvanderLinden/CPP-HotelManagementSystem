@@ -57,8 +57,8 @@ HotelReservationsPage::getHandler() {
             EnumToString::getPaymentMethodString(selected.paymentMethod);
         replacements["bookingNumber"] = std::to_string(selected.bookingNumber);
         replacements["startDate"] =
-            std::format("{:%Y-%m-%d}", selected.startDate);
-        replacements["endDate"] = std::format("{:%Y-%m-%d}", selected.endDate);
+            std::format("{:%d-%m-%Y}", selected.startDate);
+        replacements["endDate"] = std::format("{:%d-%m-%Y}", selected.endDate);
         replacements["firstName"] = guest.firstName;
         replacements["surname"] = guest.surname;
         replacements["comments"] =
@@ -96,7 +96,7 @@ std::string HotelReservationsPage::getTable(
       roomNumbers += std::to_string(room);
     }
     auto formatDate = [](std::chrono::year_month_day date) {
-      return std::format("{:%Y-%m-%d}", date);
+      return std::format("{:%d-%m-%Y}", date);
     };
     Guest guest =
         JSONGuestRepository{}.findByGuestId(reservation.second.contactGuestID);
