@@ -1,6 +1,5 @@
 #include "presentation/htmlBuilders/TableBuilder.h"
 #include <string>
-#include "util/FormatUtil.h"
 
 TableBuilder &TableBuilder::withData(const std::vector<std::vector<std::string>> &data)
 {

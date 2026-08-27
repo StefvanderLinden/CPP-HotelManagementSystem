@@ -1,6 +1,5 @@
 #include "util/FileUtil.h"
 #include "presentation/htmlBuilders/PageBuilder.h"
-#include "util/FormatUtil.h"
 
 PageBuilder &PageBuilder::withTemplate(const std::string &fileName)
 {
