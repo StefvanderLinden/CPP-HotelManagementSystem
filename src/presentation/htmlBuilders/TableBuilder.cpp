@@ -45,7 +45,10 @@ std::string TableBuilder::build()
                 break;
             }
         }
-        html += "<tr " + (isSelectedRow ? selectedRowClass : "") + "onclick=\"window.location='" + _links + row[0] + "'\" style=\"cursor: pointer;\">";
+        html += "<tr " + (isSelectedRow ? selectedRowClass : "") + 
+                ( _links.empty() ? "" : "onclick=\"window.location='" + _links + row[0] + "'\"") + 
+                " style=\"cursor: pointer;\">";
+                
         for(auto cell : row){
             html += "<td>" + cell + "</td>";
         }

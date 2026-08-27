@@ -5,7 +5,9 @@
 #include "business/routes/IRoute.h"
 #include "business/routes/get/HotelMakeReservationPage.h"
 #include "business/routes/get/HotelReservationsPage.h"
+#include "business/routes/get/elements/HotelRoomsSelection.h"
 #include "business/routes/post/HotelMakeReservationPost.h"
+#include "business/Routes/post/HotelDeleteReservationPost.h"
 #include "business/Routes/get/assets/ImageLogo.h"
 
 int main() {
@@ -14,7 +16,9 @@ int main() {
     routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
     routes.push_back(std::make_unique<ReservationTable>());// /hotel/reservations/elements/table
     routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
+    routes.push_back(std::make_unique<HotelRoomsSelection>()); // /hotel/make_reservation/hotelrooms_table
     routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation
+    routes.push_back(std::make_unique<HotelDeleteReservationPost>()); // //post/hotel/delete_reservation
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 
     // instantiate http server

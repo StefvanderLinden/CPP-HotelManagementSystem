@@ -1,10 +1,18 @@
 #include "data/JSONHotelRoomRepository.h"
 #include "json.hpp"
 #include "util/JSONUtil.h"
+#include <iostream>
+#include <fstream>
 
 JSONHotelRoomRepository::JSONHotelRoomRepository()
     : _FILEPATH{"../assets/hotelrooms_repository.json"}
-{}
+{
+    if(!std::ifstream{_FILEPATH}){
+    auto fileToMake = std::ofstream{_FILEPATH};
+    fileToMake << "[\n \n]\n" << std::endl;
+    fileToMake.close();
+    }
+}
 
 void JSONHotelRoomRepository::save(const HotelRoom &room){
     auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
