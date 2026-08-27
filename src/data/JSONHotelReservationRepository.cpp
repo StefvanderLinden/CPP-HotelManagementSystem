@@ -2,12 +2,20 @@
 #include "model/HotelReservation.h"
 #include "util/FormatUtil.h"
 #include "util/JSONUtil.h"
+#include <iostream>
+#include <fstream>
 
 using json = nlohmann::json;
 
 JSONHotelReservationRepository::JSONHotelReservationRepository() 
     : _FILEPATH{"../assets/reservations_repository.json"}
-{}
+{
+    if(!std::ifstream{_FILEPATH}){
+    auto fileToMake = std::ofstream{_FILEPATH};
+    fileToMake << "[\n \n]\n" << std::endl;
+    fileToMake.close();
+    }
+}
 
 json JSONHotelReservationRepository::reservationToJSON(const HotelReservation &reservation) {
     return json{

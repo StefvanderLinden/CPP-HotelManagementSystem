@@ -1,7 +1,7 @@
 
             <div class="border rounded-3 p-3 h-100">
 
-                <h5 class="text-center">
+                <h5 id="bookingNumber" class="text-center">
                     <$bookingNumber$>
                 </h5>
 
@@ -40,9 +40,34 @@
                         Aanpassen
                     </button>
 
-                    <button class="btn btn-danger">
+                    <button id="btnDeleteReservation" class="btn btn-danger">
                         Verwijderen
                     </button>
                 </div>
 
             </div>
+
+            <script>
+                document.getElementById("btnDeleteReservation").addEventListener("click", function (e) {
+                    e.preventDefault();
+
+                    if (confirm("Weet je zeker dat je deze reservering wil verwijderen?")) {
+                        let bookingNumber = parseInt(document.getElementById("bookingNumber").innerText);
+
+                        // POST JSON TO SERVER
+                        const response = fetch("/post/hotel/delete_reservation", {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json; charset=utf8'
+                            },
+                            body: JSON.stringify(bookingNumber)
+                        })
+
+                        setTimeout(reload, 1000);
+                    }
+                })
+
+                function reload() {
+                    window.location.replace("/hotel/reservations");
+                }
+            </script>

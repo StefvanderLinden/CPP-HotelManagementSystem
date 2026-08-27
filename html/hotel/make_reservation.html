@@ -9,287 +9,165 @@
 
 <body>
     <$navbar$>
-    <div class="container pb-3 pt-5">
-        <div class="text-center pb-2">
-            <h2>Reservering aanmaken</h2>
-        </div>
-        <form class="row g-3" enctype="application/json" action="/post/hotel/make_reservation" method="POST"
-            id="hotelroom_reservation_form">
-            <div class="row pt-4"> <!-- FIRST ROW -->
-                <Label for="inputDateStart" class="col-auto form-label">Van:</Label>
-                <div class="col">
-                    <input id="inputDateStart" type="date" name="date_start" class="form-control">
-                </div>
-
-                <Label for="inputDateEnd" class="col-auto form-label">Tot:</Label>
-                <div class="col">
-                    <input id="inputDateEnd" type="date" name="date_end" class="form-control">
-                </div>
-
-                <label for="inputGuestAmount" class="col-auto form-label">Aantal Gasten:</label>
-                <div class="col">
-                    <input id="inputGuestAmount" type="number" name="guest_amount" class="form-control">
-                </div>
+        <div class="container pb-3 pt-5">
+            <div class="text-center pb-2">
+                <h2>Reservering aanmaken</h2>
             </div>
-            <div class="row pt-3"> <!-- FIRST ROW -->
-                <div class="btn-group" role="group">
-                    <input id="btnExistingGuest" type="radio" class="btn-check" name="guest_btn" autocomplete="off" value="true"
-                        onclick="showExistingGuestFields()" checked>
-                    <label for="btnExistingGuest" class="btn btn-outline-primary">Bestaande Gast</label>
-
-                    <input id="btnNewGuest" type="radio" class="btn-check" name="guest_btn" autocomplete="off" value="false"
-                        onclick="showNewGuestFields()">
-                    <label for="btnNewGuest" class="btn btn-outline-primary">Nieuwe Gast</label>
-                </div>
-            </div>
-
-            <div class="row pt-4" id="existingGuestFields"> <!-- SELECT EXISTING GUEST ROW -->
-                <label for="selectExistingGuest" class="col-auto">Selecteer Gast: </label>
-                <select name="selected_guest" id="selectExistingGuest" class="col-md-4">
-                    <$guestOptions$>
-                </select>
-            </div>
-
-            <div id="newGuestFields" style="display: none;"> <!-- NEW GUEST FIELDS -->
-                <div class="row pt-4"> <!-- FIRST AND LAST NAME ROW -->
-                    <Label for="inputFirstName" class="col-auto form-label">Voornaam:</Label>
-                    <div class="col-md-2">
-                        <input id="inputFirstName" type="text" name="first_name" class="form-control">
+            <form class="row g-3" enctype="application/json" action="/post/hotel/make_reservation" method="POST"
+                id="hotelroom_reservation_form">
+                <div class="row pt-4"> <!-- FIRST ROW -->
+                    <Label for="inputDateStart" class="col-auto form-label">Van:</Label>
+                    <div class="col">
+                        <input id="inputDateStart" type="date" name="date_start" class="form-control">
                     </div>
 
-                    <Label for="inputLastName" class="col-auto form-label">Achternaam:</Label>
-                    <div class="col-md-4">
-                        <input id="inputLastName" type="text" name="last_name" class="form-control">
+                    <Label for="inputDateEnd" class="col-auto form-label">Tot:</Label>
+                    <div class="col">
+                        <input id="inputDateEnd" type="date" name="date_end" class="form-control">
+                    </div>
+
+                    <label for="inputGuestAmount" class="col-auto form-label">Aantal Gasten:</label>
+                    <div class="col">
+                        <input id="inputGuestAmount" type="number" name="guest_amount" class="form-control">
+                    </div>
+                </div>
+                <div class="row pt-3"> <!-- FIRST ROW -->
+                    <div class="btn-group" role="group">
+                        <input id="btnExistingGuest" type="radio" class="btn-check" name="guest_btn" autocomplete="off" value="true"
+                            onclick="showExistingGuestFields()" checked>
+                        <label for="btnExistingGuest" class="btn btn-outline-primary">Bestaande Gast</label>
+
+                        <input id="btnNewGuest" type="radio" class="btn-check" name="guest_btn" autocomplete="off" value="false"
+                            onclick="showNewGuestFields()">
+                        <label for="btnNewGuest" class="btn btn-outline-primary">Nieuwe Gast</label>
                     </div>
                 </div>
 
-                <div class="row pt-2"> <!-- EMAIL -->
-                    <Label for="inputEmail" class="col-md-1 form-label">Email:</Label>
-                    <div class="col-md-4">
-                        <input id="inputEmail" type="email" name="email" class="form-control">
-                    </div>
-                </div>
-
-                <div class="row pt-2"> <!-- TEL -->
-                    <Label for="inputPhoneNumber" class="col-md-1 form-label">Tel:</Label>
-                    <div class="col-md-4">
-                        <input id="inputPhoneNumber" type="tel" name="phone_number" class="form-control">
-                    </div>
-                </div>
-
-                <div class="row pt-2"> <!-- ADRESS -->
-                    <Label for="inputAddress" class="col-md-1 form-label">Adres:</Label>
-                    <div class="col-md-4">
-                        <input id="inputAddress" type="text" name="adress" class="form-control">
-                    </div>
-                </div>
-
-                <div class="row pt-4"> <!-- ID TYPE ROW -->
-                    <label for="selectIdType" class="col-auto">ID Type: </label>
-                    <select name="id_type" id="selectIdType" class="col-md-4">
-                        <option>ID Kaart</option>
-                        <option>Paspoort</option>
-                        <option>Rijbewijs</option>
+                <div class="row pt-4" id="existingGuestFields"> <!-- SELECT EXISTING GUEST ROW -->
+                    <label for="selectExistingGuest" class="col-auto">Selecteer Gast: </label>
+                    <select name="selected_guest" id="selectExistingGuest" class="col-md-4">
+                        <$guestOptions$>
                     </select>
                 </div>
-            </div>
 
-            <div class="text-center row pt-5"> <!-- ROOMS TABLE HEADER ROW -->
-                <h3>HotelKamers</h3>
-            </div>
-            <div class="row overflow-auto" style="max-height: 250px;"> <!-- ROOMS TABLE ROW -->
-                <table class="table" id="rooms_table">
-                    <thead class="sticky-top">
-                        <tr>
-                            <th scope="col">Nmr</th>
-                            <th scope="col">Type</th>
-                            <th scope="col">Aantal Gasten</th>
-                            <th scope="col">Uitzicht</th>
-                            <th scope="col">Bedden</th>
-                            <th scope="col">Baby Bed</th>
-                            <th scope="col">Opmerkingen</th>
-                            <th scope="col">€PPN</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1.01</td>
-                            <td>Economy</td>
-                            <td>2</td>
-                            <td>Standard</td>
-                            <td>2 single bed</td>
-                            <td>no</td>
-                            <td></td>
-                            <td>125,00</td>
-                        </tr>
-                        <tr>
-                            <td>1.02</td>
-                            <td>Economy</td>
-                            <td>2</td>
-                            <td>Standard</td>
-                            <td>2 single bed</td>
-                            <td>no</td>
-                            <td></td>
-                            <td>125,00</td>
-                        </tr>
-                        <tr>
-                            <td>1.03</td>
-                            <td>Economy</td>
-                            <td>2</td>
-                            <td>Standard</td>
-                            <td>Double bed</td>
-                            <td>no</td>
-                            <td></td>
-                            <td>125,00</td>
-                        </tr>
-                        <tr>
-                            <td>1.04</td>
-                            <td>Economy</td>
-                            <td>2</td>
-                            <td>Standard</td>
-                            <td>Double bed</td>
-                            <td>no</td>
-                            <td></td>
-                            <td>125,00</td>
-                        </tr>
-                        <tr>
-                            <td>1.05</td>
-                            <td>Economy</td>
-                            <td>2</td>
-                            <td>Standard</td>
-                            <td>Double bed</td>
-                            <td>yes</td>
-                            <td></td>
-                            <td>125,00</td>
-                        </tr>
-                        <tr>
-                            <td>1.06</td>
-                            <td>Economy</td>
-                            <td>2</td>
-                            <td>Standard</td>
-                            <td>Double bed</td>
-                            <td>yes</td>
-                            <td></td>
-                            <td>125,00</td>
-                        </tr>
-                        <tr>
-                            <td>1.07</td>
-                            <td>Economy</td>
-                            <td>4</td>
-                            <td>Standard</td>
-                            <td>Double bed</td>
-                            <td>yes</td>
-                            <td></td>
-                            <td>125,00</td>
-                        </tr>
-                        <tr>
-                            <td>1.08</td>
-                            <td>Economy</td>
-                            <td>4</td>
-                            <td>Standard</td>
-                            <td>Double bed</td>
-                            <td>no</td>
-                            <td></td>
-                            <td>125,00</td>
-                        </tr>
+                <div id="newGuestFields" style="display: none;"> <!-- NEW GUEST FIELDS -->
+                    <div class="row pt-4"> <!-- FIRST AND LAST NAME ROW -->
+                        <Label for="inputFirstName" class="col-auto form-label">Voornaam:</Label>
+                        <div class="col-md-2">
+                            <input id="inputFirstName" type="text" name="first_name" class="form-control">
+                        </div>
 
-                        <tr>
-                            <td>2.07</td>
-                            <td>Standard</td>
-                            <td>2</td>
-                            <td>Mountain</td>
-                            <td>Double bed</td>
-                            <td>yes</td>
-                            <td></td>
-                            <td>150,00</td>
-                        </tr>
-                        <tr>
-                            <td>2.08</td>
-                            <td>Standard</td>
-                            <td>2</td>
-                            <td>Mountain</td>
-                            <td>Double bed</td>
-                            <td>yes</td>
-                            <td></td>
-                            <td>150,00</td>
-                        </tr>
-                        <tr>
-                            <td>2.09</td>
-                            <td>Standard</td>
-                            <td>2</td>
-                            <td>Mountain</td>
-                            <td>Double bed</td>
-                            <td>yes</td>
-                            <td></td>
-                            <td>150,00</td>
-                        </tr>
-                        <tr>
-                            <td>2.10</td>
-                            <td>Standard</td>
-                            <td>2</td>
-                            <td>Mountain</td>
-                            <td>Double bed</td>
-                            <td>yes</td>
-                            <td></td>
-                            <td>150,00</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="row justify-content-between">
-                <div class="container col"> <!-- TOTAL PRICE AND PAYMENT CONTAINER -->
-                    <div class="row pt-2"> <!-- ROOMS AMOUNT SELECTED ROW -->
-                        <div id="roomsAmountSelected">Aantal kamers: 0</div>
-                    </div>
-
-                    <div class="row"> <!-- WITH BREAKFAST ROW -->
-                        <label for="breakfastSwitch" class="col-auto form-check-label">Inclusief Ontbijt: </label>
-                        <div class="col form-check form-switch">
-                            <input type="hidden", name="with_breakfast" value="false">
-                            <input id="breakfastSwitch" class="form-check-input" type="checkbox" role="switch"
-                                name="with_breakfast" value="true">
+                        <Label for="inputLastName" class="col-auto form-label">Achternaam:</Label>
+                        <div class="col-md-4">
+                            <input id="inputLastName" type="text" name="last_name" class="form-control">
                         </div>
                     </div>
 
-                    <div class="row"> <!-- TOTAL PRICE -->
-                        <div id="totalPrice">Prijs Totaal: 0</div>
+                    <div class="row pt-2"> <!-- EMAIL -->
+                        <Label for="inputEmail" class="col-md-1 form-label">Email:</Label>
+                        <div class="col-md-4">
+                            <input id="inputEmail" type="email" name="email" class="form-control">
+                        </div>
                     </div>
 
-                    <div class="row"> <!-- PAYMENT METHOD -->
-                        <label for="selectPaymentMethod" class="col-auto">Betaalmethode: </label>
-                        <select name="payment_method" id="selectPaymentMethod" class="col-md-2">
-                            <option>debitcard</option>
-                            <option>creditcard</option>
-                            <option>cash</option>
+                    <div class="row pt-2"> <!-- TEL -->
+                        <Label for="inputPhoneNumber" class="col-md-1 form-label">Tel:</Label>
+                        <div class="col-md-4">
+                            <input id="inputPhoneNumber" type="tel" name="phone_number" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="row pt-2"> <!-- ADRESS -->
+                        <Label for="inputAddress" class="col-md-1 form-label">Adres:</Label>
+                        <div class="col-md-4">
+                            <input id="inputAddress" type="text" name="adress" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="row pt-4"> <!-- ID TYPE ROW -->
+                        <label for="selectIdType" class="col-auto">ID Type: </label>
+                        <select name="id_type" id="selectIdType" class="col-md-4">
+                            <option>ID Kaart</option>
+                            <option>Paspoort</option>
+                            <option>Rijbewijs</option>
                         </select>
                     </div>
+                </div>
 
-                    <div class="row"> <!-- HAS PAYED ROW -->
-                        <label for="hasPayedSwitch" class="col-auto form-check-label">Betaald: </label>
-                        <div class="col form-check form-switch">
-                            <input type="hidden" name="has_payed" value="false">
-                            <input id="hasPayedSwitch" class="form-check-input" type="checkbox" role="switch"
-                                name="has_payed" value="true">
+                <div class="text-center row pt-5"> <!-- ROOMS TABLE HEADER ROW -->
+                    <h3>HotelKamers</h3>
+                </div>
+                <div class="row overflow-auto" style="max-height: 250px;"> <!-- ROOMS TABLE ROW -->
+                    <table class="table" id="rooms_table">
+                        <thead class="sticky-top">
+                            <tr>
+                                <th scope="col">Nmr</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Aantal Gasten</th>
+                                <th scope="col">Uitzicht</th>
+                                <th scope="col">Bedden</th>
+                                <th scope="col">Baby Bed</th>
+                                <th scope="col">Opmerkingen</th>
+                                <th scope="col">€PPN</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="row justify-content-between">
+                    <div class="container col"> <!-- TOTAL PRICE AND PAYMENT CONTAINER -->
+                        <div class="row pt-2"> <!-- ROOMS AMOUNT SELECTED ROW -->
+                            <div id="roomsAmountSelected">Aantal kamers: 0</div>
+                        </div>
+
+                        <div class="row"> <!-- WITH BREAKFAST ROW -->
+                            <label for="breakfastSwitch" class="col-auto form-check-label">Inclusief Ontbijt: </label>
+                            <div class="col form-check form-switch">
+                                <input type="hidden" , name="with_breakfast" value="false">
+                                <input id="breakfastSwitch" class="form-check-input" type="checkbox" role="switch"
+                                    name="with_breakfast" value="true">
+                            </div>
+                        </div>
+
+                        <div class="row"> <!-- TOTAL PRICE -->
+                            <div id="totalPrice">Prijs Totaal: 0</div>
+                        </div>
+
+                        <div class="row"> <!-- PAYMENT METHOD -->
+                            <label for="selectPaymentMethod" class="col-auto">Betaalmethode: </label>
+                            <select name="payment_method" id="selectPaymentMethod" class="col-md-2">
+                                <option>debitcard</option>
+                                <option>creditcard</option>
+                                <option>cash</option>
+                            </select>
+                        </div>
+
+                        <div class="row"> <!-- HAS PAYED ROW -->
+                            <label for="hasPayedSwitch" class="col-auto form-check-label">Betaald: </label>
+                            <div class="col form-check form-switch">
+                                <input type="hidden" name="has_payed" value="false">
+                                <input id="hasPayedSwitch" class="form-check-input" type="checkbox" role="switch"
+                                    name="has_payed" value="true">
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="container col d-flex"> <!-- TEXT AREA CONTAINER -->
-                    <div class="mb-3 pt-2">
-                        <label for="commentsTextArea" class="form-label">Opmerkingen</label>
-                        <textarea class="form-control" name="comments" id="commentsTextArea" rows="3"></textarea>
+                    <div class="container col d-flex"> <!-- TEXT AREA CONTAINER -->
+                        <div class="mb-3 pt-2">
+                            <label for="commentsTextArea" class="form-label">Opmerkingen</label>
+                            <textarea class="form-control" name="comments" id="commentsTextArea" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="container col d-flex align-items-end pb-3">
+                        <!-- CONFIRM AND CANCEL BUTTONS CONTAINER -->
+                        <button type="submit" class="btn btn-primary btn-lg col-4 me-2">Bevestig</button>
+                        <button type="button" class="btn btn-danger btn-lg col-4">Annuleer</button>
                     </div>
                 </div>
 
-                <div class="container col d-flex align-items-end pb-3"> <!-- CONFIRM AND CANCEL BUTTONS CONTAINER -->
-                    <button type="submit" class="btn btn-primary btn-lg col-4 me-2">Bevestig</button>
-                    <button type="button" class="btn btn-danger btn-lg col-4">Annuleer</button>
-                </div>
-            </div>
-
-        </form>
-    </div>
+            </form>
+        </div>
 </body>
 
 <script>
@@ -312,40 +190,51 @@
 
     // TABLE LOGIC
     const table_selected = "table-primary";
-
-    //for each row in the table
-    document.querySelectorAll('#rooms_table tbody tr').forEach(row => {
-        // has it just been clicked
-        row.addEventListener('click', () => {
-            let room_price = parseFloat(row.cells[7].textContent);
-
-            // Select or deselect row
-            if (row.classList.contains(table_selected)) {
-                row.classList.remove(table_selected);
-                selected_rows.delete(row.cells[0].textContent);
-
-                updateTotalRoomsSelected(-1);
-                updateTotalPrice(-room_price);
-            } else {
-                row.classList.add(table_selected);
-                selected_rows.add(row.cells[0].textContent);
-
-                updateTotalRoomsSelected(1);
-                updateTotalPrice(room_price);
-            }
-        })
-    })
+    const rooms_selected_div = document.getElementById("roomsAmountSelected");
+    const total_price_div = document.getElementById("totalPrice");
 
     let total_selected = 0;
-    const rooms_selected_div = document.getElementById("roomsAmountSelected");
+    let total_price = 0;
+
+    function addTableSelectionListeners() {
+        //for each row in the table
+        document.querySelectorAll('#rooms_table tbody tr').forEach(row => {
+            // has it just been clicked
+            row.addEventListener('click', () => {
+                let room_price = parseFloat(row.cells[7].textContent);
+
+                // Select or deselect row
+                if (row.classList.contains(table_selected)) {
+                    row.classList.remove(table_selected);
+                    selected_rows.delete(row.cells[0].textContent);
+
+                    updateTotalRoomsSelected(-1);
+                    updateTotalPrice(-room_price);
+                } else {
+                    row.classList.add(table_selected);
+                    selected_rows.add(row.cells[0].textContent);
+
+                    updateTotalRoomsSelected(1);
+                    updateTotalPrice(room_price);
+                }
+            })
+        })
+        total_selected = 0;
+        rooms_selected_div.innerHTML = "Aantal kamers: " + total_selected;
+
+        total_price = 0;
+        total_price_div.innerHTML = "Prijs Totaal: " + total_price;
+    }
+
+    addTableSelectionListeners();
+
+
 
     function updateTotalRoomsSelected(amount) {
         total_selected += amount;
         rooms_selected_div.innerHTML = "Aantal kamers: " + total_selected;
     }
 
-    let total_price = 0;
-    const total_price_div = document.getElementById("totalPrice");
 
     function updateTotalPrice(amount) {
         total_price += amount;
@@ -388,6 +277,38 @@
             body: JSON.stringify(data)
         })
     })
+
+    const startDateSelector = document.getElementById("inputDateStart");
+    const endDateSelector = document.getElementById("inputDateEnd");
+
+    async function onDateChange(e) {
+        if (startDateSelector.value != "" && endDateSelector.value != "") {
+            // url for the table with http get request
+            console.log(startDateSelector.value, "and ", endDateSelector.value);
+
+            const url = new URL("/hotel/make_reservation/hotelrooms_table", window.location.origin);
+
+            url.searchParams.append("selected_start_date", startDateSelector.value);
+            url.searchParams.append("selected_end_date", endDateSelector.value);
+
+            // get new table based on selected dates
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+            }
+            const tableString = await response.text();
+
+            document.getElementById("rooms_table").innerHTML = tableString;
+
+            addTableSelectionListeners();
+
+            // make it so the headers stay at the top
+            document.getElementById("rooms_table").querySelector("thead").classList.add("sticky-top");
+        }
+    }
+
+    startDateSelector.addEventListener("change", onDateChange);
+    endDateSelector.addEventListener("change", onDateChange);
 
 </script>
 
