@@ -1,6 +1,5 @@
 #pragma once
 #include "business/routes/IRoute.h"
-#include "model/HotelReservation.h"
 
 #include "data/JSONGuestRepository.h"
 #include "data/JSONHotelReservationRepository.h"
@@ -12,7 +11,7 @@ public:
     virtual RouteType getRouteType() override;
     virtual std::string getPath() override;
     virtual std::function<void(const httplib::Request &, httplib::Response &)> getHandler() override;
-    std::string getDetails(HotelReservation reservation);
+    std::string getDetails(int bookingNumber);
     std::string getRoomsTable(const std::vector<HotelRoom> &rooms);
 
     

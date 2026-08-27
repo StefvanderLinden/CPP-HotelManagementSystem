@@ -15,6 +15,7 @@ int main() {
     std::vector<std::unique_ptr<IRoute>> routes = {};
     routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
     routes.push_back(std::make_unique<ReservationTable>());// /hotel/reservations/elements/table
+    routes.push_back(std::make_unique<ReservationDetails>());// /hotel/reservations/elements/details
     routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
     routes.push_back(std::make_unique<HotelRoomsSelection>()); // /hotel/make_reservation/hotelrooms_table
     routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation

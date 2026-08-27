@@ -4,26 +4,31 @@
 
 RouteType ReservationTable::getRouteType() { return RouteType::GET; }
 
-std::string ReservationTable::getPath() { return "/hotel/reservations/elements/table"; }
+std::string ReservationTable::getPath() {
+  return "/hotel/reservations/elements/table";
+}
 
 std::function<void(const httplib::Request &, httplib::Response &)>
 ReservationTable::getHandler() {
   return [&](const httplib::Request &req, httplib::Response &res) {
-    int bookingNumber = -1;
-    if (req.has_param("bookingNumber")) {
-      bookingNumber = std::stoi(req.get_param_value("bookingNumber"));
+    int selected = -1;
+    if (req.has_param("selected")) {
+      selected = std::stoi(req.get_param_value("selected"));
     }
     auto reservations = hotelReservationRepository->findAll();
     if (req.has_param("search")) {
-        reservations = filterReservations(req.get_param_value("search"), reservations);
+      reservations =
+          filterReservations(req.get_param_value("search"), reservations);
     }
-    res.set_content(getTable(reservations, bookingNumber, "/hotel/reservations?bookingNumber="), "text/html");
+    res.set_content(
+        getTable(reservations, selected, "/hotel/reservations?selected="),
+        "text/html");
   };
 }
 
 std::string ReservationTable::getTable(
     const std::unordered_map<long, HotelReservation> &hotelReservations,
-    int selected, const std::string& rowLinkPath) { 
+    int selected, const std::string &rowLinkPath) {
   TableBuilder tableBuilder;
   std::vector<std::string> headers = {"Nummer", "Startdatum", "Einddatum",
                                       "Naam", "Kamers"};
@@ -55,13 +60,12 @@ std::string ReservationTable::getTable(
   }
   tableBuilder.withHeaders(headers)
       .withData(data)
-      .withRowLinks(rowLinkPath)
+      .withRowClick("selectReservation")
       .withSelectedRows(selectedRows);
   return "<table class=\"table\">" + tableBuilder.build() + "</table>";
 }
 
-std::unordered_map<long, HotelReservation>
-ReservationTable::filterReservations(
+std::unordered_map<long, HotelReservation> ReservationTable::filterReservations(
     std::string filter,
     std::unordered_map<long, HotelReservation> reservations) {
   std::unordered_map<long, HotelReservation> newRes;
@@ -92,3 +96,8 @@ ReservationTable::filterReservations(
   return newRes;
 }
 
+std::string ReservationTable::toLower(std::string s) {
+  std::transform(s.begin(), s.end(), s.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
+  return s;
+}

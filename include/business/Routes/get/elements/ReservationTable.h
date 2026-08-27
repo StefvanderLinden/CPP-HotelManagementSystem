@@ -22,9 +22,5 @@ private:
   std::unordered_map<long, HotelReservation> filterReservations(
     std::string filter,
     std::unordered_map<long, HotelReservation> reservations);
-std::string toLower(std::string s) {
-    std::transform(s.begin(), s.end(), s.begin(),
-                   [](unsigned char c) { return std::tolower(c); });
-    return s;
-  }
+std::string toLower(std::string s);
 };
