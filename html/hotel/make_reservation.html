@@ -237,7 +237,7 @@
 
     function updateTotalPrice(amount) {
         total_price += amount;
-        total_price_div.innerHTML = "Prijs Totaal: " + total_price;
+        total_price_div.innerHTML = "Prijs Totaal: " + (total_price * reservationDuration);
     }
 
     let busy = false;
@@ -290,9 +290,17 @@
 
     const startDateSelector = document.getElementById("inputDateStart");
     const endDateSelector = document.getElementById("inputDateEnd");
+    let reservationDuration = 0;
+
+    function milisecondsToDays(miliseconds){
+        return miliseconds/1000/60/60/24;
+    }
 
     async function onDateChange(e) {
         if (startDateSelector.value != "" && endDateSelector.value != "") {
+            const startDate = startDateSelector.valueAsDate;
+            const endDate = endDateSelector.valueAsDate;
+            reservationDuration = milisecondsToDays(endDate - startDate);
             // url for the table with http get request
             console.log(startDateSelector.value, "and ", endDateSelector.value);
 
