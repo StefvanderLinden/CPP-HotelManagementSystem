@@ -4,7 +4,7 @@
 
 RouteType ReservationTable::getRouteType() { return RouteType::GET; }
 
-std::string ReservationTable::getPath() { return "/hotel/elements/table"; }
+std::string ReservationTable::getPath() { return "/hotel/reservations/elements/table"; }
 
 std::function<void(const httplib::Request &, httplib::Response &)>
 ReservationTable::getHandler() {
@@ -17,13 +17,13 @@ ReservationTable::getHandler() {
     if (req.has_param("search")) {
         reservations = filterReservations(req.get_param_value("search"), reservations);
     }
-    res.set_content(getTable(reservations, bookingNumber), "text/html");
+    res.set_content(getTable(reservations, bookingNumber, "/hotel/reservations?bookingNumber="), "text/html");
   };
 }
 
 std::string ReservationTable::getTable(
     const std::unordered_map<long, HotelReservation> &hotelReservations,
-    int selected) { 
+    int selected, const std::string& rowLinkPath) { 
   TableBuilder tableBuilder;
   std::vector<std::string> headers = {"Nummer", "Startdatum", "Einddatum",
                                       "Naam", "Kamers"};
@@ -55,11 +55,10 @@ std::string ReservationTable::getTable(
   }
   tableBuilder.withHeaders(headers)
       .withData(data)
-      .withRowLinks(getPath() + "?bookingNumber=")
+      .withRowLinks(rowLinkPath)
       .withSelectedRows(selectedRows);
   return "<table class=\"table\">" + tableBuilder.build() + "</table>";
 }
-
 
 std::unordered_map<long, HotelReservation>
 ReservationTable::filterReservations(
@@ -76,7 +75,7 @@ ReservationTable::filterReservations(
   bool isANumber = regexSearch("^[0-9]+$", filter);
   if (isANumber) {
     for (auto res : reservations) {
-      if (!regexSearch(filter, std::to_string(res.first))) {
+      if (regexSearch(filter, std::to_string(res.first))) {
         newRes[res.first] = res.second;
       }
     }
@@ -92,3 +91,4 @@ ReservationTable::filterReservations(
   }
   return newRes;
 }
+

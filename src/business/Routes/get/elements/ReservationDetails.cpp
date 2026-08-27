@@ -3,12 +3,11 @@
 #include "presentation/htmlBuilders/PageBuilder.h"
 #include "presentation/htmlBuilders/TableBuilder.h"
 #include "util/EnumToString.h"
-#include "util/FileUtil.h"
 
 
 RouteType ReservationDetails::getRouteType() { return RouteType::GET; }
 
-std::string ReservationDetails::getPath() { return "/hotel/elements/details"; }
+std::string ReservationDetails::getPath() { return "/hotel/reservations/elements/details"; }
 
 std::function<void(const httplib::Request &, httplib::Response &)>
 ReservationDetails::getHandler() {
@@ -19,9 +18,6 @@ ReservationDetails::getHandler() {
 
 std::string ReservationDetails::getDetails(HotelReservation selected) {
   PageBuilder pageBuilder;
-  std::string html =
-  MolvenoUtil::getStringFromFile(
-            "../html/hotel/reservationdetails.html");
   std::unordered_map<std::string, std::string> replacements;
   Guest guest = guestRepository->findByGuestId(selected.contactGuestID);
         replacements["mailAddress"] = guest.mailAddress;
@@ -47,7 +43,7 @@ std::string ReservationDetails::getDetails(HotelReservation selected) {
         }
         replacements["rooms"] =
             rooms.empty() ? "Geen kamers" : getRoomsTable(rooms);
-        return pageBuilder.withTemplate(html).fillPlaceHolders(replacements).build();
+        return pageBuilder.withTemplate("../html/hotel/reservationdetails.html").fillPlaceHolders(replacements).build();
 }
 
 std::string

@@ -21,8 +21,8 @@ HotelReservationsPage::getHandler() {
     std::unordered_map<std::string, std::string> replacements;
     using namespace std::chrono;
     auto reservations = hotelReservationRepository->findAll();
+    
     selected = HotelReservation{};
-
     std::string makeReservationLink = "/hotel/make_reservation";
     replacements["makeReservationLink"] = makeReservationLink;
     htmlInserts["reservationDetails"] = R"(
@@ -40,37 +40,14 @@ HotelReservationsPage::getHandler() {
       int bookingNumber = std::stoi(req.get_param_value("bookingNumber"));
 
       selected = reservations[bookingNumber];
+        std::cout << "billie blaasbaas" << std::endl;
 
       if (selected.bookingNumber != 0) {
-        htmlInserts["reservationDetails"] = MolvenoUtil::getStringFromFile(
-            "../html/hotel/reservationdetails.html");
-        Guest guest = guestRepository->findByGuestId(selected.contactGuestID);
-        replacements["mailAddress"] = guest.mailAddress;
-        replacements["phoneNum"] = guest.phoneNum;
-        replacements["numberOfGuests"] =
-            std::to_string(selected.numberOfGuests);
-        replacements["paid"] = selected.isPaid ? "Ja" : "Nee";
-        replacements["hasBreakfast"] = selected.hasBreakfast ? "Ja" : "Nee";
-        replacements["paymentMethod"] =
-            EnumToString::getPaymentMethodString(selected.paymentMethod);
-        replacements["bookingNumber"] = std::to_string(selected.bookingNumber);
-        replacements["startDate"] =
-            std::format("{:%Y-%m-%d}", selected.startDate);
-        replacements["endDate"] = std::format("{:%Y-%m-%d}", selected.endDate);
-        replacements["firstName"] = guest.firstName;
-        replacements["surname"] = guest.surname;
-        replacements["comments"] =
-            selected.comments.empty() ? "Geen opmerkingen" : selected.comments;
-        auto allHotelRooms = hotelRoomRepository->findAll();
-        std::vector<HotelRoom> rooms;
-        for (const auto &room : selected.roomList) {
-          rooms.push_back(allHotelRooms[room]);
-        }
-        replacements["rooms"] =
-            rooms.empty() ? "Geen kamers" : getRoomsTable(rooms);
+        htmlInserts["reservationDetails"] = details.getDetails(selected);
+        std::cout << "tony sexofony" << std::endl;
       }
     }
-    std::string tableHtml = table.getTable(reservations,-1);
+    std::string tableHtml = table.getTable(reservations,-1, "/hotel/reservations?bookingNumber=");
     htmlInserts["table"] = tableHtml;
     htmlInserts["navbar"] =
         MolvenoUtil::getStringFromFile("../html/navigationBar.html");
@@ -94,3 +71,4 @@ HotelReservationsPage::getRoomsTable(const std::vector<HotelRoom> &rooms) {
   return "<table class=\"table\">" +
          tableBuilder.withHeaders(headers).withData(data).build() + "</table>";
 }
+

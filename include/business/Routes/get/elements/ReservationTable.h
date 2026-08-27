@@ -12,18 +12,17 @@ public:
   getHandler() override;
   std::string
   getTable(const std::unordered_map<long, HotelReservation> &hotelReservations,
-           int selected);
+           int selected, const std::string& rowLinkPath);
 private:
-  std::unordered_map<long, HotelReservation>
-  filterReservations(std::string filter,
-                     std::unordered_map<long, HotelReservation> reservations);
-
   std::unique_ptr<IHotelReservationRepository> hotelReservationRepository =
       std::make_unique<JSONHotelReservationRepository>();
   std::unique_ptr<IGuestRepository> guestRepository =
       std::make_unique<JSONGuestRepository>();
 
-  std::string toLower(std::string s) {
+  std::unordered_map<long, HotelReservation> filterReservations(
+    std::string filter,
+    std::unordered_map<long, HotelReservation> reservations);
+std::string toLower(std::string s) {
     std::transform(s.begin(), s.end(), s.begin(),
                    [](unsigned char c) { return std::tolower(c); });
     return s;

@@ -14,6 +14,7 @@ public:
     virtual std::function<void(const httplib::Request &, httplib::Response &)> getHandler() override;
     std::string getDetails(HotelReservation reservation);
     std::string getRoomsTable(const std::vector<HotelRoom> &rooms);
+
     
   std::unique_ptr<IHotelReservationRepository> hotelReservationRepository =
       std::make_unique<JSONHotelReservationRepository>();

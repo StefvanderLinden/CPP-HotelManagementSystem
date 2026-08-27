@@ -20,8 +20,9 @@
             <div class="row g-3">
                 <input id="search" class="form-control">
             </div>
-            <div id="reserveringen-table"></div>
+            <div id="reserveringen-table">
                 <$table$>
+            </div>
             <a
                 href="<$makeReservationLink$>"
                 class="btn btn-primary w-100 mt-3"
@@ -45,7 +46,7 @@ search.addEventListener("input", () => {
 
     timeout = setTimeout(async () => {
         const response = await fetch(
-            "/hotel/elements/table?search=" +
+            "/hotel/reservations/elements/table?search=" +
             encodeURIComponent(search.value)
         );
 

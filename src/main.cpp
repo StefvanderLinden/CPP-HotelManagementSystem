@@ -12,6 +12,7 @@ int main() {
     // make list with all routes
     std::vector<std::unique_ptr<IRoute>> routes = {};
     routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
+    routes.push_back(std::make_unique<ReservationTable>());// /hotel/reservations/elements/table
     routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
     routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
