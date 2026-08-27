@@ -357,7 +357,7 @@
     const submitButton = document.getElementById("submitButton");
 
     function checkValidDates(){
-        if(reservationDuration <= 0 || startDateSelector.valueAsDate < Date.now()){
+        if(reservationDuration <= 0 || startDateSelector.valueAsDate < (Date.now() - dayToMilliseconds(1))){
             invalidDateText.style.display = "block";
             submitButton.setAttribute("disabled", true);
         }
@@ -365,6 +365,10 @@
             invalidDateText.style.display = "None";
             submitButton.removeAttribute("disabled", true);
         }
+    }
+
+    function dayToMilliseconds(value){
+        return value * 86400000;
     }
 
     startDateSelector.addEventListener("change", onDateChange);
