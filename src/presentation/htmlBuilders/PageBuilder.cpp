@@ -18,7 +18,7 @@ PageBuilder &PageBuilder::fillPlaceHolders(std::unordered_map<std::string, std::
 
         while ((pos = _template.find(token, pos)) != std::string::npos)
         {
-            _template.replace(pos, token.length(), MolvenoUtil::formatDate(value));
+            _template.replace(pos, token.length(), value);
             pos += value.length();
         }
     }

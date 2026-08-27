@@ -51,7 +51,7 @@ std::string TableBuilder::build()
                 " style=\"cursor: pointer;\">";
                 
         for(auto cell : row){
-            html += "<td>" + MolvenoUtil::formatDate(cell) + "</td>";
+            html += "<td>" + cell + "</td>";
         }
         html += "</tr>";
     }
