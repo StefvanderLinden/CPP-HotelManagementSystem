@@ -9,8 +9,11 @@
 JSONHotelRoomRepository::JSONHotelRoomRepository()
     : _FILEPATH{"../assets/hotelrooms_repository.json"}
 {
+    if(!std::ifstream{_FILEPATH}){
     auto fileToMake = std::ofstream{_FILEPATH};
     fileToMake << "[\n \n]\n" << std::endl;
+    fileToMake.close();
+    }
 }
 
 void JSONHotelRoomRepository::save(const HotelRoom &room){
