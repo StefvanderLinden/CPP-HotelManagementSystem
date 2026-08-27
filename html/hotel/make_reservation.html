@@ -194,7 +194,12 @@
         console.log("new");
     }
     function getGuestAmount() {
+        if(guest_amount_input.value == "") {
+            return 0;
+        }
+        else {
         return guest_amount_input.value;
+        }
     }
 
     // TABLE LOGIC
