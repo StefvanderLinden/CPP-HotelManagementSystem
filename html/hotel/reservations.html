@@ -69,6 +69,8 @@
         const tableResponse = await fetch(
             "/hotel/reservations/elements/table?selected=" +
             bookingNumber
+            +        "&search=" +
+        encodeURIComponent(search.value)
         );
 
         document.getElementById("reserveringen-table").innerHTML =
