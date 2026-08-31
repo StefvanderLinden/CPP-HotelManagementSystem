@@ -7,9 +7,13 @@
 #include "util/RoomEnumToString.h"
 #include <iostream>
 
-std::unordered_map<int, HotelRoom> HotelService::getAvailableHotelRoomsDuring(std::chrono::year_month_day selectedStartDate, std::chrono::year_month_day selectedEndDate)
+std::unordered_map<int, HotelRoom> HotelService::getAvailableHotelRoomsDuring(std::chrono::year_month_day selectedStartDate, std::chrono::year_month_day selectedEndDate, int reservationToExclude)
 {
     auto reservations = JSONHotelReservationRepository{}.findAll();
+
+    if (reservationToExclude != -1) {
+        reservations.erase(reservationToExclude);
+    }
 
     std::set<int> blockedRooms;
     

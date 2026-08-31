@@ -10,22 +10,28 @@
 HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reservation)
 {
     try {
+        long guestID = 0;
         nlohmann::json resJSON = nlohmann::json::parse(reservation);
 
-        // make new guest and pass the id to the HotelReservation struct
-        long newGuestId = JSONGuestRepository{}.getNewId();
-        auto newGuest =  Guest{
-                .id = newGuestId,
+        // if the json doesnt have a guest id create a new guest
+        if (resJSON.contains("guestID")) {
+            guestID = resJSON.at("guestID").get<int>();
+        } else {
+            // make new guest and pass the id to the HotelReservation struct
+            guestID = JSONGuestRepository{}.getNewId();
+            auto newGuest =  Guest{
+                .id = guestID,
                 .idType = GuestEnums::getIDType(resJSON["id_type"]),
                 .firstName = resJSON["first_name"],
                 .surname = resJSON["last_name"],
                 .mailAddress = resJSON["email"],
                 .homeAddress = resJSON["adress"],
                 .phoneNum = resJSON["phone_number"]
-            };
-        
-        // Save the guest to the repository
-        JSONGuestRepository{}.save(newGuest);
+            };   
+            
+            // Save the guest to the repository
+            JSONGuestRepository{}.save(newGuest);
+        }
 
         // if number field is empty initialize to 0
         if (resJSON["guest_amount"] == "") {
@@ -45,7 +51,7 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
         }
 
         HotelReservation newReservation{
-            .bookingNumber = JSONHotelReservationRepository{}.getNewBookingNumber(),
+            .bookingNumber = resJSON.contains("bookingNumber") ? resJSON.at("bookingNumber").get<long>() : JSONHotelReservationRepository{}.getNewBookingNumber(),
             .numberOfGuests = resJSON["guest_amount"],
             .isPaid = resJSON["has_payed"],
             .hasBreakfast = resJSON["with_breakfast"],
@@ -55,7 +61,7 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
             .startDate = MolvenoUtil::stringToYearMonthDay(resJSON["date_start"]),
             .endDate = MolvenoUtil::stringToYearMonthDay(resJSON["date_end"]),
 
-            .contactGuestID = newGuestId,
+            .contactGuestID = guestID,
 
             .roomList = roomsFormatted,
 

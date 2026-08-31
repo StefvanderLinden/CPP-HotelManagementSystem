@@ -21,12 +21,13 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelRoomsSel
         if (req.has_param("selected_start_date") && req.has_param("selected_end_date")) {
             std::string startDateString =  req.get_param_value("selected_start_date");
             std::string endDateString = req.get_param_value("selected_end_date");
+            int reservationToExclude = std::stoi(req.get_param_value("excludingreservation"));
             
             auto startDate = MolvenoUtil::stringToYearMonthDay(startDateString);
             auto endDate = MolvenoUtil::stringToYearMonthDay(endDateString);
             
             // get HotelRooms list with availability on those dates
-            auto freeRooms = HotelService{}.getAvailableHotelRoomsDuring(startDate, endDate);
+            auto freeRooms = HotelService{}.getAvailableHotelRoomsDuring(startDate, endDate, reservationToExclude);
             
             // convert that list into a table
             auto htmlTable = HotelService{}.getHtmlTableFromHotelrooms(freeRooms);

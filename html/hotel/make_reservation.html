@@ -11,7 +11,7 @@
     <$navbar$>
         <div class="container pb-3 pt-5">
             <div class="text-center pb-2">
-                <h2>Reservering aanmaken</h2>
+                <h2 id="reservation_form_header">Reservering aanmaken</h2>
             </div>
             <form class="row g-3" enctype="application/json" action="/post/hotel/make_reservation" method="POST"
                 id="hotelroom_reservation_form">
@@ -243,6 +243,13 @@
 
     let busy = false;
 
+    // url to save the reservation to (will be changed on edit mode)
+    let post_url = "/post/hotel/make_reservation";
+
+    // booking number and guest id that will be changed and added on edit mode
+    let bookingNumToAdd = -1;
+    let guestIdToAdd = -1;
+
     // TODO: OVERWRITE NORMAL FORM POST AND DO IT WITH JSON
     document.getElementById("hotelroom_reservation_form").addEventListener('submit', function (e) {
         // Disable default behaviour of sending a multipartform
@@ -271,9 +278,15 @@
 
             data.rooms = [...selected_rows];
             data.total_price = total_price;
+            if (bookingNumToAdd > 0) {
+                data.bookingNumber = bookingNumToAdd;
+            }
+            if (guestIdToAdd > 0) {
+                data.guestID = guestIdToAdd;
+            }
 
             // POST JSON TO SERVER
-            const response = fetch("/post/hotel/make_reservation", {
+            const response = fetch(post_url, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json; charset=utf8'
@@ -301,6 +314,13 @@
 
             url.searchParams.append("selected_start_date", startDateSelector.value);
             url.searchParams.append("selected_end_date", endDateSelector.value);
+
+            // Check if current URL has a booking number parameter
+            const currentUrlParams = new URLSearchParams(window.location.search);
+            const bookingNumber = currentUrlParams.get('bookingNumber');
+
+            // add booking number if found and -1 if not
+            url.searchParams.append("excludingreservation", bookingNumber ? bookingNumber : "-1");
 
             // get new table based on selected dates
             const response = await fetch(url);
