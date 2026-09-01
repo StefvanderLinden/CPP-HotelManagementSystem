@@ -31,13 +31,16 @@
                         <input id="inputGuestAmount" type="number" name="guest_amount" class="form-control">
                     </div>
                 </div>
+                <div class="row" style="display: none;" id="invalidDateText">
+                    <p class="text-danger">ongeldige data</p>
+                </div>
                 <div class="row pt-3"> <!-- FIRST ROW -->
                     <div class="btn-group" role="group">
-                        <input id="btnExistingGuest" type="radio" class="btn-check" name="guest_btn" autocomplete="off"
+                        <input id="btnExistingGuest" type="radio" class="btn-check" name="guest_btn" autocomplete="off" value="true"
                             onclick="showExistingGuestFields()" checked>
                         <label for="btnExistingGuest" class="btn btn-outline-primary">Bestaande Gast</label>
 
-                        <input id="btnNewGuest" type="radio" class="btn-check" name="guest_btn" autocomplete="off"
+                        <input id="btnNewGuest" type="radio" class="btn-check" name="guest_btn" autocomplete="off" value="false"
                             onclick="showNewGuestFields()">
                         <label for="btnNewGuest" class="btn btn-outline-primary">Nieuwe Gast</label>
                     </div>
@@ -46,8 +49,7 @@
                 <div class="row pt-4" id="existingGuestFields"> <!-- SELECT EXISTING GUEST ROW -->
                     <label for="selectExistingGuest" class="col-auto">Selecteer Gast: </label>
                     <select name="selected_guest" id="selectExistingGuest" class="col-md-4">
-                        <option>John Doe</option>
-                        <option>Jane Doe</option>
+                        <$guestOptions$>
                     </select>
                 </div>
 
@@ -96,7 +98,9 @@
                 </div>
 
                 <div class="text-center row pt-5"> <!-- ROOMS TABLE HEADER ROW -->
-                    <h3>HotelKamers</h3>
+                    <p class="col"></p>
+                    <h3 class="col">HotelKamers</h3>
+                    <h5 class="col pt-2" id="guest_capacity">Geboekte ruimte/Gasten: 0/0</h3>
                 </div>
                 <div class="row overflow-auto" style="max-height: 250px;"> <!-- ROOMS TABLE ROW -->
                     <table class="table" id="rooms_table">
@@ -162,7 +166,7 @@
 
                     <div class="container col d-flex align-items-end pb-3">
                         <!-- CONFIRM AND CANCEL BUTTONS CONTAINER -->
-                        <button type="submit" class="btn btn-primary btn-lg col-4 me-2">Bevestig</button>
+                        <button type="submit" class="btn btn-primary btn-lg col-4 me-2" id="submitButton">Bevestig</button>
                         <a href="/hotel/reservations" class="col-4">
                             <button type="button" class="btn btn-danger btn-lg"> Annuleer </button>
                         </a>
@@ -179,6 +183,7 @@
     // GUEST SELECTION LOGIC
     const existingGuest = document.getElementById("existingGuestFields");
     const newGuest = document.getElementById("newGuestFields");
+    const guest_amount_input = document.getElementById("inputGuestAmount")
 
     function showExistingGuestFields() {
         existingGuest.style.display = "block";
@@ -190,14 +195,24 @@
         newGuest.style.display = "block";
         console.log("new");
     }
+    function getGuestAmount() {
+        if(guest_amount_input.value == "") {
+            return 0;
+        }
+        else {
+        return guest_amount_input.value;
+        }
+    }
 
     // TABLE LOGIC
     const table_selected = "table-primary";
     const rooms_selected_div = document.getElementById("roomsAmountSelected");
     const total_price_div = document.getElementById("totalPrice");
+    const guest_capacity_div = document.getElementById("guest_capacity");
 
     let total_selected = 0;
     let total_price = 0;
+    let selected_guest_capacity = 0;
 
     function addTableSelectionListeners() {
         //for each row in the table
@@ -213,12 +228,14 @@
 
                     updateTotalRoomsSelected(-1);
                     updateTotalPrice(-room_price);
+                    updateGuestCapacity(-row.cells[2].textContent);
                 } else {
                     row.classList.add(table_selected);
-                    selected_rows.add(row.cells[0].textContent);
+                    selected_rows.add(parseInt(row.cells[0].textContent));
 
                     updateTotalRoomsSelected(1);
                     updateTotalPrice(room_price);
+                    updateGuestCapacity(parseInt(row.cells[2].textContent));
                 }
             })
         })
@@ -231,6 +248,11 @@
 
     addTableSelectionListeners();
 
+    // when amount of guests is changec, change the guest capacity above the table
+    guest_amount_input.addEventListener('change', () => {
+        updateGuestCapacity(0);
+    })
+
     function updateTotalRoomsSelected(amount) {
         total_selected += amount;
         rooms_selected_div.innerHTML = "Aantal kamers: " + total_selected;
@@ -238,7 +260,12 @@
 
     function updateTotalPrice(amount) {
         total_price += amount;
-        total_price_div.innerHTML = "Prijs Totaal: " + total_price;
+        total_price_div.innerHTML = "Prijs Totaal: " + (total_price * reservationDuration);
+    }
+
+    function updateGuestCapacity(amount) {
+        selected_guest_capacity += amount;
+        guest_capacity_div.innerHTML = "Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount();
     }
 
     let busy = false;
@@ -304,9 +331,18 @@
 
     const startDateSelector = document.getElementById("inputDateStart");
     const endDateSelector = document.getElementById("inputDateEnd");
+    let reservationDuration = 0;
+
+    function milisecondsToDays(miliseconds){
+        return miliseconds/1000/60/60/24;
+    }
 
     async function onDateChange(e) {
         if (startDateSelector.value != "" && endDateSelector.value != "") {
+            const startDate = startDateSelector.valueAsDate;
+            const endDate = endDateSelector.valueAsDate;
+            reservationDuration = milisecondsToDays(endDate - startDate);
+            checkValidDates();
             // url for the table with http get request
             console.log(startDateSelector.value, "and ", endDateSelector.value);
 
@@ -337,9 +373,30 @@
             document.getElementById("rooms_table").querySelector("thead").classList.add("sticky-top");
         }
     }
+    const invalidDateText = document.getElementById("invalidDateText");
+    const submitButton = document.getElementById("submitButton");
+
+    function checkValidDates(){
+        if(reservationDuration <= 0 || startDateSelector.valueAsDate < (Date.now() - dayToMilliseconds(1))){
+            invalidDateText.style.display = "block";
+            submitButton.setAttribute("disabled", true);
+        }
+        else{
+            invalidDateText.style.display = "None";
+            submitButton.removeAttribute("disabled", true);
+        }
+    }
+
+    function dayToMilliseconds(value){
+        return value * 86400000;
+    }
 
     startDateSelector.addEventListener("change", onDateChange);
     endDateSelector.addEventListener("change", onDateChange);
+
+    //initialize page on refresh
+    updateGuestCapacity(0);
+    onDateChange();
 
 </script>
 
