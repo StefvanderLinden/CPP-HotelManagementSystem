@@ -20,12 +20,13 @@
   "totalPrice": 375
 }
 */
+currentMode = "EDIT";
+
 console.log(reservation_data);
 
 const form_header_div = document.getElementById("reservation_form_header");
 const date_start_input = document.getElementById("inputDateStart");
 const date_end_input = document.getElementById("inputDateEnd");
-const guest_amount_input = document.getElementById("inputGuestAmount");
 const comments_textarea_input = document.getElementById("commentsTextArea");
 const breakfast_checkbox = document.getElementById("breakfastSwitch");
 const paid_checkbox = document.getElementById("hasPayedSwitch");
@@ -54,11 +55,13 @@ onDateChange().then(() => {
   document.querySelectorAll('#rooms_table tbody tr').forEach(row => {
     if (reservation_data.roomList.includes(parseInt(row.cells[0].textContent))) {
       row.classList.add(table_selected);
-      selected_rows.add(row.cells[0].textContent);
+      selected_rows.add(parseInt(row.cells[0].textContent));
+      
 
       updateTotalRoomsSelected(1);
       let room_price = parseFloat(row.cells[7].textContent);
       updateTotalPrice(room_price);
+      updateGuestCapacity(parseInt(row.cells[2].textContent));
     }
   });
 });
@@ -66,3 +69,10 @@ onDateChange().then(() => {
 post_url = "/post/hotel/edit_reservation";
 bookingNumToAdd = reservation_data.bookingNumber;
 guestIdToAdd = reservation_data.guestId;
+
+document.getElementById("guestButton").innerHTML = "";
+document.getElementById("existingGuestFields").innerHTML = "";
+document.getElementById("inputDateStart").setAttribute("readonly", true);
+document.getElementById("inputDateEnd").setAttribute("readonly", true);
+document.getElementById("inputDateStart").style.backgroundColor = "#b4b6b7b3";
+document.getElementById("inputDateEnd").style.backgroundColor = "#b4b6b7b3";

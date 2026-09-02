@@ -58,43 +58,6 @@
 </div>
 
 <script>
-    let busy = false;
-
-    // ADD LOGIC TO EDIT RESERVATION BUTTON
-    document.getElementById("btnEditReservation").addEventListener("click", function (e) {
-        e.preventDefault();
-
-        const url = new URL("/hotel/edit_reservation", window.location.origin);
-
-        // Check if current URL has a booking number parameter
-        const currentUrlParams = new URLSearchParams(window.location.search);
-        const bookingNumber = currentUrlParams.get('bookingNumber');
-        url.searchParams.append("bookingNumber", bookingNumber);
-
-        window.location.replace(url);
-    })
-
-    document.getElementById("btnDeleteReservation").addEventListener("click", function (e) {
-        e.preventDefault();
-
-        if (!busy) {
-            if (confirm("Weet je zeker dat je deze reservering wil verwijderen?")) {
-                busy = true;
-                let bookingNumber = parseInt(document.getElementById("bookingNumber").innerText);
-
-                // POST JSON TO SERVER
-                const response = fetch("/post/hotel/delete_reservation", {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json; charset=utf8'
-                    },
-                    body: JSON.stringify(bookingNumber)
-                })
-
-                setTimeout(reload, 1000);
-            }
-        }
-    })
 
     function reload() {
         window.location.replace("/hotel/reservations");

@@ -55,14 +55,14 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
             resJSON["total_price"] = 0;
         }
 
-        // format rooms to int vector
-        std::vector<int> roomsFormatted;
-        auto roomStrings = resJSON["rooms"];
+        // // format rooms to int vector
+        // std::vector<int> roomsFormatted;
+        // auto roomStrings = resJSON["rooms"];
 
-        for (std::string room : roomStrings){
-            std::erase(room, '.');
-            roomsFormatted.emplace_back(std::stoi(room));
-        }
+        // for (std::string room : roomStrings){
+        //     std::erase(room, '.');
+        //     roomsFormatted.emplace_back(std::stoi(room));
+        // }
 
         HotelReservation newReservation{
             .bookingNumber = resJSON.contains("bookingNumber") ? resJSON.at("bookingNumber").get<long>() : JSONHotelReservationRepository{}.getNewBookingNumber(),
@@ -77,7 +77,7 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
 
             .contactGuestID = guestID,
 
-            .roomList = roomsFormatted,
+            .roomList = resJSON["rooms"],
 
             .comments = resJSON.at("comments")
         };
