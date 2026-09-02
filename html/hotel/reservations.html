@@ -38,6 +38,11 @@
 
 <script>
     let busy = false;
+
+    function reload() {
+        window.location.replace("/hotel/reservations");
+    }
+
     function addEditBehaviour() {
         // ADD LOGIC TO EDIT RESERVATION BUTTON
         document.getElementById("btnEditReservation").addEventListener("click", function (e) {
