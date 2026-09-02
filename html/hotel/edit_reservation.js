@@ -1,28 +1,8 @@
-
-// reservation_data object with the info
-
 /*
-{
-  "bookingNumber": 3,
-  "comments": "",
-  "endDate": "2026-07-26",
-  "guestId": 5,
-  "hasBreakfast": false,
-  "isPaid": false,
-  "numberOfGuests": 3,
-  "paymentMethod": 3,
-  "roomList": [
-    101,
-    102,
-    104
-  ],
-  "startDate": "2026-07-23",
-  "totalPrice": 375
-}
+  javascript file that will be appended to make_reservation.html when the user edits a reservation
 */
-currentMode = "EDIT";
 
-console.log(reservation_data);
+currentMode = "EDIT";
 
 const form_header_div = document.getElementById("reservation_form_header");
 const date_start_input = document.getElementById("inputDateStart");
