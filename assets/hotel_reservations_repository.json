@@ -1,0 +1,19 @@
+[
+    {
+        "bookingNumber": 1,
+        "comments": "",
+        "endDate": "2026-09-15",
+        "guestId": 1,
+        "hasBreakfast": true,
+        "isPaid": false,
+        "numberOfGuests": 3,
+        "paymentMethod": 3,
+        "roomList": [
+            105,
+            104,
+            103
+        ],
+        "startDate": "2026-09-04",
+        "totalPrice": 375.0
+    }
+]
