@@ -74,5 +74,6 @@ Testing/
 assets/guests_repository.json
 assets/hotelrooms_repository.json
 assets/reservations_repository.json
+assets/restaurant_reservations_repository.json
 assets/restaurant_tables_repository.json
 assets/hotel_reservations_repository.json

@@ -2,13 +2,24 @@
 #include <sstream>
 #include "util/FormatUtil.h"
 
-std::chrono::year_month_day MolvenoUtil::stringToYearMonthDay(std::string dateString) {
+std::chrono::year_month_day MolvenoUtil::stringToYearMonthDay(const std::string& dateString) {
     std::istringstream ss (dateString);
 
     std::chrono::year_month_day ymd;
 
     if (std::chrono::from_stream(ss, "%F", ymd) && ymd.ok()) {
         return ymd;
+    }
+    return {};
+}
+
+std::chrono::hh_mm_ss<std::chrono::minutes> MolvenoUtil::stringToHourMinute(const std::string& timeString) {
+    std::istringstream ss (timeString);
+
+    std::chrono::minutes minutesTime;
+
+    if (std::chrono::from_stream(ss, "%R", minutesTime)) {
+        return std::chrono::hh_mm_ss<std::chrono::minutes>{minutesTime};
     }
     return {};
 }
