@@ -4,4 +4,5 @@
 
 namespace MolvenoUtil {
     std::chrono::year_month_day stringToYearMonthDay(std::string);
+    std::chrono::hh_mm_ss<std::chrono::minutes> stringToHourMinute(std::string);
 }
