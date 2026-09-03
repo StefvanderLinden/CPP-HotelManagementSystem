@@ -132,6 +132,6 @@ std::string TableBuilder::build() {
 }
 
 
-bool isInteger(const std::string& str) {
+bool TableBuilder::isInteger(const std::string& str) {
     return std::regex_match(str, std::regex(R"(-?\d+)"));
 }
