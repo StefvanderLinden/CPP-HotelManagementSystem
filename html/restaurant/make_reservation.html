@@ -45,7 +45,7 @@
                     </div>
                     <div class="col-6 col-md-3">
                         <label class="form-label small d-block mb-1">Aantal Gasten:</label>
-                        <input type="number" class="form-control form-control-sm" value="2" min="1">
+                        <input type="number" class="form-control form-control-sm" value="2" min="1" id="inputGuestNum">
                     </div>
                 </div>
             </div>
@@ -171,6 +171,7 @@
             const startDateInput = document.getElementById("inputDateStart");
             const startTimeSelect = document.getElementById("inputTimeStart");
             const durationSelect = document.getElementById("inputDuration");
+            const guestNumInput = document.getElementById("inputGuestNum");
             const nameInput = document.getElementById("inputName");
             const dietTextarea = document.getElementById("inputDiet");
             const commentTextarea = document.getElementById("inputComment");
@@ -254,6 +255,7 @@
                     date: startDateInput.value,
                     time: startTimeSelect.value,
                     duration: durationSelect.value,
+                    guestNum: guestNumInput.value,
                     tables: Array.from(selectedTables), 
                     name: nameInput.value, 
                     diet: dietTextarea.value,
