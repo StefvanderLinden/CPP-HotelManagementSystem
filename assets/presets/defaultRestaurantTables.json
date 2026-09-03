@@ -1,0 +1,157 @@
+[
+    {
+        "tableNum": 1,
+        "seatNum": 2,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 2,
+        "seatNum": 2,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 3,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 4,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 5,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 6,
+        "seatNum": 6,
+        "comments": ""
+    },
+    {
+        "tableNum": 7,
+        "seatNum": 2,
+        "comments": ""
+    },
+    {
+        "tableNum": 8,
+        "seatNum": 2,
+        "comments": ""
+    },
+    {
+        "tableNum": 9,
+        "seatNum": 2,
+        "comments": ""
+    },
+    {
+        "tableNum": 10,
+        "seatNum": 4,
+        "comments": ""
+    },
+    {
+        "tableNum": 11,
+        "seatNum": 4,
+        "comments": ""
+    },
+    {
+        "tableNum": 12,
+        "seatNum": 4,
+        "comments": ""
+    },
+    {
+        "tableNum": 13,
+        "seatNum": 4,
+        "comments": ""
+    },
+    {
+        "tableNum": 14,
+        "seatNum": 6,
+        "comments": ""
+    },
+    {
+        "tableNum": 15,
+        "seatNum": 6,
+        "comments": ""
+    },
+    {
+        "tableNum": 16,
+        "seatNum": 2,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 17,
+        "seatNum": 2,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 18,
+        "seatNum": 2,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 19,
+        "seatNum": 2,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 20,
+        "seatNum": 2,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 21,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 22,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 23,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 24,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 25,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 26,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 27,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 28,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 29,
+        "seatNum": 4,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 30,
+        "seatNum": 6,
+        "comments": "Disabled"
+    },
+    {
+        "tableNum": 31,
+        "seatNum": 6,
+        "comments": "Disabled"
+    }
+]
