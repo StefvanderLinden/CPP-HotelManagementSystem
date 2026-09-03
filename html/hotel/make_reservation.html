@@ -186,6 +186,10 @@
     const existingGuest = document.getElementById("existingGuestFields");
     const newGuest = document.getElementById("newGuestFields");
     const guest_amount_input = document.getElementById("inputGuestAmount")
+    const breakfast_switch = document.getElementById("breakfastSwitch");
+
+    const breakfast_price_per_guest = 14.5;
+    let breakfast_price_total = 0;
 
     function showExistingGuestFields() {
         existingGuest.style.display = "block";
@@ -222,6 +226,7 @@
             // has it just been clicked
             row.addEventListener('click', () => {
                 let room_price = parseFloat(row.cells[7].textContent);
+                let room_capacity = parseInt(row.cells[2].textContent);
 
                 // Select or deselect row
                 if (row.classList.contains(table_selected)) {
@@ -229,14 +234,14 @@
                     selected_rows.delete(parseInt(row.cells[0].textContent));
 
                     updateTotalRoomsSelected(-1);
-                    updateTotalPrice(-room_price);
+                    updateTotalPrice(-room_price * room_capacity);
                     updateGuestCapacity(-row.cells[2].textContent);
                 } else {
                     row.classList.add(table_selected);
                     selected_rows.add(parseInt(row.cells[0].textContent));
 
                     updateTotalRoomsSelected(1);
-                    updateTotalPrice(room_price);
+                    updateTotalPrice(room_price * room_capacity);
                     updateGuestCapacity(parseInt(row.cells[2].textContent));
                 }
             })
@@ -250,10 +255,23 @@
 
     addTableSelectionListeners();
 
-    // when amount of guests is changec, change the guest capacity above the table
     guest_amount_input.addEventListener('change', () => {
         updateGuestCapacity(0);
+        updateBreakfastPrice();
     })
+
+    breakfast_switch.addEventListener('change', () => {
+        updateBreakfastPrice();
+    })
+
+    function updateBreakfastPrice() {
+        if (breakfast_switch.checked) {
+            breakfast_price_total = getGuestAmount() * breakfast_price_per_guest;
+        } else {
+            breakfast_price_total = 0;
+        }
+        updateTotalPrice(0);
+    }
 
     function updateTotalRoomsSelected(amount) {
         total_selected += amount;
@@ -262,7 +280,7 @@
 
     function updateTotalPrice(amount) {
         total_price += amount;
-        total_price_div.innerHTML = "Prijs Totaal: " + (total_price * reservationDuration);
+        total_price_div.innerHTML = "Prijs Totaal: " + ((total_price + breakfast_price_total) * reservationDuration);
     }
 
     function updateGuestCapacity(amount) {
