@@ -12,6 +12,9 @@ std::function<void(const httplib::Request &, httplib::Response &)>
 ReservationTable::getHandler() {
   return [&](const httplib::Request &req, httplib::Response &res) {
     int selected = -1;
+    int sortColumn = -1;
+    bool ascending = true;
+
     if (req.has_param("selected")) {
       selected = std::stoi(req.get_param_value("selected"));
     }
@@ -20,15 +23,22 @@ ReservationTable::getHandler() {
       reservations =
           filterReservations(req.get_param_value("search"), reservations);
     }
+    if (req.has_param("sortColumn")) {
+    sortColumn = std::stoi(req.get_param_value("sortColumn"));
+}
+
+if (req.has_param("ascending")) {
+    ascending = req.get_param_value("ascending") == "true";
+}
     res.set_content(
-        getTable(reservations, selected, "/hotel/reservations?selected="),
+        getTable(reservations, selected, "/hotel/reservations?selected=", sortColumn, ascending),
         "text/html");
   };
 }
 
 std::string ReservationTable::getTable(
     const std::unordered_map<long, HotelReservation> &hotelReservations,
-    int selected, const std::string &rowLinkPath) {
+    int selected, const std::string &rowLinkPath, int sortColumn, bool ascending) {
   TableBuilder tableBuilder;
   std::vector<std::string> headers = {"Nummer", "Startdatum", "Einddatum",
                                       "Naam", "Kamers"};
@@ -61,7 +71,9 @@ std::string ReservationTable::getTable(
   tableBuilder.withHeaders(headers)
       .withData(data)
       .withRowClick("selectReservation")
-      .withSelectedRows(selectedRows);
+      .withSelectedRows(selectedRows)
+      .withColumnSorting(true)
+      .sortByColumn(sortColumn, ascending);
   return "<table class=\"table\">" + tableBuilder.build() + "</table>";
 }
 
