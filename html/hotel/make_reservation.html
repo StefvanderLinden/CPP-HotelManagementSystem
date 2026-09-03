@@ -11,7 +11,7 @@
     <$navbar$>
         <div class="container pb-3 pt-5">
             <div class="text-center pb-2">
-                <h2>Reservering aanmaken</h2>
+                <h2 id="reservation_form_header">Reservering aanmaken</h2>
             </div>
             <form class="row g-3" enctype="application/json" action="/post/hotel/make_reservation" method="POST"
                 id="hotelroom_reservation_form">
@@ -34,7 +34,7 @@
                 <div class="row" style="display: none;" id="invalidDateText">
                     <p class="text-danger">ongeldige data</p>
                 </div>
-                <div class="row pt-3"> <!-- FIRST ROW -->
+                <div class="row pt-3" id="guestButton"> <!-- FIRST ROW -->
                     <div class="btn-group" role="group">
                         <input id="btnExistingGuest" type="radio" class="btn-check" name="guest_btn" autocomplete="off" value="true"
                             onclick="showExistingGuestFields()" checked>
@@ -178,6 +178,8 @@
 </body>
 
 <script>
+    let currentMode = "CREATE";
+
     let selected_rows = new Set();
 
     // GUEST SELECTION LOGIC
@@ -224,7 +226,7 @@
                 // Select or deselect row
                 if (row.classList.contains(table_selected)) {
                     row.classList.remove(table_selected);
-                    selected_rows.delete(row.cells[0].textContent);
+                    selected_rows.delete(parseInt(row.cells[0].textContent));
 
                     updateTotalRoomsSelected(-1);
                     updateTotalPrice(-room_price);
@@ -270,6 +272,13 @@
 
     let busy = false;
 
+    // url to save the reservation to (will be changed on edit mode)
+    let post_url = "/post/hotel/make_reservation";
+
+    // booking number and guest id that will be changed and added on edit mode
+    let bookingNumToAdd = -1;
+    let guestIdToAdd = -1;
+
     // TODO: OVERWRITE NORMAL FORM POST AND DO IT WITH JSON
     document.getElementById("hotelroom_reservation_form").addEventListener('submit', function (e) {
         // Disable default behaviour of sending a multipartform
@@ -298,9 +307,15 @@
 
             data.rooms = [...selected_rows];
             data.total_price = total_price;
+            if (bookingNumToAdd > 0) {
+                data.bookingNumber = bookingNumToAdd;
+            }
+            if (guestIdToAdd > 0) {
+                data.guestID = guestIdToAdd;
+            }
 
             // POST JSON TO SERVER
-            const response = fetch("/post/hotel/make_reservation", {
+            const response = fetch(post_url, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json; charset=utf8'
@@ -338,6 +353,13 @@
             url.searchParams.append("selected_start_date", startDateSelector.value);
             url.searchParams.append("selected_end_date", endDateSelector.value);
 
+            // Check if current URL has a booking number parameter
+            const currentUrlParams = new URLSearchParams(window.location.search);
+            const bookingNumber = currentUrlParams.get('bookingNumber');
+
+            // add booking number if found and -1 if not
+            url.searchParams.append("excludingreservation", bookingNumber ? bookingNumber : "-1");
+
             // get new table based on selected dates
             const response = await fetch(url);
             if (!response.ok) {
@@ -351,13 +373,25 @@
 
             // make it so the headers stay at the top
             document.getElementById("rooms_table").querySelector("thead").classList.add("sticky-top");
+
+            selected_rows = new Set();
+
+            total_selected = 0;
+            rooms_selected_div.innerHTML = "Aantal kamers: " + total_selected;
+
+            total_price = 0;
+            total_price_div.innerHTML = "Prijs Totaal: " + (total_price * reservationDuration);
+
+            selected_guest_capacity = 0;
+            guest_capacity_div.innerHTML = "Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount();
+
         }
     }
     const invalidDateText = document.getElementById("invalidDateText");
     const submitButton = document.getElementById("submitButton");
 
     function checkValidDates(){
-        if(reservationDuration <= 0 || startDateSelector.valueAsDate < (Date.now() - dayToMilliseconds(1))){
+        if((reservationDuration <= 0 || startDateSelector.valueAsDate < (Date.now() - dayToMilliseconds(1))) && currentMode == "CREATE"){
             invalidDateText.style.display = "block";
             submitButton.setAttribute("disabled", true);
         }

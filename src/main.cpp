@@ -4,9 +4,11 @@
 
 #include "business/routes/IRoute.h"
 #include "business/routes/get/HotelMakeReservationPage.h"
+#include "business/routes/get/HotelEditReservationPage.h"
 #include "business/routes/get/HotelReservationsPage.h"
 #include "business/routes/get/elements/HotelRoomsSelection.h"
 #include "business/routes/post/HotelMakeReservationPost.h"
+#include "business/routes/post/HotelEditReservationPost.h"
 #include "business/Routes/post/HotelDeleteReservationPost.h"
 #include "business/routes/get/RestaurantMakeReservationPage.h"
 #include "business/Routes/get/assets/ImageLogo.h"
@@ -18,8 +20,10 @@ int main() {
     routes.push_back(std::make_unique<ReservationTable>());// /hotel/reservations/elements/table
     routes.push_back(std::make_unique<ReservationDetails>());// /hotel/reservations/elements/details
     routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
+    routes.push_back(std::make_unique<HotelEditReservationPage>());// /hotel/edit_reservation
     routes.push_back(std::make_unique<HotelRoomsSelection>()); // /hotel/make_reservation/hotelrooms_table
-    routes.push_back(std::make_unique<HotelMakeReservationPost>());// //post/hotel/make_reservation
+    routes.push_back(std::make_unique<HotelMakeReservationPost>());// /post/hotel/make_reservation
+    routes.push_back(std::make_unique<HotelEditReservationPost>());// /post/hotel/edit_reservation
     routes.push_back(std::make_unique<HotelDeleteReservationPost>()); // //post/hotel/delete_reservation
     routes.push_back(std::make_unique<RestaurantMakeReservationPage>());// /restaurant/make_reservation
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo

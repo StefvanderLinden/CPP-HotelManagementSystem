@@ -11,16 +11,19 @@
 HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reservation)
 {
     try {
+        long guestID = 0;
         nlohmann::json resJSON = nlohmann::json::parse(reservation);
 
-        long newGuestId;
-        if(resJSON["guest_btn"]){
+        if (resJSON.contains("guestID")) {
+            // use guest id from passed reservation json
+            guestID = resJSON.at("guestID").get<int>();
+        } else if (resJSON["guest_btn"]) {  // if a guest was selected (not newly made)
             std::regex pattern{R"raw(.* .* \((.*)\))raw"};
             std::smatch matches;
             std::string guestData = resJSON["selected_guest"].get<std::string>();
             if(std::regex_search(guestData, matches, pattern)){
                 Guest guest = JSONGuestRepository{}.findByGuestEmail(matches[1]);
-                newGuestId = guest.id;
+                guestID = guest.id;
             }
             else{
                 std::cout << "guest email not found (" << guestData << ")" << std::endl;
@@ -29,9 +32,9 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
         else
         {
             // make new guest and pass the id to the HotelReservation struct
-            newGuestId = JSONGuestRepository{}.getNewId();
+            guestID = JSONGuestRepository{}.getNewId();
             auto newGuest =  Guest{
-                .id = newGuestId,
+                .id = guestID,
                 .idType = GuestEnums::getIDType(resJSON["id_type"]),
                 .firstName = resJSON["first_name"],
                 .surname = resJSON["last_name"],
@@ -39,10 +42,10 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
                 .homeAddress = resJSON["adress"],
                 .phoneNum = resJSON["phone_number"]
             };
-        
+
             // Save the guest to the repository
             JSONGuestRepository{}.save(newGuest);
-        }
+        };           
 
         // if number field is empty initialize to 0
         if (resJSON["guest_amount"] == "") {
@@ -52,17 +55,17 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
             resJSON["total_price"] = 0;
         }
 
-        // format rooms to int vector
-        std::vector<int> roomsFormatted;
-        auto roomStrings = resJSON["rooms"];
+        // // format rooms to int vector
+        // std::vector<int> roomsFormatted;
+        // auto roomStrings = resJSON["rooms"];
 
-        for (std::string room : roomStrings){
-            std::erase(room, '.');
-            roomsFormatted.emplace_back(std::stoi(room));
-        }
+        // for (std::string room : roomStrings){
+        //     std::erase(room, '.');
+        //     roomsFormatted.emplace_back(std::stoi(room));
+        // }
 
         HotelReservation newReservation{
-            .bookingNumber = JSONHotelReservationRepository{}.getNewBookingNumber(),
+            .bookingNumber = resJSON.contains("bookingNumber") ? resJSON.at("bookingNumber").get<long>() : JSONHotelReservationRepository{}.getNewBookingNumber(),
             .numberOfGuests = resJSON["guest_amount"],
             .isPaid = resJSON["has_payed"],
             .hasBreakfast = resJSON["with_breakfast"],
@@ -72,9 +75,9 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
             .startDate = MolvenoUtil::stringToYearMonthDay(resJSON["date_start"]),
             .endDate = MolvenoUtil::stringToYearMonthDay(resJSON["date_end"]),
 
-            .contactGuestID = newGuestId,
+            .contactGuestID = guestID,
 
-            .roomList = roomsFormatted,
+            .roomList = resJSON["rooms"],
 
             .comments = resJSON.at("comments")
         };

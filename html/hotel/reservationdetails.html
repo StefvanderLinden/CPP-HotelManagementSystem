@@ -1,78 +1,58 @@
+<div class="border rounded-3 p-3 h-100">
 
-            <div class="border rounded-3 p-3 h-100">
+    <h5 id="bookingNumber" class="text-center">
+        <$bookingNumber$>
+    </h5>
 
-                <h5 id="bookingNumber" class="text-center">
-                    <$bookingNumber$>
-                </h5>
+    <p>
+        <strong>Gast:</strong>
+        <$firstName$>
+            <$surname$><br>
+                <strong>Email:</strong>
+                <$mailAddress$><br>
+                    <strong>Tel:</strong>
+                    <$phoneNum$>
+    </p>
 
-                <p>
-                    <strong>Gast:</strong> <$firstName$> <$surname$><br>
-                    <strong>Email:</strong> <$mailAddress$><br>
-                    <strong>Tel:</strong> <$phoneNum$>
-                </p>
+    <p>
+        <strong>Start Datum:</strong>
+        <$startDate$><br>
+            <strong>Eind Datum:</strong>
+            <$endDate$><br>
+                <strong>Aantal gasten:</strong>
+                <$numberOfGuests$>
+    </p>
 
-                <p>
-                    <strong>Start Datum:</strong> <$startDate$><br>
-                    <strong>Eind Datum:</strong> <$endDate$><br>
-                    <strong>Aantal gasten:</strong> <$numberOfGuests$>
-                </p>
+    <p>
+        <strong>Ontbijt:</strong>
+        <$hasBreakfast$>
+    </p>
 
-                <p>
-                    <strong>Ontbijt:</strong> <$hasBreakfast$>
-                </p>
+    <p>
+        <strong>Kamers:</strong><br>
+        <$rooms$>
+    </p>
 
-                <p>
-                    <strong>Kamers:</strong><br>
-                    <$rooms$>
-                </p>
+    <p>
+        <strong>Betaalmethode:</strong>
+        <$paymentMethod$><br>
+            <strong>Betaald:</strong>
+            <$paid$>
+    </p>
 
-                <p>
-                    <strong>Betaalmethode:</strong> <$paymentMethod$><br>
-                    <strong>Betaald:</strong> <$paid$>
-                </p>
+    <p>
+        <strong>Opmerkingen:</strong>
+        <$comments$>
+    </p>
 
-                <p>
-                    <strong>Opmerkingen:</strong> <$comments$>
-                </p>
+    <div class="d-flex gap-2 mt-4">
+        <button id="btnEditReservation" class="btn btn-primary">
+            Aanpassen
+        </button>
 
-                <div class="d-flex gap-2 mt-4">
-                    <button class="btn btn-primary">
-                        Aanpassen
-                    </button>
+        <button id="btnDeleteReservation" class="btn btn-danger">
+            Verwijderen
+        </button>
+    </div>
 
-                    <button id="btnDeleteReservation" class="btn btn-danger">
-                        Verwijderen
-                    </button>
-                </div>
-
-            </div>
-
-            <script>
-                let busy = false;
-
-                document.getElementById("btnDeleteReservation").addEventListener("click", function (e) {
-                    e.preventDefault();
-
-                    if (!busy) {
-                        if (confirm("Weet je zeker dat je deze reservering wil verwijderen?")) {
-                            busy = true;
-                            let bookingNumber = parseInt(document.getElementById("bookingNumber").innerText);
-
-                            // POST JSON TO SERVER
-                            const response = fetch("/post/hotel/delete_reservation", {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json; charset=utf8'
-                                },
-                                body: JSON.stringify(bookingNumber)
-                            })
-
-                            setTimeout(reload, 1000);
-                        }
-                    }
-                })
-
-                function reload() {
-                    window.location.replace("/hotel/reservations");
-                }
-            </script>
+</div>
