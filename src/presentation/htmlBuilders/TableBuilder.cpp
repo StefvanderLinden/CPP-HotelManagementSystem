@@ -41,7 +41,10 @@ TableBuilder &TableBuilder::sortByColumn(int columnIndex, bool ascending) {
 std::string TableBuilder::build() {
   if (_sortColumn >= 0 &&
       _sortColumn < static_cast<int>(_headers.size())) {
-    bool isIntColumn = isInteger(_data[0][_sortColumn]);
+    bool isIntColumn = false;
+    if (!_data.empty()) {
+      isIntColumn = isInteger(_data[0][_sortColumn]);
+    }
     std::sort(
     _data.begin(),
     _data.end(),
