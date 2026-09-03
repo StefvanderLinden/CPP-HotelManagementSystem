@@ -5,7 +5,7 @@
 #include <fstream>
 
 JSONRestaurantTableRepository::JSONRestaurantTableRepository()
-    : _FILEPATH{"../assets/restauranttables_repository.json"}
+    : _FILEPATH{"../assets/restaurant_tables_repository.json"}
 {
     if (!std::ifstream{_FILEPATH})
     {
