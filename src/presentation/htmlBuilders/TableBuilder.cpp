@@ -56,7 +56,7 @@ std::string TableBuilder::build() {
     }
     std::sort(
         _data.begin(), _data.end(),
-        [this, isIntColumn, isDateColumn](const std::vector<std::string> &a,
+        [&](const std::vector<std::string> &a,
                                           const std::vector<std::string> &b) {
           if (isIntColumn) {
             int x = std::stoi(a[_sortColumn]);
