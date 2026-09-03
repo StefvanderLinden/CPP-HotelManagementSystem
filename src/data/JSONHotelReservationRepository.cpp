@@ -8,7 +8,7 @@
 using json = nlohmann::json;
 
 JSONHotelReservationRepository::JSONHotelReservationRepository() 
-    : _FILEPATH{"../assets/reservations_repository.json"}
+    : _FILEPATH{"../assets/hotel_reservations_repository.json"}
 {
     if(!std::ifstream{_FILEPATH}){
     auto fileToMake = std::ofstream{_FILEPATH};
