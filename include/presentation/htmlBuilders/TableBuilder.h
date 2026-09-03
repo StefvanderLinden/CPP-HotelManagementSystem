@@ -13,6 +13,7 @@ public:
     TableBuilder& sortByColumn(int columnIndex, bool ascending);
     std::string build();
 private:
+    bool isInteger(const std::string& str);
     std::vector<std::vector<std::string>> _data{};
     std::vector<std::string> _headers{};
     std::vector<std::string> _selectedRows;

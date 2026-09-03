@@ -1,6 +1,8 @@
 #include "presentation/htmlBuilders/TableBuilder.h"
 #include <algorithm>
 #include <string>
+#include <regex>
+
 
 TableBuilder &
 TableBuilder::withData(const std::vector<std::vector<std::string>> &data) {
@@ -41,17 +43,25 @@ std::string TableBuilder::build() {
       _sortColumn < static_cast<int>(_headers.size())) {
 
     std::sort(
-        _data.begin(),
-        _data.end(),
-        [this](const std::vector<std::string>& a,
-               const std::vector<std::string>& b) {
+    _data.begin(),
+    _data.end(),
+    [this](const std::vector<std::string>& a,
+           const std::vector<std::string>& b) {
 
-          if (_sortAscending) {
-            return a[_sortColumn] < b[_sortColumn];
-          }
+        bool aIsInt = isInteger(a[_sortColumn]);
+        bool bIsInt = isInteger(b[_sortColumn]);
 
-          return a[_sortColumn] > b[_sortColumn];
-        });
+        if (aIsInt && bIsInt) {
+            int x = std::stoi(a[_sortColumn]);
+            int y = std::stoi(b[_sortColumn]);
+
+            return _sortAscending ? x < y : x > y;
+        }
+
+        return _sortAscending
+            ? a[_sortColumn] < b[_sortColumn]
+            : a[_sortColumn] > b[_sortColumn];
+    });
   }
 
   std::string html{};
@@ -122,4 +132,9 @@ std::string TableBuilder::build() {
   html += "</tbody>";
 
   return html;
+}
+
+
+bool isInteger(const std::string& str) {
+    return std::regex_match(str, std::regex(R"(-?\d+)"));
 }
