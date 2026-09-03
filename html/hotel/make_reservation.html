@@ -280,12 +280,16 @@
 
     function updateTotalPrice(amount) {
         total_price += amount;
-        total_price_div.innerHTML = "Prijs Totaal: " + ((total_price + breakfast_price_total) * reservationDuration);
+        total_price_div.innerHTML = "Prijs Totaal: " + getTotalPrice();
     }
 
     function updateGuestCapacity(amount) {
         selected_guest_capacity += amount;
         guest_capacity_div.innerHTML = "Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount();
+    }
+
+    function getTotalPrice() {
+        return (total_price + breakfast_price_total) * reservationDuration;
     }
 
     let busy = false;
@@ -324,7 +328,7 @@
             }
 
             data.rooms = [...selected_rows];
-            data.total_price = total_price;
+            data.total_price = getTotalPrice();
             if (bookingNumToAdd > 0) {
                 data.bookingNumber = bookingNumToAdd;
             }
@@ -398,7 +402,7 @@
             rooms_selected_div.innerHTML = "Aantal kamers: " + total_selected;
 
             total_price = 0;
-            total_price_div.innerHTML = "Prijs Totaal: " + (total_price * reservationDuration);
+            total_price_div.innerHTML = "Prijs Totaal: " + getTotalPrice();
 
             selected_guest_capacity = 0;
             guest_capacity_div.innerHTML = "Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount();
