@@ -13,12 +13,6 @@ TableBuilder &TableBuilder::withHeaders(const std::vector<std::string> &headers)
     return *this;
 }
 
-TableBuilder &TableBuilder::withRowLinks(const std::string& path)
-{
-    this->_links = path;
-    return *this;
-}
-
 TableBuilder &TableBuilder::withRowClick(const std::string& function)
 {
     _rowClick = function;
@@ -52,7 +46,6 @@ std::string TableBuilder::build()
             }
         }
         html += "<tr " + (isSelectedRow ? selectedRowClass : "") + 
-                ( _links.empty() ? "" : "onclick=\"window.location='" + _links + row[0] + "'\"") +
                 ( _rowClick.empty() ? "" : "onclick=\"" + _rowClick + "(" + row[0] + ")" + "\"") + 
                 " style=\"cursor: pointer;\">";
                 
