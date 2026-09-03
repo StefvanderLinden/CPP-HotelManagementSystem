@@ -129,15 +129,15 @@
                     <div class="col-12 col-md-6">
                         <div class="mb-3">
                             <label class="form-label small d-block mb-1">Naam</label>
-                            <input type="text" class="form-control form-control-sm">
+                            <input type="text" class="form-control form-control-sm" id="inputName">
                         </div>
                         <div class="mb-3">
                             <label class="form-label small d-block mb-1">Dieet</label>
-                            <textarea class="form-control form-control-sm" rows="3" style="resize:none;"></textarea>
+                            <textarea class="form-control form-control-sm" rows="3" style="resize:none;" id="inputDiet"></textarea>
                         </div>
                         <div>
                             <label class="form-label small d-block mb-1">Comment</label>
-                            <textarea class="form-control form-control-sm" rows="3" style="resize:none;"></textarea>
+                            <textarea class="form-control form-control-sm" rows="3" style="resize:none;" id="inputComment"></textarea>
                         </div>
                     </div>
 
@@ -161,7 +161,7 @@
             <!-- Actions -->
             <div class="d-flex justify-content-between p-3 pb-4">
                 <button type="button" class="btn btn-danger px-4">Annuleren</button>
-                <button type="button" class="btn btn-primary px-4">Opslaan</button>
+                <button type="button" class="btn btn-primary px-4" onclick="saveReservation()">Opslaan</button>
             </div>
 
         </div>
@@ -171,6 +171,9 @@
             const startDateInput = document.getElementById("inputDateStart");
             const startTimeSelect = document.getElementById("inputTimeStart");
             const durationSelect = document.getElementById("inputDuration");
+            const nameInput = document.getElementById("inputName");
+            const dietTextarea = document.getElementById("inputDiet");
+            const commentTextarea = document.getElementById("inputComment");
 
             let selectedTables = new Set();
 
@@ -245,6 +248,33 @@
 
             // Initial call to set up the table selection listeners (remove this when mock data is removed)
             addTableSelectionListeners();
+
+            function saveReservation() {
+                let reservationDetails = {
+                    date: startDateInput.value,
+                    time: startTimeSelect.value,
+                    duration: durationSelect.value,
+                    tables: Array.from(selectedTables), 
+                    name: nameInput.value, 
+                    diet: dietTextarea.value,
+                    comment: commentTextarea.value
+                };
+
+                // POST JSON TO SERVER
+                const response = fetch("/post/restaurant/make_reservation", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json; charset=utf-8"
+                    },
+                    body: JSON.stringify(reservationDetails)
+                })
+
+                setTimeout(redirectToReservations, 1000); // Redirect after 1 second
+            }
+
+            function redirectToReservations() {
+                window.location.href = "/restaurant/reservations";
+            }
 
         </script>
 
