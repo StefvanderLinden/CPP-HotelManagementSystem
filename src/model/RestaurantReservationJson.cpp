@@ -13,7 +13,7 @@ RestaurantReservation RestaurantReservationJson::fromJSON(std::string reservatio
     std::chrono::duration<double, std::ratio<3600>> durationInHours{
         reservationJSON.at("duration").get<double>()
     };
-    
+
     std::chrono::hh_mm_ss<std::chrono::minutes> endTime{
         std::chrono::duration_cast<std::chrono::minutes>(selectedTime.to_duration() + durationInHours)
     };
@@ -21,6 +21,7 @@ RestaurantReservation RestaurantReservationJson::fromJSON(std::string reservatio
     auto newReservation = RestaurantReservation{
         .id = JSONRestaurantReservationRepository{}.getNewId(),
         .name = reservationJSON.at("name").get<std::string>(),
+        .diet = reservationJSON.at("diet").get<std::string>(),
         .comments = reservationJSON.at("comment").get<std::string>(),
         .HotelGuestId = -1, // Assuming no hotel guest by default
         .numberOfGuests = reservationJSON.at("guestNum").get<int>(),
