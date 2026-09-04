@@ -1,7 +1,6 @@
 #include <chrono>
 #include <sstream>
 #include "util/FormatUtil.h"
-#include <iostream>
 
 std::chrono::year_month_day MolvenoUtil::stringToYearMonthDay(const std::string& dateString) {
     std::istringstream ss (dateString);
