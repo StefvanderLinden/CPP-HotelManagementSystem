@@ -5,7 +5,7 @@
 #include "data/JSONHotelReservationRepository.h"
 #include "data/JSONHotelRoomRepository.h"
 
-class ReservationDetails : public IRoute
+class HotelReservationDetails : public IRoute
 {
 public:
     virtual RouteType getRouteType() override;

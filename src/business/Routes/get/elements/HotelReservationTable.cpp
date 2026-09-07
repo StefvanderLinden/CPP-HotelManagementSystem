@@ -1,15 +1,16 @@
 
-#include "business/Routes/get/elements/ReservationTable.h"
+#include "business/Routes/get/elements/HotelReservationTable.h"
 #include "presentation/htmlBuilders/TableBuilder.h"
+#include "util/FormatUtil.h"
 
-RouteType ReservationTable::getRouteType() { return RouteType::GET; }
+RouteType HotelReservationTable::getRouteType() { return RouteType::GET; }
 
-std::string ReservationTable::getPath() {
+std::string HotelReservationTable::getPath() {
   return "/hotel/reservations/elements/table";
 }
 
 std::function<void(const httplib::Request &, httplib::Response &)>
-ReservationTable::getHandler() {
+HotelReservationTable::getHandler() {
   return [&](const httplib::Request &req, httplib::Response &res) {
     int selected = -1;
     if (req.has_param("selected")) {
@@ -26,7 +27,7 @@ ReservationTable::getHandler() {
   };
 }
 
-std::string ReservationTable::getTable(
+std::string HotelReservationTable::getTable(
     const std::unordered_map<long, HotelReservation> &hotelReservations,
     int selected, const std::string &rowLinkPath) {
   TableBuilder tableBuilder;
@@ -65,7 +66,7 @@ std::string ReservationTable::getTable(
   return "<table class=\"table\">" + tableBuilder.build() + "</table>";
 }
 
-std::unordered_map<long, HotelReservation> ReservationTable::filterReservations(
+std::unordered_map<long, HotelReservation> HotelReservationTable::filterReservations(
     std::string filter,
     std::unordered_map<long, HotelReservation> reservations) {
   std::unordered_map<long, HotelReservation> newRes;
@@ -88,16 +89,10 @@ std::unordered_map<long, HotelReservation> ReservationTable::filterReservations(
     for (auto res : reservations) {
       Guest guest = guests[res.second.contactGuestID];
       std::string guestName = guest.firstName + " " + guest.surname;
-      if (toLower(guestName).find(toLower(filter)) != std::string::npos) {
+      if (MolvenoUtil::toLower(guestName).find(MolvenoUtil::toLower(filter)) != std::string::npos) {
         newRes[res.first] = res.second;
       }
     }
   }
   return newRes;
-}
-
-std::string ReservationTable::toLower(std::string s) {
-  std::transform(s.begin(), s.end(), s.begin(),
-                 [](unsigned char c) { return std::tolower(c); });
-  return s;
 }
