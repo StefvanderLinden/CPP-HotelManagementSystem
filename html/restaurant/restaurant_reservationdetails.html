@@ -1,0 +1,51 @@
+<div class="border rounded-3 p-3 h-100">
+
+    <h5 id="bookingNumber" class="text-center">
+        <$bookingNumber$>
+    </h5>
+
+    <p>
+        <strong>Gast:</strong>
+        <$name$><br>
+    </p>
+
+    <p>
+        <strong>Datum:</strong>
+        <$date$><br>
+            <strong>Start tijdstip:</strong>
+            <$startTime$><br>
+                <strong>Eind tijdstip:</strong>
+                <$endTime$>
+    </p>
+
+    <p>
+        <strong>Aantal gasten:</strong>
+        <$numberOfGuests$>
+    </p>
+
+    <p>
+        <strong>Tafels:</strong><br>
+        <$tables$>
+    </p>
+
+    <p>
+        <strong>Dieet:</strong>
+        <$diet$>
+    </p>
+
+    <p>
+        <strong>Opmerkingen:</strong>
+        <$comments$>
+    </p>
+
+    <div class="d-flex gap-2 mt-4">
+        <button id="btnEditReservation" class="btn btn-primary">
+            Aanpassen
+        </button>
+
+        <button id="btnDeleteReservation" class="btn btn-danger">
+            Verwijderen
+        </button>
+    </div>
+
+</div>

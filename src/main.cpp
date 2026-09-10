@@ -11,16 +11,18 @@
 #include "business/routes/post/HotelEditReservationPost.h"
 #include "business/Routes/post/HotelDeleteReservationPost.h"
 #include "business/routes/get/RestaurantMakeReservationPage.h"
-#include "business/routes/post/RestaurantMakeReservationPost.h"
 #include "business/routes/get/RestaurantReservationsPage.h"
+#include "business/routes/get/elements/RestaurantReservationTable.h"
+#include "business/routes/get/elements/RestaurantReservationDetails.h"
+#include "business/routes/post/RestaurantMakeReservationPost.h"
 #include "business/Routes/get/assets/ImageLogo.h"
 
 int main() {
     // make list with all routes
     std::vector<std::unique_ptr<IRoute>> routes = {};
     routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
-    routes.push_back(std::make_unique<ReservationTable>());// /hotel/reservations/elements/table
-    routes.push_back(std::make_unique<ReservationDetails>());// /hotel/reservations/elements/details
+    routes.push_back(std::make_unique<HotelReservationTable>());// /hotel/reservations/elements/table
+    routes.push_back(std::make_unique<HotelReservationDetails>());// /hotel/reservations/elements/details
     routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
     routes.push_back(std::make_unique<HotelEditReservationPage>());// /hotel/edit_reservation
     routes.push_back(std::make_unique<HotelRoomsSelection>()); // /hotel/make_reservation/hotelrooms_table
@@ -29,6 +31,8 @@ int main() {
     routes.push_back(std::make_unique<HotelDeleteReservationPost>()); // //post/hotel/delete_reservation
     routes.push_back(std::make_unique<RestaurantMakeReservationPage>());// /restaurant/make_reservation
     routes.push_back(std::make_unique<RestaurantReservationsPage>());// /restaurant/reservations
+    routes.push_back(std::make_unique<RestaurantReservationTable>());// /restaurant/reservations/elements/table
+    routes.push_back(std::make_unique<RestaurantReservationDetails>());// /restaurant/reservations/elements/details
     routes.push_back(std::make_unique<RestaurantMakeReservationPost>());// /post/restaurant/make_reservation
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 
