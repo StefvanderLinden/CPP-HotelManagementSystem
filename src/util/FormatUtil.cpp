@@ -23,3 +23,15 @@ std::chrono::hh_mm_ss<std::chrono::minutes> MolvenoUtil::stringToHourMinute(cons
     }
     return {};
 }
+
+std::chrono::hh_mm_ss<std::chrono::minutes> MolvenoUtil::addHoursToTimeLiteral(
+    std::chrono::hh_mm_ss<std::chrono::minutes> time, 
+    double hours)
+{
+    std::chrono::duration<double, std::ratio<3600>> durationInHours{hours};
+
+    std::chrono::hh_mm_ss<std::chrono::minutes> newTime{
+        std::chrono::duration_cast<std::chrono::minutes>(time.to_duration() + durationInHours)
+    };
+    return newTime;
+}

@@ -199,6 +199,11 @@
 
             async function onTimeChange(event) {
                 if (startDateInput.value && startTimeSelect.value && durationSelect.value) {
+                    // Check if current URL has a booking number parameter
+                    const currentUrlParams = new URLSearchParams(window.location.search);
+                    const bookingNumber = currentUrlParams.get('bookingNumber');
+
+                    
                     const selectedDate = startDateInput.value;
                     const selectedTime = startTimeSelect.value;
                     const selectedDuration = getSelectedDurationInHours();
@@ -210,8 +215,11 @@
                     // Update inside table tables with available tables based on the selected date, time, and duration
                     const insideURL = new URL("/restaurant/make_reservation/inside_tables", window.location.origin);
                     insideURL.searchParams.append("selected_date", selectedDate);
-                    insideURL.searchParams.append("selected_time", selectedTime);
+                    insideURL.searchParams.append("selected_start_time", selectedTime);
                     insideURL.searchParams.append("selected_duration", selectedDuration);
+
+                    // add booking number if found and -1 if not
+                    insideURL.searchParams.append("excludingreservation", bookingNumber ? bookingNumber : "-1");
 
                     const responseInside = await fetch(insideURL);
                     if (!responseInside.ok) {
@@ -226,8 +234,11 @@
                     // Update outside table tables with available tables based on the selected date, time, and duration
                     const outsideURL = new URL("/restaurant/make_reservation/outside_tables", window.location.origin);
                     outsideURL.searchParams.append("selected_date", selectedDate);
-                    outsideURL.searchParams.append("selected_time", selectedTime);
+                    outsideURL.searchParams.append("selected_start_time", selectedTime);
                     outsideURL.searchParams.append("selected_duration", selectedDuration);
+
+                    // add booking number if found and -1 if not
+                    outsideURL.searchParams.append("excludingreservation", bookingNumber ? bookingNumber : "-1");
 
                     const responseOutside = await fetch(outsideURL);
                     if (!responseOutside.ok) {
