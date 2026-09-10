@@ -6,7 +6,6 @@
 #include "presentation/htmlBuilders/TableBuilder.h"
 #include "util/RoomEnumToString.h"
 #include <iostream>
-#include <cmath>
 
 std::unordered_map<int, HotelRoom> HotelService::getAvailableHotelRoomsDuring(std::chrono::year_month_day selectedStartDate, std::chrono::year_month_day selectedEndDate, int reservationToExclude)
 {
