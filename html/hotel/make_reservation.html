@@ -138,6 +138,10 @@
                             <div id="totalPrice">Prijs Totaal: 0</div>
                         </div>
 
+                        <div class="row" id="priceDifferenceRow" style="display: none;"> <!-- PRICE DIFFERENCE -->
+                            <div id="priceDifference">Prijs Verschil: 0</div>
+                        </div>
+
                         <div class="row"> <!-- PAYMENT METHOD -->
                             <label for="selectPaymentMethod" class="col-auto">Betaalmethode: </label>
                             <select name="payment_method" id="selectPaymentMethod" class="col-md-2">
@@ -214,9 +218,11 @@
     const table_selected = "table-primary";
     const rooms_selected_div = document.getElementById("roomsAmountSelected");
     const total_price_div = document.getElementById("totalPrice");
+    const price_difference_div = document.getElementById("priceDifference");
     const guest_capacity_div = document.getElementById("guest_capacity");
 
     let total_selected = 0;
+    let start_price = 0;
     let total_price = 0;
     let selected_guest_capacity = 0;
 
@@ -270,7 +276,7 @@
         } else {
             breakfast_price_total = 0;
         }
-        updateTotalPrice(0);
+        updatePriceInfo();
     }
 
     function updateTotalRoomsSelected(amount) {
@@ -280,7 +286,14 @@
 
     function updateTotalPrice(amount) {
         total_price += amount;
+        updatePriceInfo();
+    }
+
+    function updatePriceInfo(){
         total_price_div.innerHTML = "Prijs Totaal: " + getTotalPrice();
+        if(currentMode == "EDIT"){
+            price_difference_div.innerHTML = "Prijs Verschil: " + (getTotalPrice() - start_price);
+        }
     }
 
     function updateGuestCapacity(amount) {
