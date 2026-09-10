@@ -55,63 +55,22 @@
             <!-- Table selection list -->
             <div class="border rounded-3 overflow-hidden mx-4 mt-2">
                 <div class="row g-0">
+                    <div class="col-12 p-3 text-center" id="tableSelectionHeader">
+                        Selecteer een datum, begintijd en duur om beschikbare tafels te zien.
+                    </div>
 
                     <!-- Left panel: tables 1-15 -->
-                    <div class="col-6 border-end">
+                    <div class="col-6 border-end border-top">
                         <div class="overflow-y-auto" style="max-height:316px;">
                             <table class="table table-sm mb-0" id="insideTables">
-                                <thead>
-                                    <tr>
-                                        <th class="sticky-top bg-light small">Binnen:</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 10: Capaciteit 4</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 11: Capaciteit 4</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 12: Capaciteit 4</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 13: Capaciteit 4</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 14: Capaciteit 6</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 15: Capaciteit 6</td>
-                                    </tr>
-                                </tbody>
                             </table>
                         </div>
                     </div>
 
                     <!-- Right panel: tables 16-31 -->
-                    <div class="col-6">
+                    <div class="col-6 border-top">
                         <div class="overflow-y-auto" style="max-height:316px;">
                             <table class="table table-sm mb-0" id="outsideTables">
-                                <thead>
-                                    <tr>
-                                        <th class="sticky-top bg-light small">Terras:</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 18: Capaciteit 6</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 19: Capaciteit 2</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 20: Capaciteit 2</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 21: Capaciteit 2</td>
-                                    </tr>
-                                </tbody>
                             </table>
                         </div>
                     </div>
@@ -183,7 +142,7 @@
 
             function addTableSelectionListeners() {
                 // Toggle selection using Bootstrap's own classes instead of inline styles
-                document.querySelectorAll('.table-row').forEach(row => {
+                document.querySelectorAll('tr').forEach(row => {
                     row.addEventListener('click', () => {
                         const isSelected = row.getAttribute('data-selected') === 'true';
                         row.setAttribute('data-selected', String(!isSelected));
@@ -203,6 +162,11 @@
 
             async function onTimeChange(event) {
                 if (startDateInput.value && startTimeSelect.value && durationSelect.value) {
+                    // Check if current URL has a booking number parameter
+                    const currentUrlParams = new URLSearchParams(window.location.search);
+                    const bookingNumber = currentUrlParams.get('bookingNumber');
+
+                    
                     const selectedDate = startDateInput.value;
                     const selectedTime = startTimeSelect.value;
                     const selectedDuration = getSelectedDurationInHours();
@@ -214,8 +178,11 @@
                     // Update inside table tables with available tables based on the selected date, time, and duration
                     const insideURL = new URL("/restaurant/make_reservation/inside_tables", window.location.origin);
                     insideURL.searchParams.append("selected_date", selectedDate);
-                    insideURL.searchParams.append("selected_time", selectedTime);
+                    insideURL.searchParams.append("selected_start_time", selectedTime);
                     insideURL.searchParams.append("selected_duration", selectedDuration);
+
+                    // add booking number if found and -1 if not
+                    insideURL.searchParams.append("excludingreservation", bookingNumber ? bookingNumber : "-1");
 
                     const responseInside = await fetch(insideURL);
                     if (!responseInside.ok) {
@@ -230,8 +197,11 @@
                     // Update outside table tables with available tables based on the selected date, time, and duration
                     const outsideURL = new URL("/restaurant/make_reservation/outside_tables", window.location.origin);
                     outsideURL.searchParams.append("selected_date", selectedDate);
-                    outsideURL.searchParams.append("selected_time", selectedTime);
+                    outsideURL.searchParams.append("selected_start_time", selectedTime);
                     outsideURL.searchParams.append("selected_duration", selectedDuration);
+
+                    // add booking number if found and -1 if not
+                    outsideURL.searchParams.append("excludingreservation", bookingNumber ? bookingNumber : "-1");
 
                     const responseOutside = await fetch(outsideURL);
                     if (!responseOutside.ok) {
@@ -244,6 +214,9 @@
 
                     // Re-add the event listeners to the new table rows
                     addTableSelectionListeners();
+                    // make it so the headers stay at the top
+                    document.querySelectorAll("th").forEach(th => th.classList.add("sticky-top", "bg-body-secondary"));
+                    document.getElementById("tableSelectionHeader").textContent = "Selecteer een of meerdere tafels.";
                 }
             }
 
