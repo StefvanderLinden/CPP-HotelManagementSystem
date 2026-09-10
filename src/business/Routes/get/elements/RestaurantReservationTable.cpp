@@ -67,9 +67,9 @@ std::string RestaurantReservationTable::getTable(
         .withData(data)
         .withRowClick("selectReservation")
         .withSelectedRows(selectedRows)
-        .withColumnSorting({headers[0], headers[1], headers[2], headers[3]}) // welke headers zijn sorteerbaar
+        .withColumnSorting({headers[0], headers[1], headers[2], headers[3], headers[4]}) // welke headers zijn sorteerbaar
         .sortByColumn(sortColumn, ascending);
-    return "<table class=\"table\">" + tableBuilder.build();
+    return "<table class=\"table\">" + tableBuilder.build() + "</table>";
 }
 
 std::unordered_map<long, RestaurantReservation> RestaurantReservationTable::filterReservations(std::string filter, std::unordered_map<long, RestaurantReservation> reservations)
