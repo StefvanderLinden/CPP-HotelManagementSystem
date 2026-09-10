@@ -18,6 +18,7 @@ date_end_input.value = reservation_data.endDate;
 guest_amount_input.value = reservation_data.numberOfGuests;
 comments_textarea_input.value = reservation_data.comments;
 breakfast_checkbox.checked = reservation_data.hasBreakfast;
+updateBreakfastPrice();
 paid_checkbox.checked = reservation_data.isPaid;
 payment_method_select.value = getPaymentMethodName(reservation_data.paymentMethod);
 
