@@ -423,12 +423,10 @@
         if((reservationDuration <= 0 || startDateSelector.valueAsDate < (Date.now() - dayToMilliseconds(1))) && currentMode == "CREATE"){
             invalidDateText.style.display = "block";
             return false;
-            //submitButton.setAttribute("disabled", true);
         }
         else{
             invalidDateText.style.display = "None";
             return true;
-            //submitButton.removeAttribute("disabled", true);
         }
     }
 
@@ -436,12 +434,10 @@
         if(selected_guest_capacity < getGuestAmount()){
             invalidRoomText.style.display = "block";
             return false;
-            //submitButton.setAttribute("disabled", true);
         }
         else{
             invalidRoomText.style.display = "None";
             return true;
-            //submitButton.removeAttribute("disabled", true);
         }
     }
 
