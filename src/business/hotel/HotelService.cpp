@@ -37,7 +37,7 @@ std::string HotelService::getHtmlTableFromHotelrooms(std::unordered_map<int, Hot
 {
     TableBuilder tableBuilder;
     std::vector<std::string> headers = {"Nmr", "Type", "Aantal Gasten",
-                                        "Uitzicht", "Bedden", "Baby Bed", "Opmerkingen", "€PPN"};
+                                        "Uitzicht", "Bedden", "Baby Bed", "Opmerkingen", "€PPPN"};
 
     std::vector<std::vector<std::string>> data;
     for (auto& [roomNum, room] : hotelRooms) {

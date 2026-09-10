@@ -102,6 +102,9 @@
                     <p class="col"></p>
                     <h3 class="col">HotelKamers</h3>
                     <h5 class="col pt-2" id="guest_capacity">Geboekte ruimte/Gasten: 0/0</h3>
+                        <div class="row" style="display: none;" id="invalidRoomText">
+                        <p class="text-danger">Onvoldoende kamers geselecteerd voor aantal gasten</p>
+                        </div>
                 </div>
                 <div class="row overflow-auto" style="max-height: 250px;"> <!-- ROOMS TABLE ROW -->
                     <table class="table" id="rooms_table">
@@ -114,7 +117,7 @@
                                 <th scope="col">Bedden</th>
                                 <th scope="col">Baby Bed</th>
                                 <th scope="col">Opmerkingen</th>
-                                <th scope="col">€PPN</th>
+                                <th scope="col">€PPPN</th>
                             </tr>
                         </thead>
                     </table>
@@ -141,7 +144,7 @@
 
                         <div class="row"> <!-- PAYMENT METHOD -->
                             <label for="selectPaymentMethod" class="col-auto">Betaalmethode: </label>
-                            <select name="payment_method" id="selectPaymentMethod" class="col-md-2" style="min-width: 25%;">
+                            <select name="payment_method" id="selectPaymentMethod" class="col-md-2" style="min-width: 120px;">
                                 <option value="1">debitcard</option>
                                 <option value="2">creditcard</option>
                                 <option value="3">cash</option>
@@ -283,10 +286,11 @@
         total_price += amount;
         total_price_div.innerHTML = "Prijs Totaal: " + getTotalPrice();
     }
-
+//"Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount()
     function updateGuestCapacity(amount) {
         selected_guest_capacity += amount;
-        guest_capacity_div.innerHTML = "Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount();
+        guest_capacity_div.innerHTML = "Capaciteit kamers: " + selected_guest_capacity + "<br> Aantal gasten: " + getGuestAmount();
+        checkValidRoomAmount();
     }
 
     function getTotalPrice() {
@@ -406,12 +410,13 @@
             total_price_div.innerHTML = "Prijs Totaal: " + getTotalPrice();
 
             selected_guest_capacity = 0;
-            guest_capacity_div.innerHTML = "Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount();
+            guest_capacity_div.innerHTML = "Capaciteit kamers: " + selected_guest_capacity + "<br> Aantal gasten: " + getGuestAmount();
 
         }
     }
     const invalidDateText = document.getElementById("invalidDateText");
     const submitButton = document.getElementById("submitButton");
+    const invalidRoomAmountText = document.getElementById("invalidRoomText")
 
     function checkValidDates(){
         if((reservationDuration <= 0 || startDateSelector.valueAsDate < (Date.now() - dayToMilliseconds(1))) && currentMode == "CREATE"){
@@ -420,6 +425,17 @@
         }
         else{
             invalidDateText.style.display = "None";
+            submitButton.removeAttribute("disabled", true);
+        }
+    }
+
+    function checkValidRoomAmount(){
+        if(selected_guest_capacity < getGuestAmount()){
+            invalidRoomText.style.display = "block";
+            submitButton.setAttribute("disabled", true);
+        }
+        else{
+            invalidRoomText.style.display = "None";
             submitButton.removeAttribute("disabled", true);
         }
     }
