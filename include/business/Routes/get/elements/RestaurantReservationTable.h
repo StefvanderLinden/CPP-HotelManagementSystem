@@ -11,7 +11,7 @@ public:
   getHandler() override;
   std::string
   getTable(const std::unordered_map<long, RestaurantReservation> &restaurantReservations,
-           int selected, const std::string& rowLinkPath);
+           int selected, const std::string& rowLinkPath, int sortColumn, bool ascending);
 private:
     std::unordered_map<long, RestaurantReservation> filterReservations(
         std::string filter,

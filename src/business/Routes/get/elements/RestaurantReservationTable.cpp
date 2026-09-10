@@ -16,6 +16,8 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantRes
 {
     return [&](const httplib::Request &req, httplib::Response &res) {
         int selected = -1;
+        int sortColumn = 0;
+        bool ascending = false;
         if (req.has_param("selected")) {
             selected = std::stoi(req.get_param_value("selected"));
         }
@@ -24,15 +26,21 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantRes
             reservations =
                 filterReservations(req.get_param_value("search"), reservations);
         }
+        if (req.has_param("sortColumn")) {
+            sortColumn = std::stoi(req.get_param_value("sortColumn"));
+        }
+        if (req.has_param("ascending")) {
+            ascending = req.get_param_value("ascending") == "true";
+        }
         res.set_content(
-            getTable(reservations, selected, "/restaurant/reservations?selected="),
+            getTable(reservations, selected, "/restaurant/reservations?selected=", sortColumn, ascending),
             "text/html");
     };
 }
 
 std::string RestaurantReservationTable::getTable(
     const std::unordered_map<long, RestaurantReservation> &restaurantReservations,
-    int selected, const std::string &rowLinkPath)
+    int selected, const std::string &rowLinkPath, int sortColumn, bool ascending)
 {
     TableBuilder tableBuilder;
     std::vector<std::string> headers = {"Nummer", "Starttijd", "Eindtijd", "Datum", "Naam", "Aantal gasten"};
@@ -58,7 +66,8 @@ std::string RestaurantReservationTable::getTable(
     tableBuilder.withHeaders(headers)
         .withData(data)
         .withRowClick("selectReservation")
-        .withSelectedRows(selectedRows);
+        .withSelectedRows(selectedRows)
+        .withColumnSorting(sortColumn, ascending);
     return "<table class=\"table\">" + tableBuilder.build();
 }
 
