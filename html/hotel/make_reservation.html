@@ -290,7 +290,7 @@
     function updateGuestCapacity(amount) {
         selected_guest_capacity += amount;
         guest_capacity_div.innerHTML = "Capaciteit kamers: " + selected_guest_capacity + "<br> Aantal gasten: " + getGuestAmount();
-        checkValidRoomAmount();
+        checkValidReservation();
     }
 
     function getTotalPrice() {
@@ -371,7 +371,7 @@
             const startDate = startDateSelector.valueAsDate;
             const endDate = endDateSelector.valueAsDate;
             reservationDuration = milisecondsToDays(endDate - startDate);
-            checkValidDates();
+            
             // url for the table with http get request
             console.log(startDateSelector.value, "and ", endDateSelector.value);
 
@@ -412,6 +412,7 @@
             selected_guest_capacity = 0;
             guest_capacity_div.innerHTML = "Capaciteit kamers: " + selected_guest_capacity + "<br> Aantal gasten: " + getGuestAmount();
 
+            checkValidReservation();
         }
     }
     const invalidDateText = document.getElementById("invalidDateText");
@@ -421,22 +422,35 @@
     function checkValidDates(){
         if((reservationDuration <= 0 || startDateSelector.valueAsDate < (Date.now() - dayToMilliseconds(1))) && currentMode == "CREATE"){
             invalidDateText.style.display = "block";
-            submitButton.setAttribute("disabled", true);
+            return false;
+            //submitButton.setAttribute("disabled", true);
         }
         else{
             invalidDateText.style.display = "None";
-            submitButton.removeAttribute("disabled", true);
+            return true;
+            //submitButton.removeAttribute("disabled", true);
         }
     }
 
     function checkValidRoomAmount(){
         if(selected_guest_capacity < getGuestAmount()){
             invalidRoomText.style.display = "block";
-            submitButton.setAttribute("disabled", true);
+            return false;
+            //submitButton.setAttribute("disabled", true);
         }
         else{
             invalidRoomText.style.display = "None";
+            return true;
+            //submitButton.removeAttribute("disabled", true);
+        }
+    }
+
+    function checkValidReservation(){
+        if(checkValidRoomAmount() & checkValidDates()){
             submitButton.removeAttribute("disabled", true);
+        }
+        else{
+            submitButton.setAttribute("disabled", true);
         }
     }
 
