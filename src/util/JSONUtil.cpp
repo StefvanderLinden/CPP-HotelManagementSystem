@@ -33,3 +33,16 @@ json MolvenoUtil::hotelReservationToJSON(const HotelReservation &reservation)
         {"roomList", reservation.roomList},
         {"comments", reservation.comments}};
 }
+
+json MolvenoUtil::restaurantReservationToJSON(const RestaurantReservation &reservation)
+{
+    return json{
+        {"startDate", std::format("{:%Y-%m-%d}", reservation.date)},
+        {"startTime", std::format("{:02}:{:02}", reservation.startTime.hours().count(), reservation.startTime.minutes().count())},
+        {"endTime", std::format("{:02}:{:02}", reservation.endTime.hours().count(), reservation.endTime.minutes().count())},
+        {"numberOfGuests", reservation.numberOfGuests},
+        {"guestName", reservation.name},
+        {"diet", reservation.diet},
+        {"comments", reservation.comments},
+        {"tableList", reservation.tableList}};
+}
