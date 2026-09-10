@@ -42,7 +42,8 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantRes
             </div>
         )";
 
-        std::string tableHtml = RestaurantReservationTable{}.getTable(reservations, -1, "/restaurant/reservations?bookingNumber=");
+        std::string tableHtml = RestaurantReservationTable{}.getTable(
+            reservations, -1, "/restaurant/reservations?bookingNumber=", -1, false);
         htmlInserts["table"] = tableHtml;
         htmlInserts["navbar"] = MolvenoUtil::getStringFromFile("../html/navigationBar.html");
         pageBuilder.fillPlaceHolders(htmlInserts).fillPlaceHolders(replacements);

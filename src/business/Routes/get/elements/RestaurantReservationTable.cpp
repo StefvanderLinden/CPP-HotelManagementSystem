@@ -67,7 +67,8 @@ std::string RestaurantReservationTable::getTable(
         .withData(data)
         .withRowClick("selectReservation")
         .withSelectedRows(selectedRows)
-        .withColumnSorting(sortColumn, ascending);
+        .withColumnSorting({headers[0], headers[1], headers[2], headers[3]}) // welke headers zijn sorteerbaar
+        .sortByColumn(sortColumn, ascending);
     return "<table class=\"table\">" + tableBuilder.build();
 }
 
