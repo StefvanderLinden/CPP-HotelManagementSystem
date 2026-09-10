@@ -4,7 +4,7 @@
 #include "data/JSONHotelReservationRepository.h"
 #include "model/HotelReservation.h"
 
-class ReservationTable : public IRoute {
+class HotelReservationTable : public IRoute {
 public:
   virtual RouteType getRouteType() override;
   virtual std::string getPath() override;
@@ -22,5 +22,4 @@ private:
   std::unordered_map<long, HotelReservation> filterReservations(
     std::string filter,
     std::unordered_map<long, HotelReservation> reservations);
-std::string toLower(std::string s);
 };

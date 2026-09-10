@@ -35,3 +35,9 @@ std::chrono::hh_mm_ss<std::chrono::minutes> MolvenoUtil::addHoursToTimeLiteral(
     };
     return newTime;
 }
+    
+std::string MolvenoUtil::toLower(std::string s) {
+    std::transform(s.begin(), s.end(), s.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
+    return s;
+}

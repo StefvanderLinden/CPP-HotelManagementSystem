@@ -2,6 +2,7 @@
 <html>
 
 <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Make Reservation</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -101,6 +102,9 @@
                     <p class="col"></p>
                     <h3 class="col">HotelKamers</h3>
                     <h5 class="col pt-2" id="guest_capacity">Geboekte ruimte/Gasten: 0/0</h3>
+                        <div class="row" style="display: none;" id="invalidRoomText">
+                        <p class="text-danger">Onvoldoende kamers geselecteerd voor aantal gasten</p>
+                        </div>
                 </div>
                 <div class="row overflow-auto" style="max-height: 250px;"> <!-- ROOMS TABLE ROW -->
                     <table class="table" id="rooms_table">
@@ -113,7 +117,7 @@
                                 <th scope="col">Bedden</th>
                                 <th scope="col">Baby Bed</th>
                                 <th scope="col">Opmerkingen</th>
-                                <th scope="col">€PPN</th>
+                                <th scope="col">€PPPN</th>
                             </tr>
                         </thead>
                     </table>
@@ -138,12 +142,16 @@
                             <div id="totalPrice">Prijs Totaal: 0</div>
                         </div>
 
+                        <div class="row" id="priceDifferenceRow" style="display: none;"> <!-- PRICE DIFFERENCE -->
+                            <div id="priceDifference">Prijs Verschil: 0</div>
+                        </div>
+
                         <div class="row"> <!-- PAYMENT METHOD -->
                             <label for="selectPaymentMethod" class="col-auto">Betaalmethode: </label>
-                            <select name="payment_method" id="selectPaymentMethod" class="col-md-2">
-                                <option>debitcard</option>
-                                <option>creditcard</option>
-                                <option>cash</option>
+                            <select name="payment_method" id="selectPaymentMethod" class="col-md-2" style="min-width: 120px;">
+                                <option value="1">debitcard</option>
+                                <option value="2">creditcard</option>
+                                <option value="3">cash</option>
                             </select>
                         </div>
 
@@ -214,9 +222,11 @@
     const table_selected = "table-primary";
     const rooms_selected_div = document.getElementById("roomsAmountSelected");
     const total_price_div = document.getElementById("totalPrice");
+    const price_difference_div = document.getElementById("priceDifference");
     const guest_capacity_div = document.getElementById("guest_capacity");
 
     let total_selected = 0;
+    let start_price = 0;
     let total_price = 0;
     let selected_guest_capacity = 0;
 
@@ -270,7 +280,7 @@
         } else {
             breakfast_price_total = 0;
         }
-        updateTotalPrice(0);
+        updatePriceInfo();
     }
 
     function updateTotalRoomsSelected(amount) {
@@ -280,12 +290,20 @@
 
     function updateTotalPrice(amount) {
         total_price += amount;
-        total_price_div.innerHTML = "Prijs Totaal: " + getTotalPrice();
+        updatePriceInfo();
     }
 
+    function updatePriceInfo(){
+        total_price_div.innerHTML = "Prijs Totaal: " + getTotalPrice();
+        if(currentMode == "EDIT"){
+            price_difference_div.innerHTML = "Prijs Verschil: " + (getTotalPrice() - start_price);
+        }
+    }
+//"Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount()
     function updateGuestCapacity(amount) {
         selected_guest_capacity += amount;
-        guest_capacity_div.innerHTML = "Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount();
+        guest_capacity_div.innerHTML = "Capaciteit kamers: " + selected_guest_capacity + "<br> Aantal gasten: " + getGuestAmount();
+        checkValidReservation();
     }
 
     function getTotalPrice() {
@@ -366,7 +384,7 @@
             const startDate = startDateSelector.valueAsDate;
             const endDate = endDateSelector.valueAsDate;
             reservationDuration = milisecondsToDays(endDate - startDate);
-            checkValidDates();
+            
             // url for the table with http get request
             console.log(startDateSelector.value, "and ", endDateSelector.value);
 
@@ -405,21 +423,43 @@
             total_price_div.innerHTML = "Prijs Totaal: " + getTotalPrice();
 
             selected_guest_capacity = 0;
-            guest_capacity_div.innerHTML = "Geboekte ruimte/Gasten: " + selected_guest_capacity + "/" + getGuestAmount();
+            guest_capacity_div.innerHTML = "Capaciteit kamers: " + selected_guest_capacity + "<br> Aantal gasten: " + getGuestAmount();
 
+            checkValidReservation();
         }
     }
     const invalidDateText = document.getElementById("invalidDateText");
     const submitButton = document.getElementById("submitButton");
+    const invalidRoomAmountText = document.getElementById("invalidRoomText")
 
     function checkValidDates(){
         if((reservationDuration <= 0 || startDateSelector.valueAsDate < (Date.now() - dayToMilliseconds(1))) && currentMode == "CREATE"){
             invalidDateText.style.display = "block";
-            submitButton.setAttribute("disabled", true);
+            return false;
         }
         else{
             invalidDateText.style.display = "None";
+            return true;
+        }
+    }
+
+    function checkValidRoomAmount(){
+        if(selected_guest_capacity < getGuestAmount()){
+            invalidRoomText.style.display = "block";
+            return false;
+        }
+        else{
+            invalidRoomText.style.display = "None";
+            return true;
+        }
+    }
+
+    function checkValidReservation(){
+        if(checkValidRoomAmount() & checkValidDates()){
             submitButton.removeAttribute("disabled", true);
+        }
+        else{
+            submitButton.setAttribute("disabled", true);
         }
     }
 
