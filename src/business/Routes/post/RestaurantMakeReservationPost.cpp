@@ -1,7 +1,7 @@
 #include "business/routes/post/HotelMakeReservationPost.h"
 #include "model/HotelReservationJson.h"
 #include "data/JSONHotelReservationRepository.h"
-#include "RestaurantMakeReservationPost.h"
+#include "business/routes/post/RestaurantMakeReservationPost.h"
 
 RouteType RestaurantMakeReservationPost::getRouteType()
 {
