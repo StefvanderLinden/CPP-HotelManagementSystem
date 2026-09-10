@@ -1,7 +1,6 @@
-#include "business/routes/post/HotelMakeReservationPost.h"
-#include "model/HotelReservationJson.h"
-#include "data/JSONHotelReservationRepository.h"
 #include "business/routes/post/RestaurantMakeReservationPost.h"
+#include "model/RestaurantReservationJson.h"
+#include "data/JSONRestaurantReservationRepository.h"
 
 RouteType RestaurantMakeReservationPost::getRouteType()
 {
@@ -23,7 +22,11 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantMak
         std::string restaurantReservationJSON = req.body;
 
         // turn JSON into RestaurantReservation Struct
+        RestaurantReservation restaurantReservation = RestaurantReservationJson::fromJSON(restaurantReservationJSON);
 
         // Save the reservation
+        JSONRestaurantReservationRepository{}.save(restaurantReservation);
+
+        std::cout << "Saved restaurant reservation: " << restaurantReservation.id << std::endl;
     };
 }
