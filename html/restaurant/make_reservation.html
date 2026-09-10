@@ -201,7 +201,7 @@
                 if (startDateInput.value && startTimeSelect.value && durationSelect.value) {
                     const selectedDate = startDateInput.value;
                     const selectedTime = startTimeSelect.value;
-                    const selectedDuration = durationSelect.value;
+                    const selectedDuration = getSelectedDurationInHours();
 
                     console.log('Selected date:', selectedDate);
                     console.log('Selected time:', selectedTime);
@@ -251,11 +251,14 @@
             addTableSelectionListeners();
 
             function saveReservation() {
+                selectedTimeString = startTimeSelect.value;
+                const selectedTime = parseFloat(selectedTimeString.match(/\d+(\.\d+)?/));
+
                 let reservationDetails = {
                     date: startDateInput.value,
                     time: startTimeSelect.value,
-                    duration: durationSelect.value,
-                    guestNum: guestNumInput.value,
+                    duration: getSelectedDurationInHours(),
+                    guestNum: parseInt(guestNumInput.value),
                     tables: Array.from(selectedTables), 
                     name: nameInput.value, 
                     diet: dietTextarea.value,
@@ -276,6 +279,11 @@
 
             function redirectToReservations() {
                 window.location.href = "/restaurant/reservations";
+            }
+
+            function getSelectedDurationInHours() {
+                const selectedDurationString = durationSelect.value;
+                return parseFloat(selectedDurationString.match(/\d+(\.\d+)?/));
             }
 
         </script>

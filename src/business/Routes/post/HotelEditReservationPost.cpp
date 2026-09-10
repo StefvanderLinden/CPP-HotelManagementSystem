@@ -26,6 +26,6 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelEditRese
         // TODO: save the hotel reservation
         JSONHotelReservationRepository{}.update(hotelReservation);
 
-        std::cout << "updated reservation: " << hotelReservation.bookingNumber << std::endl;
+        std::cout << "updated hotelreservation: " << hotelReservation.bookingNumber << std::endl;
     };
 }
