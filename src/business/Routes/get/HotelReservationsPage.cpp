@@ -21,7 +21,7 @@ HotelReservationsPage::getHandler() {
     std::unordered_map<std::string, std::string> replacements;
     using namespace std::chrono;
     auto reservations = hotelReservationRepository->findAll();
-    
+
     selected = HotelReservation{};
     std::string makeReservationLink = "/hotel/make_reservation";
     replacements["makeReservationLink"] = makeReservationLink;
@@ -36,7 +36,8 @@ HotelReservationsPage::getHandler() {
 
         </div>
     )";
-    std::string tableHtml = table.getTable(reservations,-1, "/hotel/reservations?bookingNumber=");
+    std::string tableHtml = table.getTable(
+        reservations, -1, "/hotel/reservations?bookingNumber=", -1, false);
     htmlInserts["table"] = tableHtml;
     htmlInserts["navbar"] =
         MolvenoUtil::getStringFromFile("../html/navigationBar.html");
@@ -44,7 +45,6 @@ HotelReservationsPage::getHandler() {
     res.set_content(pageBuilder.build(), "text/html");
   };
 }
-
 
 std::string
 HotelReservationsPage::getRoomsTable(const std::vector<HotelRoom> &rooms) {
@@ -60,4 +60,3 @@ HotelReservationsPage::getRoomsTable(const std::vector<HotelRoom> &rooms) {
   return "<table class=\"table\">" +
          tableBuilder.withHeaders(headers).withData(data).build() + "</table>";
 }
-
