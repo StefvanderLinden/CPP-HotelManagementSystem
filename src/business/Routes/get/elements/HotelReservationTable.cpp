@@ -13,8 +13,8 @@ std::function<void(const httplib::Request &, httplib::Response &)>
 HotelReservationTable::getHandler() {
   return [&](const httplib::Request &req, httplib::Response &res) {
     int selected = -1;
-    int sortColumn = -1;
-    bool ascending = true;
+    int sortColumn = 0;
+    bool ascending = false;
 
     if (req.has_param("selected")) {
       selected = std::stoi(req.get_param_value("selected"));
@@ -73,7 +73,7 @@ std::string HotelReservationTable::getTable(
       .withData(data)
       .withRowClick("selectReservation")
       .withSelectedRows(selectedRows)
-      .withColumnSorting(true)
+      .withColumnSorting({headers[0], headers[1], headers[2], headers[3]})
       .sortByColumn(sortColumn, ascending);
   return "<table class=\"table\">" + tableBuilder.build() + "</table>";
 }

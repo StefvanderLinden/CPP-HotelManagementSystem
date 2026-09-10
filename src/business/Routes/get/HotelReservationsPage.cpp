@@ -36,9 +36,8 @@ HotelReservationsPage::getHandler() {
 
         </div>
     )";
-    bool ascending = false;
     std::string tableHtml = table.getTable(
-        reservations, -1, "/hotel/reservations?bookingNumber=", 0, ascending);
+        reservations, -1, "/hotel/reservations?bookingNumber=", -1, false);
     htmlInserts["table"] = tableHtml;
     htmlInserts["navbar"] =
         MolvenoUtil::getStringFromFile("../html/navigationBar.html");
