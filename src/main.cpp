@@ -11,12 +11,15 @@
 #include "business/routes/post/HotelEditReservationPost.h"
 #include "business/Routes/post/HotelDeleteReservationPost.h"
 #include "business/routes/get/RestaurantMakeReservationPage.h"
+#include "business/Routes/get/RestaurantEditReservationPage.h"
 #include "business/routes/get/RestaurantReservationsPage.h"
 #include "business/Routes/get/elements/RestaurantInsideTablesSelection.h"
 #include "business/Routes/get/elements/RestaurantOutsideTablesSelection.h"
 #include "business/routes/get/elements/RestaurantReservationTable.h"
 #include "business/routes/get/elements/RestaurantReservationDetails.h"
 #include "business/routes/post/RestaurantMakeReservationPost.h"
+#include "business/routes/post/RestaurantEditReservationPost.h"
+
 #include "business/Routes/get/assets/ImageLogo.h"
 
 int main() {
@@ -32,10 +35,12 @@ int main() {
     routes.push_back(std::make_unique<HotelEditReservationPost>());// /post/hotel/edit_reservation
     routes.push_back(std::make_unique<HotelDeleteReservationPost>()); // //post/hotel/delete_reservation
     routes.push_back(std::make_unique<RestaurantMakeReservationPage>());// /restaurant/make_reservation
+    routes.push_back(std::make_unique<RestaurantEditReservationPage>()); // /restaurant/edit_reservation
     routes.push_back(std::make_unique<RestaurantReservationsPage>());// /restaurant/reservations
     routes.push_back(std::make_unique<RestaurantReservationTable>());// /restaurant/reservations/elements/table
     routes.push_back(std::make_unique<RestaurantReservationDetails>());// /restaurant/reservations/elements/details
     routes.push_back(std::make_unique<RestaurantMakeReservationPost>());// /post/restaurant/make_reservation
+    routes.push_back(std::make_unique<RestaurantEditReservationPost>());// post/restaurant/edit_reservation
     routes.push_back(std::make_unique<RestaurantInsideTablesSelection>());// /restaurant/make_reservation/inside_tables
     routes.push_back(std::make_unique<RestaurantOutsideTablesSelection>());// /restaurant/make_reservation/outside_tables
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo

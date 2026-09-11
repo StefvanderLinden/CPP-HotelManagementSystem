@@ -14,7 +14,7 @@
 
             <!-- Header -->
             <div class="text-center p-4 border-bottom">
-                <h2 class="fw-normal mb-0 fs-2">Nieuwe Reservering</h2>
+                <h2 class="fw-normal mb-0 fs-2" id="form_header">Nieuwe Reservering</h2>
             </div>
 
             <!-- Top fields -->
@@ -130,6 +130,8 @@
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
         <script>
+            let currentMode = "CREATE"; // or "EDIT"
+
             const startDateInput = document.getElementById("inputDateStart");
             const startTimeSelect = document.getElementById("inputTimeStart");
             const durationSelect = document.getElementById("inputDuration");
@@ -227,6 +229,12 @@
             // Initial call to set up the table selection listeners (remove this when mock data is removed)
             addTableSelectionListeners();
 
+            // url to save the reservation to (will be changed on edit mode)
+            let post_url = "/post/restaurant/make_reservation";
+
+            // booking number that will be changed and added on edit mode
+            let bookingNumToAdd = -1;
+
             function saveReservation() {
                 selectedTimeString = startTimeSelect.value;
                 const selectedTime = parseFloat(selectedTimeString.match(/\d+(\.\d+)?/));
@@ -242,8 +250,16 @@
                     comment: commentTextarea.value
                 };
 
+                 // Check if current URL has a booking number parameter
+                const currentUrlParams = new URLSearchParams(window.location.search);
+                const bookingNumber = currentUrlParams.get('bookingNumber');
+
+                if (bookingNumber) {
+                    reservationDetails.bookingNumber = parseInt(bookingNumber);;
+                }
+
                 // POST JSON TO SERVER
-                const response = fetch("/post/restaurant/make_reservation", {
+                const response = fetch(post_url, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json; charset=utf-8"
