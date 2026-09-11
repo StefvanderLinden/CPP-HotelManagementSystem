@@ -14,6 +14,6 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantDel
         long bookingNumber = std::stoi(req.body);
 
         JSONRestaurantReservationRepository{}.remove(bookingNumber);
-        std::cout << "Deleted hotelreservation: " << bookingNumber << std::endl;
+        std::cout << "Deleted restaurantreservation: " << bookingNumber << std::endl;
     };
 }
