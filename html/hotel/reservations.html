@@ -39,7 +39,7 @@
             <div class="col-md-8">
 
                 <div class="row g-3">
-                    <input id="search" class="form-control">
+                    <input id="search" class="form-control" placeholder="Zoek hier reserveringen op naam of boekingsnummer">
                 </div>
 
                 <div id="reserveringen-table">
@@ -126,12 +126,20 @@
             params.set("ascending", tableState.ascending);
         }
 
+        const searchDate = document.getElementById("searchDate").value;
+        if (searchDate != ""){
+            params.set("searchDate", searchDate);
+        }
+
         const response = await fetch(
             "/hotel/reservations/elements/table?" + params.toString()
         );
 
         document.getElementById("reserveringen-table").innerHTML =
             await response.text();
+
+        dateSearchSelector = document.getElementById("searchDate");
+        dateSearchSelector.addEventListener("change", onDateChange);
     }
 
     const search = document.getElementById("search");
@@ -177,6 +185,14 @@
 
         loadTable();
     }
+
+    async function onDateChange(e){
+        console.log("change date");
+        loadTable();
+    }
+
+    let dateSearchSelector = document.getElementById("searchDate");
+    dateSearchSelector.addEventListener("change", onDateChange);
 
 </script>
 

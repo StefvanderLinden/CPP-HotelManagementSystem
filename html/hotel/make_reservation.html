@@ -87,6 +87,9 @@
                             <input id="inputAddress" type="text" name="adress" class="form-control">
                         </div>
                     </div>
+                    <div class="row" style="display: none;" id="InvalidGuestInput">
+                        <p class="text-danger">Vul lege velden in</p>
+                        </div>
 
                     <div class="row pt-4"> <!-- ID TYPE ROW -->
                         <label for="selectIdType" class="col-auto">ID Type: </label>
@@ -104,6 +107,9 @@
                     <h5 class="col pt-2" id="guest_capacity">Geboekte ruimte/Gasten: 0/0</h3>
                         <div class="row" style="display: none;" id="invalidRoomText">
                         <p class="text-danger">Onvoldoende kamers geselecteerd voor aantal gasten</p>
+                        </div>
+                        <div class="row" style="display: none;" id="invalidGuestText">
+                        <p class="text-danger">Vul aantal gasten in</p>
                         </div>
                 </div>
                 <div class="row overflow-auto" style="max-height: 250px;"> <!-- ROOMS TABLE ROW -->
@@ -202,11 +208,13 @@
     function showExistingGuestFields() {
         existingGuest.style.display = "block";
         newGuest.style.display = "none";
+        checkValidReservation();
         console.log("existing");
     }
     function showNewGuestFields() {
         existingGuest.style.display = "none";
         newGuest.style.display = "block";
+        checkValidReservation();
         console.log("new");
     }
     function getGuestAmount() {
@@ -304,6 +312,7 @@
         selected_guest_capacity += amount;
         guest_capacity_div.innerHTML = "Capaciteit kamers: " + selected_guest_capacity + "<br> Aantal gasten: " + getGuestAmount();
         checkValidReservation();
+        
     }
 
     function getTotalPrice() {
@@ -431,6 +440,8 @@
     const invalidDateText = document.getElementById("invalidDateText");
     const submitButton = document.getElementById("submitButton");
     const invalidRoomAmountText = document.getElementById("invalidRoomText")
+    const invalidGuestAmountText = document.getElementById("invalidGuestText")
+    const invalidGuestInput = document.getElementById("InvalidGuestInput")
 
     function checkValidDates(){
         if((reservationDuration <= 0 || startDateSelector.valueAsDate < (Date.now() - dayToMilliseconds(1))) && currentMode == "CREATE"){
@@ -444,7 +455,7 @@
     }
 
     function checkValidRoomAmount(){
-        if(selected_guest_capacity < getGuestAmount()){
+        if((selected_guest_capacity < getGuestAmount()) || selected_guest_capacity == 0){
             invalidRoomText.style.display = "block";
             return false;
         }
@@ -454,8 +465,34 @@
         }
     }
 
+    function checkValidGuestAmount(){
+        if((getGuestAmount()) <= 0){
+            invalidGuestText.style.display = "block";
+            return false;
+        }
+        else{
+            invalidGuestText.style.display = "None";
+            return true;
+        }
+    }
+
+    function checkValidGuest(){
+        if( (document.getElementById("inputFirstName").value == "") ||
+            (document.getElementById("inputLastName").value == "") ||
+            (document.getElementById("inputEmail").value == "") ||
+            (document.getElementById("inputPhoneNumber").value == "") ||
+            (document.getElementById("inputAddress").value == "")){
+
+            invalidGuestInput.style.display = "block";
+            return false;
+        }
+        else{
+            invalidGuestInput.style.display = "None";
+            return true;
+        }
+    }
     function checkValidReservation(){
-        if(checkValidRoomAmount() & checkValidDates()){
+        if(checkValidRoomAmount() & checkValidDates() & checkValidGuestAmount() & (newGuest.style.display == "none" || checkValidGuest())){
             submitButton.removeAttribute("disabled", true);
         }
         else{
@@ -467,8 +504,18 @@
         return value * 86400000;
     }
 
+    async function onGuestInputChange(e){
+        checkValidReservation();
+    }
+
     startDateSelector.addEventListener("change", onDateChange);
     endDateSelector.addEventListener("change", onDateChange);
+    document.getElementById("inputFirstName").addEventListener("change", onGuestInputChange);
+    document.getElementById("inputLastName").addEventListener("change", onGuestInputChange);
+    document.getElementById("inputEmail").addEventListener("change", onGuestInputChange);
+    document.getElementById("inputPhoneNumber").addEventListener("change", onGuestInputChange);
+    document.getElementById("inputAddress").addEventListener("change", onGuestInputChange);
+    
 
     //initialize page on refresh
     updateGuestCapacity(0);
