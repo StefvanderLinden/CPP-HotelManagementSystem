@@ -13,7 +13,7 @@ std::function<void(const httplib::Request &, httplib::Response &)>
 HotelReservationTable::getHandler() {
   return [&](const httplib::Request &req, httplib::Response &res) {
     int selected = -1;
-    int sortColumn = 0;
+    int sortColumn = -1;
     bool ascending = false;
 
     if (req.has_param("selected")) {
