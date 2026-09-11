@@ -87,7 +87,7 @@
                             <input id="inputAddress" type="text" name="adress" class="form-control">
                         </div>
                     </div>
-                    <div class="row" style="display: none;" id="invalidGuestInput">
+                    <div class="row" style="display: none;" id="InvalidGuestInput">
                         <p class="text-danger">Vul lege velden in</p>
                         </div>
 
@@ -208,11 +208,13 @@
     function showExistingGuestFields() {
         existingGuest.style.display = "block";
         newGuest.style.display = "none";
+        checkValidReservation();
         console.log("existing");
     }
     function showNewGuestFields() {
         existingGuest.style.display = "none";
         newGuest.style.display = "block";
+        checkValidReservation();
         console.log("new");
     }
     function getGuestAmount() {
@@ -475,12 +477,11 @@
     }
 
     function checkValidGuest(){
-
-        if( (document.getElementById("inputFirstName") == "") ||
-            (document.getElementById("inputLastName") == "") ||
-            (document.getElementById("inputEmail") == "") ||
-            (document.getElementById("inputPhoneNumber") == "") ||
-            (document.getElementById("inputAddress") == "")){
+        if( (document.getElementById("inputFirstName").value == "") ||
+            (document.getElementById("inputLastName").value == "") ||
+            (document.getElementById("inputEmail").value == "") ||
+            (document.getElementById("inputPhoneNumber").value == "") ||
+            (document.getElementById("inputAddress").value == "")){
 
             invalidGuestInput.style.display = "block";
             return false;
@@ -503,8 +504,18 @@
         return value * 86400000;
     }
 
+    async function onGuestInputChange(e){
+        checkValidReservation();
+    }
+
     startDateSelector.addEventListener("change", onDateChange);
     endDateSelector.addEventListener("change", onDateChange);
+    document.getElementById("inputFirstName").addEventListener("change", onGuestInputChange);
+    document.getElementById("inputLastName").addEventListener("change", onGuestInputChange);
+    document.getElementById("inputEmail").addEventListener("change", onGuestInputChange);
+    document.getElementById("inputPhoneNumber").addEventListener("change", onGuestInputChange);
+    document.getElementById("inputAddress").addEventListener("change", onGuestInputChange);
+    
 
     //initialize page on refresh
     updateGuestCapacity(0);
