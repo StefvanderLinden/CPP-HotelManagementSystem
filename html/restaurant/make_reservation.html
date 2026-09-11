@@ -219,7 +219,6 @@
 
                     // Re-select the previously selected tables
                     let previousRows = selectedTables;
-                    console.log(previousRows);
                     selectedTables = new Set();
                     document.querySelectorAll('tr').forEach(row => {
                         if (Array.from(previousRows).includes(parseInt(row.cells[0].textContent.split(' ')[1]))) {
