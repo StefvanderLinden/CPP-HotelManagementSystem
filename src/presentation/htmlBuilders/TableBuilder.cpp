@@ -39,48 +39,15 @@ TableBuilder &TableBuilder::sortByColumn(int columnIndex, bool ascending) {
   return *this;
 }
 
+TableBuilder &TableBuilder::searchByDate(int columnIndex, const std::chrono::year_month_day& date)
+{
+    _searchColumn = columnIndex;
+    _searchDate = date;
+    return *this;
+}
+
 std::string TableBuilder::build() {
-  if (_sortColumn >= 0 && _sortColumn < static_cast<int>(_headers.size())) {
-    bool isIntColumn = true;
-    bool isDateColumn = true;
-    for (const auto &row : _data) {
-      if (row.size() > static_cast<size_t>(_sortColumn)) {
-        if (!isInteger(row[_sortColumn])) {
-          isIntColumn = false;
-          if (!isDate(row[_sortColumn])) {
-            isDateColumn = false;
-            break;
-          }
-        }
-      }
-    }
-    std::sort(
-        _data.begin(), _data.end(),
-        [&](const std::vector<std::string> &a,
-                                          const std::vector<std::string> &b) {
-          if (isIntColumn) {
-            int x = std::stoi(a[_sortColumn]);
-            int y = std::stoi(b[_sortColumn]);
-
-            return _sortAscending ? x < y : x > y;
-          }
-
-          if (isDateColumn) {
-            std::tm tm_a = {};
-            std::tm tm_b = {};
-            std::istringstream ss_a(a[_sortColumn]);
-            std::istringstream ss_b(b[_sortColumn]);
-            ss_a >> std::get_time(&tm_a, "%d-%m-%Y");
-            ss_b >> std::get_time(&tm_b, "%d-%m-%Y");
-
-            return _sortAscending ? std::mktime(&tm_a) < std::mktime(&tm_b)
-                                  : std::mktime(&tm_a) > std::mktime(&tm_b);
-          }
-
-          return _sortAscending ? a[_sortColumn] < b[_sortColumn]
-                                : a[_sortColumn] > b[_sortColumn];
-        });
-  }
+  sortData();
 
   std::string html{};
 
@@ -150,6 +117,55 @@ std::string TableBuilder::build() {
   html += "</tbody>";
 
   return html;
+}
+
+void TableBuilder::sortData(){
+  ColumnType columnType = GetSortColumnType();
+  if(columnType != ColumnType::UNKNOWN){
+    std::sort(
+      _data.begin(), _data.end(),
+      [&](const std::vector<std::string> &a,
+                                        const std::vector<std::string> &b) {
+        if (columnType == ColumnType::NUMMERIC) {
+          int x = std::stoi(a[_sortColumn]);
+          int y = std::stoi(b[_sortColumn]);
+
+          return _sortAscending ? x < y : x > y;
+        }
+
+        if (columnType == ColumnType::DATE) {
+          std::tm tm_a = {};
+          std::tm tm_b = {};
+          std::istringstream ss_a(a[_sortColumn]);
+          std::istringstream ss_b(b[_sortColumn]);
+          ss_a >> std::get_time(&tm_a, "%d-%m-%Y");
+          ss_b >> std::get_time(&tm_b, "%d-%m-%Y");
+
+          return _sortAscending ? std::mktime(&tm_a) < std::mktime(&tm_b)
+                                : std::mktime(&tm_a) > std::mktime(&tm_b);
+          }
+
+        return _sortAscending ? a[_sortColumn] < b[_sortColumn]
+                              : a[_sortColumn] > b[_sortColumn];
+      });
+  }
+}
+
+ColumnType TableBuilder::GetSortColumnType(){
+  if (_sortColumn >= 0 && _sortColumn < static_cast<int>(_headers.size())) {
+    for (const auto &row : _data) {
+      if (row.size() > static_cast<size_t>(_sortColumn)) {
+        if (isInteger(row[_sortColumn])) {
+          return ColumnType::NUMMERIC;
+        }
+        if (isDate(row[_sortColumn])) {
+          return ColumnType::DATE;
+        }
+        return ColumnType::TEXT;
+      }
+    }
+  }
+  return ColumnType::UNKNOWN;
 }
 
 bool TableBuilder::isInteger(const std::string &str) {
