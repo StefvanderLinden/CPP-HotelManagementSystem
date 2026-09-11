@@ -15,6 +15,7 @@ HotelReservationTable::getHandler() {
     int selected = -1;
     int sortColumn = -1;
     bool ascending = false;
+    std::chrono::year_month_day searchDate{};
 
     if (req.has_param("selected")) {
       selected = std::stoi(req.get_param_value("selected"));
@@ -25,21 +26,28 @@ HotelReservationTable::getHandler() {
           filterReservations(req.get_param_value("search"), reservations);
     }
     if (req.has_param("sortColumn")) {
-    sortColumn = std::stoi(req.get_param_value("sortColumn"));
-}
+      sortColumn = std::stoi(req.get_param_value("sortColumn"));
+    }
 
-if (req.has_param("ascending")) {
-    ascending = req.get_param_value("ascending") == "true";
-}
+    if (req.has_param("ascending")) {
+      ascending = req.get_param_value("ascending") == "true";
+    }
+
+    if (req.has_param("searchDate")){
+      searchDate = MolvenoUtil::stringToYearMonthDay(req.get_param_value("searchDate"));
+      if(searchDate.ok()){
+        reservations = filterByDate(searchDate, reservations);
+      }
+    }
     res.set_content(
-        getTable(reservations, selected, "/hotel/reservations?selected=", sortColumn, ascending),
+        getTable(reservations, selected, "/hotel/reservations?selected=", sortColumn, ascending, searchDate),
         "text/html");
   };
 }
 
 std::string HotelReservationTable::getTable(
     const std::unordered_map<long, HotelReservation> &hotelReservations,
-    int selected, const std::string &rowLinkPath, int sortColumn, bool ascending) {
+    int selected, const std::string &rowLinkPath, int sortColumn, bool ascending, std::chrono::year_month_day searchDate) {
   TableBuilder tableBuilder;
   std::vector<std::string> headers = {"Nummer", "Startdatum", "Einddatum",
                                       "Naam", "Kamers"};
@@ -74,7 +82,8 @@ std::string HotelReservationTable::getTable(
       .withRowClick("selectReservation")
       .withSelectedRows(selectedRows)
       .withColumnSorting({headers[0], headers[1], headers[2], headers[3]})
-      .sortByColumn(sortColumn, ascending);
+      .sortByColumn(sortColumn, ascending)
+      .searchByDate(1, searchDate);
   return "<table class=\"table\">" + tableBuilder.build() + "</table>";
 }
 
@@ -107,4 +116,16 @@ std::unordered_map<long, HotelReservation> HotelReservationTable::filterReservat
     }
   }
   return newRes;
+}
+
+std::unordered_map<long, HotelReservation> HotelReservationTable::filterByDate(std::chrono::year_month_day filter,
+  std::unordered_map<long, HotelReservation> reservations){
+
+    std::unordered_map<long, HotelReservation> newRes;
+    for (auto res : reservations) {
+      if(res.second.startDate == filter){
+        newRes[res.first] = res.second;
+      }
+    }
+    return newRes;
 }

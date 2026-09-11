@@ -39,7 +39,7 @@ TableBuilder &TableBuilder::sortByColumn(int columnIndex, bool ascending) {
   return *this;
 }
 
-TableBuilder &TableBuilder::searchByDate(int columnIndex, const std::chrono::year_month_day& date)
+TableBuilder &TableBuilder::searchByDate(int columnIndex, std::chrono::year_month_day date)
 {
     _searchColumn = columnIndex;
     _searchDate = date;
@@ -79,6 +79,10 @@ std::string TableBuilder::build() {
         html += "\" data-column=\"";
         html += std::to_string(i);
         html += "\" data-ascending=\"false\">▼</button>";
+
+        if (i == _searchColumn){
+          html += "<input id=\"searchDate\" type=\"date\" value=\"" + std::format("{:%Y-%m-%d}", _searchDate) + "\">";
+        }
       }
 
       html += "</th>";

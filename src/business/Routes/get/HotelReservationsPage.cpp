@@ -37,7 +37,7 @@ HotelReservationsPage::getHandler() {
         </div>
     )";
     std::string tableHtml = table.getTable(
-        reservations, -1, "/hotel/reservations?bookingNumber=", -1, false);
+        reservations, -1, "/hotel/reservations?bookingNumber=", -1, false, std::chrono::year_month_day{});
     htmlInserts["table"] = tableHtml;
     htmlInserts["navbar"] =
         MolvenoUtil::getStringFromFile("../html/navigationBar.html");

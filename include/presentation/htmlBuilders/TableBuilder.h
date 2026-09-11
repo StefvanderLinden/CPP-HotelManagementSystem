@@ -14,7 +14,7 @@ public:
     TableBuilder& withSelectedRows(const std::vector<std::string>& selectedRows);
     TableBuilder& withRowClick(const std::string& function);
     TableBuilder& sortByColumn(int columnIndex, bool ascending);
-    TableBuilder& searchByDate(int columnIndex, const std::chrono::year_month_day& date);
+    TableBuilder& searchByDate(int columnIndex, std::chrono::year_month_day date);
     std::string build();
 private:
     ColumnType GetSortColumnType();
