@@ -41,3 +41,15 @@ std::string MolvenoUtil::toLower(std::string s) {
                  [](unsigned char c) { return std::tolower(c); });
     return s;
 }
+
+double MolvenoUtil::timeDifferenceInHours(std::chrono::hh_mm_ss<std::chrono::minutes> time1, std::chrono::hh_mm_ss<std::chrono::minutes> time2)
+{
+    auto time1Duration = time1.to_duration();
+    auto time2Duration = time2.to_duration();
+    
+    auto difference = time1Duration > time2Duration ?  time1Duration - time2Duration : time2Duration - time1Duration;
+    
+    using double_hours = std::chrono::duration<double, std::chrono::hours::period>;
+    return double_hours(difference).count();
+    
+}

@@ -250,8 +250,12 @@
                     comment: commentTextarea.value
                 };
 
-                if (bookingNumToAdd > 0) {
-                    data.bookingNumber = bookingNumToAdd;
+                 // Check if current URL has a booking number parameter
+                const currentUrlParams = new URLSearchParams(window.location.search);
+                const bookingNumber = currentUrlParams.get('bookingNumber');
+
+                if (bookingNumber) {
+                    reservationDetails.bookingNumber = parseInt(bookingNumber);;
                 }
 
                 // POST JSON TO SERVER

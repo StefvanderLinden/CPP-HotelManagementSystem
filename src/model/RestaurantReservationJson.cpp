@@ -17,7 +17,7 @@ RestaurantReservation RestaurantReservationJson::fromJSON(std::string reservatio
     std::chrono::hh_mm_ss<std::chrono::minutes> endTime = MolvenoUtil::addHoursToTimeLiteral(selectedTime, reservationJSON.at("duration").get<double>());
 
     auto newReservation = RestaurantReservation{
-        .id = JSONRestaurantReservationRepository{}.getNewId(),
+        .id = reservationJSON.contains("bookingNumber") ? reservationJSON.at("bookingNumber").get<long>() : JSONRestaurantReservationRepository{}.getNewId(),
         .name = reservationJSON.at("name").get<std::string>(),
         .diet = reservationJSON.at("diet").get<std::string>(),
         .comments = reservationJSON.at("comment").get<std::string>(),
