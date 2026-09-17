@@ -122,8 +122,10 @@
 
             <!-- Actions -->
             <div class="d-flex justify-content-between p-3 pb-4">
-                <button type="button" class="btn btn-danger px-4">Annuleren</button>
-                <button type="button" class="btn btn-primary px-4" onclick="saveReservation()">Opslaan</button>
+                <a href="/restaurant/reservations" class="col-4">
+                    <button type="button" class="btn btn-danger px-4">Annuleer</button>
+                </a>
+                <button type="button" class="btn btn-primary px-4" onclick="saveReservation()">Bevestig</button>
             </div>
 
         </div>
@@ -163,7 +165,7 @@
             }
 
             async function onTimeChange(event) {
-                if (startDateInput.value && startTimeSelect.value && durationSelect.value) {
+                if (isValidTimeInput()) {
                     // Check if current URL has a booking number parameter
                     const currentUrlParams = new URLSearchParams(window.location.search);
                     const bookingNumber = currentUrlParams.get('bookingNumber');
@@ -233,6 +235,10 @@
                     // make it so the headers stay at the top
                     document.querySelectorAll("th").forEach(th => th.classList.add("sticky-top", "bg-body-secondary"));
                     document.getElementById("tableSelectionHeader").textContent = "Selecteer een of meerdere tafels.";
+                }
+                else {
+                    document.getElementById("insideTables").innerHTML = "";
+                    document.getElementById("outsideTables").innerHTML = "";
                 }
             }
 
@@ -316,6 +322,39 @@
                     Dieetrestricties: ${dietTextarea.value || "geen"}<br>
                     Opmerkingen: ${commentTextarea.value || "geen"}
                 `;
+                updateGuestCapacity();
+            }
+
+            function getGuestAmount() {
+                if(guestNumInput.value == "") {
+                    return 0;
+                }
+                else {
+                    return guestNumInput.value;
+                }
+            }
+
+            function isValidTimeInput() {
+                return startDateInput.value && startTimeSelect.value && durationSelect.value;
+            }
+
+            function getTableCapacity() {
+                return selectedTables.size * 2;
+            }
+
+            function updateGuestCapacity() {
+                if(isValidTimeInput()) {
+                    if(getTableCapacity() != 0) {
+                        document.getElementById("tableSelectionHeader").textContent = "Capaciteit tafels: " + getTableCapacity() + ". Aantal gasten: " + getGuestAmount();
+                    }
+                    else {
+                    document.getElementById("tableSelectionHeader").textContent = "Selecteer een of meerdere tafels.";
+                    }
+                }
+                else {
+                    document.getElementById("tableSelectionHeader").textContent = "Selecteer een datum, begintijd en duur om beschikbare tafels te zien.";
+                }
+                //checkValidReservation();
             }
 
         </script>
