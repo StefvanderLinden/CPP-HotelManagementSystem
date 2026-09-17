@@ -6,7 +6,7 @@
 RouteType HotelRoomDetails::getRouteType() { return RouteType::GET; }
 
 std::string HotelRoomDetails::getPath() {
-  return "/hotel/reservations/elements/details";
+  return "/hotel/rooms/elements/details";
 }
 
 std::function<void(const httplib::Request &, httplib::Response &)>
@@ -27,13 +27,18 @@ std::string HotelRoomDetails::getDetails(int roomNumber) {
     replacements["roomNumber"] = std::to_string(selected.roomNum);
     replacements["roomStatus"] = EnumToString::getRoomStatusString(selected.roomstatus);
     replacements["guestCount"] = std::to_string(selected.guestNum);
-    replacements["pricePPPN"] = std::to_string(selected.costPPPN);
+    auto toEuros = [](double value) {
+        std::ostringstream stream;
+        stream << "€" << std::fixed << std::setprecision(2) << value;
+        return stream.str();
+    };
+    replacements["pricePPPN"] = toEuros(selected.costPPPN);
     replacements["roomType"] = EnumToString::getRoomTypeString(selected.roomType);
     replacements["hasTV"] = selected.hasTV ? "" : "<p>- TV</p>";
     replacements["hasMiniBar"] = selected.hasMiniBar ? "" : "<p>- Minibar</p>";
     replacements["hasSauna"] = selected.hasSauna ? "" : "<p>- Sauna</p>";
     replacements["hasChildBed"] = selected.hasChildBed ? "" : "<p>- Kinderbed</p>";
-    replacements["comments"] = selected.comments.empty() ? "<p>Geen opmerkingen</p>" : "selected.comments";
+    replacements["comments"] = selected.comments.empty() ? "<p>Geen opmerkingen</p>" : selected.comments;
   
   return pageBuilder.withTemplate("../html/hotel/HotelRoomDetails.html")
       .fillPlaceHolders(replacements)

@@ -13,7 +13,7 @@ std::function<void(const httplib::Request &, httplib::Response &)>
 HotelRoomsPage::getHandler() {
   return [&](const httplib::Request &req, httplib::Response &res) {
     PageBuilder pageBuilder;
-    pageBuilder.withTemplate("../html/hotel/rooms.html");
+    pageBuilder.withTemplate("../html/hotel/hotelrooms.html");
 
     std::unordered_map<std::string, std::string> htmlInserts;
     std::unordered_map<std::string, std::string> replacements;

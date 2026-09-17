@@ -45,13 +45,18 @@ std::string HotelRoomsTable::getTable(
   std::vector<std::string> headers = {"Nummer", "Status", "Aantal gasten",
                                       "Prijs PPPN", "Type"};
   std::vector<std::vector<std::string>> data;
+  auto toEuros = [](double value) {
+        std::ostringstream stream;
+        stream << "€" << std::fixed << std::setprecision(2) << value;
+        return stream.str();
+    };
 
   for (const auto &room : hotelRooms) {
     std::vector<std::string> row;
     row.push_back(std::to_string(room.second.roomNum));
     row.push_back(EnumToString::getRoomStatusString(room.second.roomstatus));
     row.push_back(std::to_string(room.second.guestNum));
-    row.push_back(std::to_string(room.second.costPPPN));
+    row.push_back(toEuros(room.second.costPPPN));
     row.push_back(EnumToString::getRoomTypeString(room.second.roomType));
     data.push_back(row);
   }
