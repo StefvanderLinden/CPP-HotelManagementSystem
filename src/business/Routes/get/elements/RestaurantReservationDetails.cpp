@@ -34,6 +34,7 @@ std::string RestaurantReservationDetails::getDetails(int bookingNumber)
     replacements["startTime"] = std::format("{:%H:%M}", selected.startTime);
     replacements["endTime"] = std::format("{:%H:%M}", selected.endTime);
     replacements["numberOfGuests"] = std::to_string(selected.numberOfGuests);
+    replacements["isHotelGuest"] = (selected.isHotelGuest) ? "Ja" : "Nee";
     // convert tableList to string
     std::stringstream ss;
     for (size_t i = 0; i < selected.tableList.size(); ++i) {
