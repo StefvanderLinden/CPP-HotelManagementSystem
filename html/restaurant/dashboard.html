@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-body-secondary">
+    <$navbar$>
+
+    <div class="mx-auto my-4 bg-white border rounded-3 shadow-sm overflow-hidden" style="max-width:820px;">
+
+        <!-- Header -->
+        <div class="text-center p-4 border-bottom position-relative">
+            <h1 class="fw-normal mb-3 fs-2" style="font-family:'Segoe Script','Brush Script MT',cursive;">Restaurant
+            </h1>
+            <div class="d-flex justify-content-center align-items-center gap-3">
+                <label class="form-label small d-block mb-1">Datum:</label>
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="onPreviousDayClick()">&#9664;</button>
+                <input id="inputDate" type="date" name="date" class="form-control form-control-sm w-auto" onchange="onDateChange()">
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="onNextDayClick()">&#9654;</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm position-absolute top-0 end-0 m-3" onclick="setDateToToday()">Terug naar
+                Vandaag</button>
+        </div>
+
+        <!-- Reservations list -->
+        <div class="border rounded-3 overflow-hidden mx-4 mt-3">
+            <div class="row g-0">
+
+                <!-- Left panel: Binnen -->
+                <div class="col-6 border-end">
+                    <div class="overflow-y-auto" style="max-height:280px;">
+                        <table class="table table-sm mb-0" id="insideTables">
+                            <thead>
+                                <tr>
+                                    <th class="sticky-top bg-light small">Binnen:</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right panel: Terras -->
+                <div class="col-6">
+                    <div class="overflow-y-auto" style="max-height:280px;">
+                        <table class="table table-sm mb-0" id="outsideTables">
+                            <thead>
+                                <tr>
+                                    <th
+                                        class="sticky-top bg-light small d-flex justify-content-between align-items-center gap-2">
+                                        Terras: </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-row user-select-none" data-disabled="false" data-selected="false"
+                                    role="button">
+                                    <td class="fw-semibold"></td>
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Selected reservation + orders -->
+        <div class="row g-3 mx-4 mt-3">
+            <div class="col-12 col-md-6">
+                <div class="bg-light border rounded-3 p-3 h-100 small lh-lg" id="previewDiv">
+                    Tafel 7: (Tafels 7 en 8)<br>
+                    Naam: Hendrix<br>
+                    Hotelgast: Ja<br>
+                    Starttijd: 18:00<br>
+                    Eindtijd: 20:30<br>
+                    Dieetrestricties: 1x gluten-allergie<br>
+                    Opmerkingen: geen
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="bg-light border rounded-3 p-3 h-100 small lh-lg">
+                    <div class="text-secondary mb-2">Bestellingen:</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="d-flex justify-content-between align-items-start mx-4 mt-3">
+            <button type="button" class="btn btn-outline-primary px-4" onclick="onEditButtonClick()">Aanpassen</button>
+            
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-primary px-4">Bestellen</button>
+                <button type="button" class="btn btn-primary px-4">Betalen</button>
+            </div>
+        </div>
+
+        <!-- Day-end actions -->
+        <div class="d-flex justify-content-between align-items-center p-4 pt-4 mt-2">
+            <div>
+                <button type="button" class="btn btn-danger px-4">Dag Afronden</button>
+            </div>
+            <!-- redirect to make reservation page -->
+            <button type="button" class="btn btn-primary px-4" onclick="onMakeReservationButtonClick()">Nieuwe Reservering</button>
+        </div>
+
+    </div>
+
+    <script>
+        const dateInput = document.getElementById("inputDate");
+        const previewDiv = document.getElementById("previewDiv");
+
+        let currently_selected_reservation_id = null;
+
+        function addTableSelectionListeners() {
+            document.querySelectorAll('tr').forEach(row => {
+                row.addEventListener('click', () => {
+                    // clear any other selected row so only one reservation is highlighted at a time
+                    document.querySelectorAll('tr[data-selected="true"]').forEach(other => {
+                        if (other !== row) {
+                            other.setAttribute('data-selected', 'false');
+                            other.classList.remove('table-primary', 'border-start', 'border-3', 'border-primary');
+                        }
+                    });
+
+                    const isSelected = row.getAttribute('data-selected') === 'true';
+                    row.setAttribute('data-selected', String(!isSelected));
+                    row.classList.toggle('table-primary');
+
+                    currently_selected_reservation_id = row.getAttribute('data-id');
+                    console.log('selectedReservation:', currently_selected_reservation_id);
+
+                    updatePreview();
+                });
+            });
+        }
+
+        async function onDateChange(event) {
+            if (dateInput.value){
+                // POPULATE INSIDE RESERVATIONS TABLE
+                // make url for post
+                const insideURL = new URL("/restaurant/dashboard/inside_tables", window.location.origin);
+                
+                // add date to url path parameters
+                insideURL.searchParams.append("selected_date", dateInput.value);
+                
+                const responseInside = await fetch(insideURL);
+                    if (!responseInside.ok) {
+                        throw new Error(`HTTP error! Status: ${responseInside.status}`);
+                }
+                
+                const insideTablesHTML = await responseInside.text();
+
+                document.getElementById("insideTables").innerHTML = insideTablesHTML;
+
+
+                // POPULATE OUTSIDE RESERVATIONS TABLE
+                // make url for post
+                const outsideURL = new URL("/restaurant/dashboard/outside_tables", window.location.origin);
+
+                // add date to url path parameters
+                outsideURL.searchParams.append("selected_date", dateInput.value);
+
+                const responseOutside = await fetch(outsideURL);
+                    if (!responseOutside.ok) {
+                        throw new Error(`HTTP error! Status: ${responseOutside.status}`);
+                }
+
+                const outsideTablesHTML = await responseOutside.text();
+
+                document.getElementById("outsideTables").innerHTML = outsideTablesHTML;
+                addTableSelectionListeners();
+            }
+        }
+
+        async function updatePreview() {
+            const reservationJSON = currently_selected_reservation_id ? await getRestaurantReservationFromId(currently_selected_reservation_id) : {};
+            previewDiv.innerHTML = `
+                Tafels: ${reservationJSON.tableList.join(", ")}<br>
+                Naam: ${reservationJSON.guestName}<br>
+                Starttijd: ${reservationJSON.startTime}<br>
+                Eindtijd: ${reservationJSON.duration}<br>
+                Dieetrestricties: ${reservationJSON.diet}<br>
+                Opmerkingen: ${reservationJSON.comments}
+            `;
+        }
+
+        function getRestaurantReservationFromId(id) {
+            // get reservation from database
+            const responseReservation = fetch(
+                "/restaurant/get_reservation_json?id=" + id
+            );
+            return responseReservation.then(response => response.json());
+        }
+
+        function onEditButtonClick() {
+            if (!currently_selected_reservation_id) {
+                return;
+            }
+            const url = new URL("/restaurant/edit_reservation", window.location.origin);
+            url.searchParams.append("bookingNumber", currently_selected_reservation_id);
+            window.location.replace(url);
+        }
+
+        function onNextDayClick() {
+            const currently_selected_date = dateInput.valueAsDate;
+
+            currently_selected_date.setDate(currently_selected_date.getDate() + 1);
+
+            dateInput.valueAsDate = currently_selected_date;
+            onDateChange();
+        }
+
+        function onPreviousDayClick() {
+            const currently_selected_date = dateInput.valueAsDate;
+
+            currently_selected_date.setDate(currently_selected_date.getDate() - 1);
+
+            dateInput.valueAsDate = currently_selected_date;
+            onDateChange();
+        }
+
+        function onMakeReservationButtonClick() {
+            const url = new URL("/restaurant/make_reservation", window.location.origin);
+            window.location.replace(url);
+        }
+
+        function setDateToToday() {
+            dateInput.valueAsDate = new Date();
+            onDateChange();
+        }
+
+        setDateToToday();
+    </script>
+
+</body>
+
+</html>
