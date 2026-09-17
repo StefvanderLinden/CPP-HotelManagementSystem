@@ -1,0 +1,49 @@
+<div class="border rounded-3 p-3 h-100">
+
+    <h5 id="roomNumber" class="text-center">
+        <$roomNumber$>
+    </h5>
+    <p>
+        <strong>Status</strong>
+        <$roomStatus>
+    </p>
+
+    <p>
+        <strong>Aantal gasten</strong>
+        <$guestCount$>
+    </p>
+
+    <p>
+        <strong>Kamertype</strong>
+        <$roomType>
+    </p>
+
+    <p>
+        <strong>Prijs PPPN</strong>
+        <$pricePPPN>
+    </p>
+
+    <p>
+        <strong>Voorzieningen:</strong>
+        <$hasTV>
+        <$hasSauna>
+        <$hasMiniBar>
+        <$hasChildBed>
+    </p>
+
+    <p>
+        <strong>Opmerkingen:</strong>
+        <$comments$>
+    </p>
+
+    <div class="d-flex gap-2 mt-4">
+        <button id="btnEditReservation" class="btn btn-primary">
+            Aanpassen
+        </button>
+
+        <button id="btnDeleteReservation" class="btn btn-danger">
+            Verwijderen
+        </button>
+    </div>
+
+</div>

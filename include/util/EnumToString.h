@@ -10,5 +10,7 @@ namespace EnumToString {
 
     std::string getPaymentMethodString(PaymentMethod paymentMethod);
 
+    std::string getRoomStatusString(RoomStatus roomStatus);
+
     std::string getRoomTypeString(RoomType roomType);
 }

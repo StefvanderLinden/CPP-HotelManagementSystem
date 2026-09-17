@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Overzicht reserveringen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .sort-button {
+            border: none;
+            background: transparent;
+            padding: 4px 6px;
+            margin-left: 2px;
+            font-size: 0.9em;
+            line-height: 1;
+            color: #adb5bd;
+            cursor: pointer;
+        }
+
+        .sort-button:hover {
+            color: #495057;
+        }
+
+        .sort-button.active {
+            color: #0d6efd;
+        }
+    </style>
+</head>
+
+<body>
+    <$navbar$>
+        <div class="row g-3">
+
+            <div class="col-md-4" id="room-details">
+                <$hotelRoomDetails$>
+            </div>
+
+            <div class="col-md-8">
+
+                <div class="row g-3">
+                    <input id="search" class="form-control">
+                </div> 
+
+                <div id="rooms-table">
+                    <$table$>
+                </div>
+
+                <a href="<$makeReservationLink$>" class="btn btn-primary w-100 mt-3">
+                    Nieuwe Reservering
+                </a>
+
+            </div>
+
+        </div>
+
+</body>
+
+<script>
+    let busy = false;
+
+    function reload() {
+        window.location.replace("/hotel/reservations");
+    }
+
+    function addEditBehaviour() {
+        // ADD LOGIC TO EDIT RESERVATION BUTTON
+        document.getElementById("btnEditReservation").addEventListener("click", function (e) {
+            e.preventDefault();
+            console.log("HI");
+            const url = new URL("/hotel/edit_reservation", window.location.origin);
+            // Check if current URL has a booking number parameter
+            let bookingNumber = parseInt(document.getElementById("bookingNumber").innerText);
+            url.searchParams.append("bookingNumber", bookingNumber);
+
+            window.location.replace(url);
+        })
+    }
+
+    function addDeleteBehaviour() {
+        document.getElementById("btnDeleteReservation").addEventListener("click", function (e) {
+            e.preventDefault();
+            console.log("HI");
+            if (!busy) {
+                if (confirm("Weet je zeker dat je deze reservering wil verwijderen?")) {
+                    busy = true;
+                    let bookingNumber = parseInt(document.getElementById("bookingNumber").innerText);
+
+                    // POST JSON TO SERVER
+                    const response = fetch("/post/hotel/delete_reservation", {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json; charset=utf8'
+                        },
+                        body: JSON.stringify(bookingNumber)
+                    })
+
+                    setTimeout(reload, 1000);
+                }
+            }
+        })
+    }
+
+    //table loading/sorting/selection
+
+    let tableState = {
+        search: "",
+        selected: null,
+        sortColumn: null,
+        ascending: true
+    };
+
+    async function loadTable() {
+        const params = new URLSearchParams();
+
+        if (tableState.search !== "") {
+            params.set("search", tableState.search);
+        }
+
+        if (tableState.selected !== null) {
+            params.set("selected", tableState.selected);
+        }
+
+        if (tableState.sortColumn !== null) {
+            params.set("sortColumn", tableState.sortColumn);
+            params.set("ascending", tableState.ascending);
+        }
+
+        const response = await fetch(
+            "/hotel/rooms/elements/table?" + params.toString()
+        );
+
+        document.getElementById("rooms-table").innerHTML =
+            await response.text();
+    }
+
+    const search = document.getElementById("search");
+
+    let timeout;
+
+    search.addEventListener("input", () => {
+        clearTimeout(timeout);
+
+        timeout = setTimeout(() => {
+            tableState.search = search.value;
+            loadTable();
+        }, 150);
+    });
+
+    document.addEventListener("click", (event) => {
+        const button = event.target.closest(".sort-button");
+
+        if (!button) {
+            return;
+        }
+
+        tableState.sortColumn = parseInt(button.dataset.column);
+        tableState.ascending = button.dataset.ascending === "true";
+
+        loadTable();
+    });
+
+    async function selectRoom(roomNumber) {
+
+        tableState.selected = roomNumber;
+
+        const detailsResponse = await fetch(
+            "/hotel/rooms/elements/details?roomNumber=" +
+            roomNumber
+        );
+
+        document.getElementById("room-details").innerHTML =
+            await detailsResponse.text();
+
+        addEditBehaviour();
+        addDeleteBehaviour();
+
+        loadTable();
+    }
+
+</script>
+
+</html>
