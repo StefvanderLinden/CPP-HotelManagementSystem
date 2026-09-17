@@ -95,7 +95,9 @@ std::unordered_map<int, HotelRoom> HotelRoomsTable::filterRooms(
   } else {
     for (auto room : rooms) {
       if (regexSearch(toLower(filter),
-                      toLower(EnumToString::getRoomTypeString(room.second.roomType)))) {
+                      toLower(EnumToString::getRoomTypeString(room.second.roomType))) ||
+                    regexSearch(toLower(filter),
+                      toLower(EnumToString::getRoomStatusString(room.second.roomstatus)))) {
         newRooms[room.first] = room.second;
       }
     }
