@@ -1,10 +1,10 @@
 #pragma once
-#include "business/Routes/get/elements/ReservationDetails.h"
+#include "business/Routes/get/elements/HotelReservationDetails.h"
 #include "business/routes/IRoute.h"
 #include "data/JSONGuestRepository.h"
 #include "data/JSONHotelReservationRepository.h"
 #include "data/JSONHotelRoomRepository.h"
-#include "elements/ReservationTable.h"
+#include "elements/HotelReservationTable.h"
 #include "model/HotelReservation.h"
 #include <memory>
 
@@ -19,8 +19,8 @@ private:
   HotelReservation selected;
   std::string getRoomsTable(const std::vector<HotelRoom> &rooms);
 
-  ReservationDetails details;
-  ReservationTable table;
+  HotelReservationDetails details;
+  HotelReservationTable table;
   std::unique_ptr<IHotelReservationRepository> hotelReservationRepository =
       std::make_unique<JSONHotelReservationRepository>();
   std::unique_ptr<IGuestRepository> guestRepository =

@@ -2,6 +2,7 @@
 #include "json.hpp"
 #include <string>
 #include <fstream>
+#include "util/FormatUtil.h"
 
 using json = nlohmann::json;
 
@@ -32,4 +33,19 @@ json MolvenoUtil::hotelReservationToJSON(const HotelReservation &reservation)
         {"guestId", reservation.contactGuestID},
         {"roomList", reservation.roomList},
         {"comments", reservation.comments}};
+}
+
+json MolvenoUtil::restaurantReservationToJSON(const RestaurantReservation &reservation)
+{
+    double timeDifference = MolvenoUtil::timeDifferenceInHours(reservation.startTime, reservation.endTime);
+    std::string duration = (timeDifference == std::floor(timeDifference) ?  std::format("{:.0f}", timeDifference) : std::format("{:.1f}", timeDifference)) + " uur";
+    return json{
+        {"startDate", std::format("{:%Y-%m-%d}", reservation.date)},
+        {"startTime", std::format("{:02}:{:02}", reservation.startTime.hours().count(), reservation.startTime.minutes().count())},
+        {"duration", duration},
+        {"numberOfGuests", reservation.numberOfGuests},
+        {"guestName", reservation.name},
+        {"diet", reservation.diet},
+        {"comments", reservation.comments},
+        {"tableList", reservation.tableList}};
 }

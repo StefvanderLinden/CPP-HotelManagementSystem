@@ -4,7 +4,7 @@
 #include "data/JSONHotelReservationRepository.h"
 #include "model/HotelReservation.h"
 
-class ReservationTable : public IRoute {
+class HotelReservationTable : public IRoute {
 public:
   virtual RouteType getRouteType() override;
   virtual std::string getPath() override;
@@ -12,7 +12,7 @@ public:
   getHandler() override;
   std::string
   getTable(const std::unordered_map<long, HotelReservation> &hotelReservations,
-           int selected, const std::string& rowLinkPath, int sortColumn, bool ascending);
+           int selected, const std::string& rowLinkPath, int sortColumn, bool ascending, std::chrono::year_month_day searchDate);
 private:
   std::unique_ptr<IHotelReservationRepository> hotelReservationRepository =
       std::make_unique<JSONHotelReservationRepository>();
@@ -22,5 +22,7 @@ private:
   std::unordered_map<long, HotelReservation> filterReservations(
     std::string filter,
     std::unordered_map<long, HotelReservation> reservations);
-std::string toLower(std::string s);
+
+  std::unordered_map<long, HotelReservation> filterByDate(std::chrono::year_month_day filter,
+    std::unordered_map<long, HotelReservation> reservations);
 };

@@ -18,6 +18,7 @@ date_end_input.value = reservation_data.endDate;
 guest_amount_input.value = reservation_data.numberOfGuests;
 comments_textarea_input.value = reservation_data.comments;
 breakfast_checkbox.checked = reservation_data.hasBreakfast;
+updateBreakfastPrice();
 paid_checkbox.checked = reservation_data.isPaid;
 payment_method_select.value = getPaymentMethodName(reservation_data.paymentMethod);
 
@@ -40,16 +41,20 @@ onDateChange().then(() => {
 
       updateTotalRoomsSelected(1);
       let room_price = parseFloat(row.cells[7].textContent);
-      updateTotalPrice(room_price);
+      let room_capacity = parseInt(row.cells[2].textContent);
+      updateTotalPrice(room_price * room_capacity);
       updateGuestCapacity(parseInt(row.cells[2].textContent));
     }
   });
+  start_price = getTotalPrice();
+  updatePriceInfo();
 });
 
 post_url = "/post/hotel/edit_reservation";
 bookingNumToAdd = reservation_data.bookingNumber;
 guestIdToAdd = reservation_data.guestId;
 
+document.getElementById("priceDifferenceRow").style.display = "block";
 document.getElementById("guestButton").innerHTML = "";
 document.getElementById("existingGuestFields").innerHTML = "";
 document.getElementById("inputDateStart").setAttribute("readonly", true);

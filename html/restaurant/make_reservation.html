@@ -14,7 +14,7 @@
 
             <!-- Header -->
             <div class="text-center p-4 border-bottom">
-                <h2 class="fw-normal mb-0 fs-2">Nieuwe Reservering</h2>
+                <h2 class="fw-normal mb-0 fs-2" id="form_header">Nieuwe Reservering</h2>
             </div>
 
             <!-- Top fields -->
@@ -22,12 +22,13 @@
                 <div class="row g-3">
                     <div class="col-6 col-md-3">
                         <label class="form-label small d-block mb-1">Datum:</label>
-                        <input id="inputDateStart" type="date" name="date_start" class="form-control form-control-sm">
+                        <input id="inputDateStart" type="date" name="date_start" class="form-control form-control-sm" onchange="updatePreview()">
                     </div>
                     <div class="col-6 col-md-3">
                         <label class="form-label small d-block mb-1">Begintijd:</label>
-                        <select class="form-select form-select-sm" id="inputTimeStart">
-                            <option selected>16:00</option>
+                        <select class="form-select form-select-sm" id="inputTimeStart" onchange="updatePreview()">
+                            <option value="" disabled selected hidden>Kies tijd...</option>
+                            <option>16:00</option>
                             <option>16:30</option>
                             <option>17:00</option>
                             <option>18:00</option>
@@ -36,16 +37,17 @@
                     </div>
                     <div class="col-6 col-md-3">
                         <label class="form-label small d-block mb-1">Duur:</label>
-                        <select class="form-select form-select-sm" id="inputDuration">
+                        <select class="form-select form-select-sm" id="inputDuration" onchange="updatePreview()">
+                            <option value="" disabled selected hidden>Kies duur...</option>
                             <option>1.5 uur</option>
                             <option>2 uur</option>
-                            <option selected>2.5 uur</option>
+                            <option>2.5 uur</option>
                             <option>3 uur</option>
                         </select>
                     </div>
                     <div class="col-6 col-md-3">
                         <label class="form-label small d-block mb-1">Aantal Gasten:</label>
-                        <input type="number" class="form-control form-control-sm" value="2" min="1" id="inputGuestNum">
+                        <input type="number" class="form-control form-control-sm" value="" min="1" id="inputGuestNum" onchange="updatePreview()">
                     </div>
                 </div>
             </div>
@@ -53,63 +55,22 @@
             <!-- Table selection list -->
             <div class="border rounded-3 overflow-hidden mx-4 mt-2">
                 <div class="row g-0">
+                    <div class="col-12 p-3 text-center" id="tableSelectionHeader">
+                        Selecteer een datum, begintijd en duur om beschikbare tafels te zien.
+                    </div>
 
                     <!-- Left panel: tables 1-15 -->
-                    <div class="col-6 border-end">
+                    <div class="col-6 border-end border-top">
                         <div class="overflow-y-auto" style="max-height:316px;">
                             <table class="table table-sm mb-0" id="insideTables">
-                                <thead>
-                                    <tr>
-                                        <th class="sticky-top bg-light small">Binnen:</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 10: Capaciteit 4</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 11: Capaciteit 4</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 12: Capaciteit 4</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 13: Capaciteit 4</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 14: Capaciteit 6</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 15: Capaciteit 6</td>
-                                    </tr>
-                                </tbody>
                             </table>
                         </div>
                     </div>
 
                     <!-- Right panel: tables 16-31 -->
-                    <div class="col-6">
+                    <div class="col-6 border-top">
                         <div class="overflow-y-auto" style="max-height:316px;">
                             <table class="table table-sm mb-0" id="outsideTables">
-                                <thead>
-                                    <tr>
-                                        <th class="sticky-top bg-light small">Terras:</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 18: Capaciteit 6</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 19: Capaciteit 2</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 20: Capaciteit 2</td>
-                                    </tr>
-                                    <tr class="table-row" data-selected="false" role="button">
-                                        <td>Tafel 21: Capaciteit 2</td>
-                                    </tr>
-                                </tbody>
                             </table>
                         </div>
                     </div>
@@ -129,28 +90,29 @@
                     <div class="col-12 col-md-6">
                         <div class="mb-3">
                             <label class="form-label small d-block mb-1">Naam</label>
-                            <input type="text" class="form-control form-control-sm" id="inputName">
+                            <input type="text" class="form-control form-control-sm" id="inputName" onchange="updatePreview()">
                         </div>
                         <div class="mb-3">
                             <label class="form-label small d-block mb-1">Dieet</label>
-                            <textarea class="form-control form-control-sm" rows="3" style="resize:none;" id="inputDiet"></textarea>
+                            <textarea class="form-control form-control-sm" rows="3" style="resize:none;" id="inputDiet" onchange="updatePreview()"></textarea>
                         </div>
                         <div>
                             <label class="form-label small d-block mb-1">Comment</label>
-                            <textarea class="form-control form-control-sm" rows="3" style="resize:none;" id="inputComment"></textarea>
+                            <textarea class="form-control form-control-sm" rows="3" style="resize:none;" id="inputComment" onchange="updatePreview()"></textarea>
                         </div>
                     </div>
 
                     <div class="col-12 col-md-6">
                         <div class="bg-light border rounded-3 p-3 h-100 small lh-lg">
                             <div class="text-secondary mb-2">Preview:</div>
-                            <div>
-                                Tafel 7: (Tafels 7 en 8)<br>
-                                Naam: Hendrix<br>
-                                Hotelgast: Ja<br>
-                                Starttijd: 18:00<br>
-                                Eindtijd: 20:30<br>
-                                Dieetrestricties: 1x gluten-allergie<br>
+                            <div id="previewDiv">
+                                Datum: <br>
+                                Starttijd: <br>
+                                Eindtijd: <br>
+                                Naam: <br>
+                                Tafels: <br>
+                                Hotelgast: Nee<br>
+                                Dieetrestricties: geen<br>
                                 Opmerkingen: geen
                             </div>
                         </div>
@@ -168,6 +130,8 @@
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
         <script>
+            let currentMode = "CREATE"; // or "EDIT"
+
             const startDateInput = document.getElementById("inputDateStart");
             const startTimeSelect = document.getElementById("inputTimeStart");
             const durationSelect = document.getElementById("inputDuration");
@@ -180,7 +144,7 @@
 
             function addTableSelectionListeners() {
                 // Toggle selection using Bootstrap's own classes instead of inline styles
-                document.querySelectorAll('.table-row').forEach(row => {
+                document.querySelectorAll('tr').forEach(row => {
                     row.addEventListener('click', () => {
                         const isSelected = row.getAttribute('data-selected') === 'true';
                         row.setAttribute('data-selected', String(!isSelected));
@@ -193,15 +157,21 @@
                             selectedTables.delete(tableNum);
                             console.log('selectedTables:', selectedTables);
                         }
+                        updatePreview();
                     });
                 });
             }
 
             async function onTimeChange(event) {
                 if (startDateInput.value && startTimeSelect.value && durationSelect.value) {
+                    // Check if current URL has a booking number parameter
+                    const currentUrlParams = new URLSearchParams(window.location.search);
+                    const bookingNumber = currentUrlParams.get('bookingNumber');
+
+                    
                     const selectedDate = startDateInput.value;
                     const selectedTime = startTimeSelect.value;
-                    const selectedDuration = durationSelect.value;
+                    const selectedDuration = getSelectedDurationInHours();
 
                     console.log('Selected date:', selectedDate);
                     console.log('Selected time:', selectedTime);
@@ -210,8 +180,11 @@
                     // Update inside table tables with available tables based on the selected date, time, and duration
                     const insideURL = new URL("/restaurant/make_reservation/inside_tables", window.location.origin);
                     insideURL.searchParams.append("selected_date", selectedDate);
-                    insideURL.searchParams.append("selected_time", selectedTime);
+                    insideURL.searchParams.append("selected_start_time", selectedTime);
                     insideURL.searchParams.append("selected_duration", selectedDuration);
+
+                    // add booking number if found and -1 if not
+                    insideURL.searchParams.append("excludingreservation", bookingNumber ? bookingNumber : "-1");
 
                     const responseInside = await fetch(insideURL);
                     if (!responseInside.ok) {
@@ -226,8 +199,11 @@
                     // Update outside table tables with available tables based on the selected date, time, and duration
                     const outsideURL = new URL("/restaurant/make_reservation/outside_tables", window.location.origin);
                     outsideURL.searchParams.append("selected_date", selectedDate);
-                    outsideURL.searchParams.append("selected_time", selectedTime);
+                    outsideURL.searchParams.append("selected_start_time", selectedTime);
                     outsideURL.searchParams.append("selected_duration", selectedDuration);
+
+                    // add booking number if found and -1 if not
+                    outsideURL.searchParams.append("excludingreservation", bookingNumber ? bookingNumber : "-1");
 
                     const responseOutside = await fetch(outsideURL);
                     if (!responseOutside.ok) {
@@ -240,6 +216,23 @@
 
                     // Re-add the event listeners to the new table rows
                     addTableSelectionListeners();
+
+                    // Re-select the previously selected tables
+                    let previousRows = selectedTables;
+                    selectedTables = new Set();
+                    document.querySelectorAll('tr').forEach(row => {
+                        if (Array.from(previousRows).includes(parseInt(row.cells[0].textContent.split(' ')[1]))) {
+                        row.setAttribute('data-selected', 'true');
+                        row.classList.add("table-primary");
+                        selectedTables.add(parseInt(row.cells[0].textContent.split(' ')[1]));
+                        console.log('selectedTables:', selectedTables);
+                        }
+                    });
+                    updatePreview();
+
+                    // make it so the headers stay at the top
+                    document.querySelectorAll("th").forEach(th => th.classList.add("sticky-top", "bg-body-secondary"));
+                    document.getElementById("tableSelectionHeader").textContent = "Selecteer een of meerdere tafels.";
                 }
             }
 
@@ -250,20 +243,37 @@
             // Initial call to set up the table selection listeners (remove this when mock data is removed)
             addTableSelectionListeners();
 
+            // url to save the reservation to (will be changed on edit mode)
+            let post_url = "/post/restaurant/make_reservation";
+
+            // booking number that will be changed and added on edit mode
+            let bookingNumToAdd = -1;
+
             function saveReservation() {
+                selectedTimeString = startTimeSelect.value;
+                const selectedTime = parseFloat(selectedTimeString.match(/\d+(\.\d+)?/));
+
                 let reservationDetails = {
                     date: startDateInput.value,
                     time: startTimeSelect.value,
-                    duration: durationSelect.value,
-                    guestNum: guestNumInput.value,
+                    duration: getSelectedDurationInHours(),
+                    guestNum: parseInt(guestNumInput.value),
                     tables: Array.from(selectedTables), 
                     name: nameInput.value, 
                     diet: dietTextarea.value,
                     comment: commentTextarea.value
                 };
 
+                 // Check if current URL has a booking number parameter
+                const currentUrlParams = new URLSearchParams(window.location.search);
+                const bookingNumber = currentUrlParams.get('bookingNumber');
+
+                if (bookingNumber) {
+                    reservationDetails.bookingNumber = parseInt(bookingNumber);;
+                }
+
                 // POST JSON TO SERVER
-                const response = fetch("/post/restaurant/make_reservation", {
+                const response = fetch(post_url, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json; charset=utf-8"
@@ -276,6 +286,36 @@
 
             function redirectToReservations() {
                 window.location.href = "/restaurant/reservations";
+            }
+
+            function getSelectedDurationInHours() {
+                const selectedDurationString = durationSelect.value;
+                return parseFloat(selectedDurationString.match(/\d+(\.\d+)?/));
+            }
+
+            function calculateEndTime() {
+                if (!startTimeSelect.value || !durationSelect.value) {
+                    return "";
+                }
+                const [startHour, startMinute] = startTimeSelect.value.split(':').map(Number);
+                const totalMinutes = (startHour * 60 + startMinute) + getSelectedDurationInHours() * 60;
+                const endHour = Math.floor(totalMinutes / 60) % 24;
+                const endMinute = totalMinutes % 60;
+                return `${String(endHour).padStart(2, '0')}:${String(endMinute).padStart(2, '0')}`;
+            }
+
+            function updatePreview() {
+                const previewDiv = document.getElementById("previewDiv");
+                previewDiv.innerHTML = `
+                    Datum: ${startDateInput.value}<br>
+                    Starttijd: ${startTimeSelect.value}<br>
+                    Eindtijd: ${calculateEndTime()}<br>
+                    Naam: ${nameInput.value}<br>
+                    Tafels: ${Array.from(selectedTables).join(", ")}<br>
+                    Hotelgast: Nee<br>
+                    Dieetrestricties: ${dietTextarea.value || "geen"}<br>
+                    Opmerkingen: ${commentTextarea.value || "geen"}
+                `;
             }
 
         </script>

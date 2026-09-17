@@ -1,17 +1,17 @@
-#include "business/Routes/get/elements/ReservationDetails.h"
+#include "business/Routes/get/elements/HotelReservationDetails.h"
 #include "presentation/htmlBuilders/PageBuilder.h"
 #include "presentation/htmlBuilders/TableBuilder.h"
 #include "util/EnumToString.h"
 #include <unordered_map>
 
-RouteType ReservationDetails::getRouteType() { return RouteType::GET; }
+RouteType HotelReservationDetails::getRouteType() { return RouteType::GET; }
 
-std::string ReservationDetails::getPath() {
+std::string HotelReservationDetails::getPath() {
   return "/hotel/reservations/elements/details";
 }
 
 std::function<void(const httplib::Request &, httplib::Response &)>
-ReservationDetails::getHandler() {
+HotelReservationDetails::getHandler() {
 
   return [&](const httplib::Request &req, httplib::Response &res) {
     int bookingNumber = std::stoi(req.get_param_value("bookingNumber"));
@@ -20,7 +20,7 @@ ReservationDetails::getHandler() {
   };
 }
 
-std::string ReservationDetails::getDetails(int bookingNumber) {
+std::string HotelReservationDetails::getDetails(int bookingNumber) {
   HotelReservation selected =
       hotelReservationRepository->findByBookingNumber(bookingNumber);
   PageBuilder pageBuilder;
@@ -52,7 +52,7 @@ std::string ReservationDetails::getDetails(int bookingNumber) {
 }
 
 std::string
-ReservationDetails::getRoomsTable(const std::vector<HotelRoom> &rooms) {
+HotelReservationDetails::getRoomsTable(const std::vector<HotelRoom> &rooms) {
   TableBuilder tableBuilder;
   std::vector<std::string> headers = {"nr", "type", "aantal gasten"};
   std::vector<std::vector<std::string>> data;
