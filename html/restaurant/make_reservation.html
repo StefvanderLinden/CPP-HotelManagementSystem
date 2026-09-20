@@ -8,6 +8,7 @@
 </head>
 
 <body class="bg-body-secondary">
+    <$password_modal$>
     <$navbar$>
 
         <div class="mx-auto my-4 bg-white border rounded-3 shadow-sm overflow-hidden" style="max-width:760px;">
@@ -255,7 +256,7 @@
             // booking number that will be changed and added on edit mode
             let bookingNumToAdd = -1;
 
-            function saveReservation() {
+            async function saveReservation() {
                 selectedTimeString = startTimeSelect.value;
                 const selectedTime = parseFloat(selectedTimeString.match(/\d+(\.\d+)?/));
 
@@ -278,16 +279,31 @@
                     reservationDetails.bookingNumber = parseInt(bookingNumber);;
                 }
 
+                // Ask for password, if not given cancel the request
+                password = await askPassword();
+                if (password == "-1") {
+                    return;
+                }
+
                 // POST JSON TO SERVER
-                const response = fetch(post_url, {
+                const response = await fetch(post_url, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json; charset=utf-8"
                     },
-                    body: JSON.stringify(reservationDetails)
+                    body: JSON.stringify({
+                        password: password,
+                        reservation: reservationDetails
+                    })
                 })
 
-                setTimeout(redirectToReservations, 1000); // Redirect after 1 second
+                if (await response.text() == "Unauthorized") {
+                    alert("Incorrect password!");
+                    return;
+                } else {
+                    setTimeout(redirectToReservations, 1000); // Redirect after 1 second
+                }
+
             }
 
             function redirectToReservations() {

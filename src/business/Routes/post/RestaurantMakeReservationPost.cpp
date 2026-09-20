@@ -1,6 +1,8 @@
 #include "business/routes/post/RestaurantMakeReservationPost.h"
 #include "model/RestaurantReservationJson.h"
 #include "data/JSONRestaurantReservationRepository.h"
+#include "business/authorization/AuthorizationCheck.h"
+#include "json.hpp"
 
 RouteType RestaurantMakeReservationPost::getRouteType()
 {
@@ -18,8 +20,24 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantMak
     {
         // Http request handling
 
-        // JSON body
-        std::string restaurantReservationJSON = req.body;
+        // parse body into json object
+        nlohmann::json responseJSON = nlohmann::json::parse(req.body);
+
+        // get the password from the response json
+        std::string password = responseJSON.at("password").get<std::string>();
+        
+        // make an authorization object to check if the password matches an account
+        auto authCheck = AuthorizationCheck{password, AuthorizationType::EDIT_RESERVATIONS};
+
+        // return an unauthorized message if the password doesn't match
+        if (!authCheck.isAuthorized())
+        {
+            res.set_content("Unauthorized", "text/plain");
+            return;
+        }
+        
+        // get the reservation json from the response json
+        std::string restaurantReservationJSON = responseJSON.at("reservation").dump();
 
         // turn JSON into RestaurantReservation Struct
         RestaurantReservation restaurantReservation = RestaurantReservationJson::fromJSON(restaurantReservationJSON);

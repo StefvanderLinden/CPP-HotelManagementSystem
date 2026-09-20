@@ -7,6 +7,7 @@ public:
     AuthorizationCheck(std::string password, AuthorizationType type);
     bool isAuthorized();
     void logAuthorization(std::string message);
+    std::string getAuthorizationAccountName();
 private:
     std::string __PASSWORD;
     AuthorizationType __TYPE;
