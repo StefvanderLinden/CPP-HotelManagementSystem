@@ -26,5 +26,6 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelMakeRese
         JSONHotelReservationRepository{}.save(hotelReservation);
 
         std::cout << "saved hotelreservation: " << hotelReservation.bookingNumber << std::endl;
+        res.set_content("saved hotelreservation", "text/plain");
     };
 }
