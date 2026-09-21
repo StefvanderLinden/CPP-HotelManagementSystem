@@ -26,6 +26,9 @@
 #include "business/routes/get/elements/restaurant/RestaurantOutsideReservationsDayTable.h"
 #include "business/routes/get/restaurant/RestaurantGetReservationJson.h"
 #include "business/routes/post/RestaurantDeleteReservationPost.h"
+#include "business/Routes/get/GuestOverviewPage.h"
+#include "business/Routes/get/elements/GuestTable.h"
+#include "business/Routes/get/elements/GuestDetails.h"
 
 #include "business/Routes/get/assets/ImageLogo.h"
 
@@ -58,6 +61,9 @@ int main() {
     routes.push_back(std::make_unique<RestaurantInsideReservationsDayTable>());// /restaurant/dashboard/inside_tables
     routes.push_back(std::make_unique<RestaurantOutsideReservationsDayTable>());// /restaurant/dashboard/outside_tables
     routes.push_back(std::make_unique<RestaurantGetReservationJson>());// /restaurant/get_reservation_json
+    routes.push_back(std::make_unique<GuestOverviewPage>());// /guests
+    routes.push_back(std::make_unique<GuestTable>());// /guests/elements/table
+    routes.push_back(std::make_unique<GuestDetails>());// /guests/elements/details
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 
     // instantiate http server
