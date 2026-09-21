@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <chrono>
+#include <algorithm>
 
 namespace MolvenoUtil {
     std::chrono::year_month_day stringToYearMonthDay(const std::string&);
