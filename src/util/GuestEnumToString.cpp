@@ -24,6 +24,18 @@
         return paymentMethodMap[paymentMethod];
     }
 
+    std::string EnumToString::getRoomStatusString(RoomStatus roomStatus) {
+        static std::unordered_map<RoomStatus, std::string> roomStatusMap = 
+        {
+        {RoomStatus::UNKNOWN, "Onbekend"},
+        {RoomStatus::FREE, "Beschikbaar"},
+        {RoomStatus::OCCUPIED, "Bezet"},
+        {RoomStatus::MAINTENANCE, "Onderhoud"},
+        {RoomStatus::CLEANING, "Schoonmaken"}
+        };
+        return roomStatusMap[roomStatus];
+    }
+
     std::string EnumToString::getRoomTypeString(RoomType roomType) {
         static std::unordered_map<RoomType, std::string> roomTypeMap = 
         {
