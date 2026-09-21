@@ -12,7 +12,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(RoomStatus, {
     {RoomStatus::OCCUPIED, "occupied"}, 
     {RoomStatus::MAINTENANCE, "maintenance"}, 
     {RoomStatus::CLEANING, "cleaning"}
-})
+}) 
 
 NLOHMANN_JSON_SERIALIZE_ENUM(RoomType, {
     {RoomType::ECONOMY, "economy"}, 
