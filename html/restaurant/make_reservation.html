@@ -78,19 +78,27 @@
                 </div>
             </div>
 
-            <!-- Hotelgast button -->
-            <div class="d-flex align-items-center gap-2 p-3 pb-1">
-                <button type="button" class="btn btn-primary btn-sm px-3">Hotelgast</button>
-            </div>
-
             <!-- Lower section: guest details + preview -->
             <div class="border-top mt-3 p-3 pb-4">
 
                 <div class="row g-4">
                     <div class="col-12 col-md-6">
-                        <div class="mb-3">
+                        <div class="row">
+                            <label for="hotelGuestSwitch" class="col-auto form-check-label small">Hotelgast: </label>
+                            <div class="col form-check form-switch">
+                                <input id="hotelGuestSwitch" class="form-check-input" type="checkbox" role="switch"
+                                    onchange="toggleHotelGuest()">
+                            </div>
+                        </div>
+                        <div class="mb-3" id="newGuestFields">
                             <label class="form-label small d-block mb-1">Naam</label>
                             <input type="text" class="form-control form-control-sm" id="inputName" onchange="updatePreview()">
+                        </div>
+                        <div class="mb-3" id="hotelGuestFields" style="display: none;">
+                            <label class="form-label small d-block mb-1">Selecteer Gast</label>
+                            <select class="form-select-sm col-12" id="selectHotelGuest" onchange="updatePreview()">
+                                <$guestOptions$>
+                            </select>
                         </div>
                         <div class="mb-3">
                             <label class="form-label small d-block mb-1">Dieet</label>
@@ -112,8 +120,8 @@
                                 Naam: <br>
                                 Tafels: <br>
                                 Hotelgast: Nee<br>
-                                Dieetrestricties: geen<br>
-                                Opmerkingen: geen
+                                Dieetrestricties: Geen<br>
+                                Opmerkingen: Geen
                             </div>
                         </div>
                     </div>
@@ -141,6 +149,10 @@
             const nameInput = document.getElementById("inputName");
             const dietTextarea = document.getElementById("inputDiet");
             const commentTextarea = document.getElementById("inputComment");
+            const hotelGuestSwitch = document.getElementById("hotelGuestSwitch")
+            const hotelGuestField = document.getElementById("hotelGuestFields")
+            const newGuestField = document.getElementById("newGuestFields")
+            const selectHotelGuest = document.getElementById("selectHotelGuest")
 
             let selectedTables = new Set();
 
@@ -265,9 +277,10 @@
                     duration: getSelectedDurationInHours(),
                     guestNum: parseInt(guestNumInput.value),
                     tables: Array.from(selectedTables), 
-                    name: nameInput.value, 
+                    name: getGuestName(), 
                     diet: dietTextarea.value,
-                    comment: commentTextarea.value
+                    comment: commentTextarea.value,
+                    isHotelGuest: hotelGuestSwitch.checked
                 };
 
                  // Check if current URL has a booking number parameter
@@ -316,11 +329,11 @@
                     Datum: ${startDateInput.value}<br>
                     Starttijd: ${startTimeSelect.value}<br>
                     Eindtijd: ${calculateEndTime()}<br>
-                    Naam: ${nameInput.value}<br>
+                    Naam: ${getGuestName()}<br>
                     Tafels: ${Array.from(selectedTables).join(", ")}<br>
-                    Hotelgast: Nee<br>
-                    Dieetrestricties: ${dietTextarea.value || "geen"}<br>
-                    Opmerkingen: ${commentTextarea.value || "geen"}
+                    Hotelgast: ${getHotelGuestValue()}<br>
+                    Dieetrestricties: ${dietTextarea.value || "Geen"}<br>
+                    Opmerkingen: ${commentTextarea.value || "Geen"}
                 `;
                 updateGuestCapacity();
             }
@@ -355,6 +368,25 @@
                     document.getElementById("tableSelectionHeader").textContent = "Selecteer een datum, begintijd en duur om beschikbare tafels te zien.";
                 }
                 //checkValidReservation();
+            }
+
+            function getHotelGuestValue() {
+                return hotelGuestSwitch.checked ? "Ja" : "Nee";
+            }
+
+            function getGuestName() {
+                return hotelGuestSwitch.checked ? selectHotelGuest.value : nameInput.value;
+            }
+
+            function toggleHotelGuest() {
+                if(hotelGuestSwitch.checked) {
+                    hotelGuestField.style.display = "block";
+                    newGuestField.style.display = "none";
+                } else {
+                    hotelGuestField.style.display = "none";
+                    newGuestField.style.display = "block";
+                }
+                updatePreview();
             }
 
         </script>
