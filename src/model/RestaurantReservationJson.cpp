@@ -21,7 +21,7 @@ RestaurantReservation RestaurantReservationJson::fromJSON(std::string reservatio
         .name = reservationJSON.at("name").get<std::string>(),
         .diet = reservationJSON.at("diet").get<std::string>(),
         .comments = reservationJSON.at("comment").get<std::string>(),
-        .HotelGuestId = -1, // Assuming no hotel guest by default
+        .isHotelGuest = reservationJSON.at("isHotelGuest").get<bool>(),
         .numberOfGuests = reservationJSON.at("guestNum").get<int>(),
         .startTime = selectedTime,
         .endTime = endTime,

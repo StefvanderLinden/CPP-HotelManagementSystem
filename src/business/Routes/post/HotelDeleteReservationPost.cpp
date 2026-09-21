@@ -33,6 +33,5 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelDeleteRe
         long bookingNumber = responseJSON.at("bookingNumber").get<long>();
 
         JSONHotelReservationRepository{}.remove(bookingNumber);
-        std::cout << "Deleted hotelreservation: " << bookingNumber << std::endl;
     };
 }

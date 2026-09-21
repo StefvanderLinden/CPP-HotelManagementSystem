@@ -1,11 +1,13 @@
 #include <vector>
 
+#include "business/Routes/post/HotelDeleteRoomPost.h"
 #include "httplib.h"
 
 #include "business/routes/IRoute.h"
 #include "business/routes/get/HotelMakeReservationPage.h"
 #include "business/routes/get/HotelEditReservationPage.h"
 #include "business/routes/get/HotelReservationsPage.h"
+#include "business/routes/get/hotelRoomsPage.h"
 #include "business/routes/get/elements/HotelRoomsSelection.h"
 #include "business/routes/post/HotelMakeReservationPost.h"
 #include "business/routes/post/HotelEditReservationPost.h"
@@ -19,6 +21,10 @@
 #include "business/routes/get/elements/RestaurantReservationDetails.h"
 #include "business/routes/post/RestaurantMakeReservationPost.h"
 #include "business/routes/post/RestaurantEditReservationPost.h"
+#include "business/Routes/get/RestaurantDashboardPage.h"
+#include "business/routes/get/elements/restaurant/RestaurantInsideReservationsDayTable.h"
+#include "business/routes/get/elements/restaurant/RestaurantOutsideReservationsDayTable.h"
+#include "business/routes/get/restaurant/RestaurantGetReservationJson.h"
 #include "business/routes/post/RestaurantDeleteReservationPost.h"
 
 #include "business/Routes/get/assets/ImageLogo.h"
@@ -29,12 +35,15 @@ int main() {
     routes.push_back(std::make_unique<HotelReservationsPage>());// /hotel/reservations
     routes.push_back(std::make_unique<HotelReservationTable>());// /hotel/reservations/elements/table
     routes.push_back(std::make_unique<HotelReservationDetails>());// /hotel/reservations/elements/details
+    routes.push_back(std::make_unique<HotelRoomsPage>());// /hotel/rooms
+    routes.push_back(std::make_unique<HotelRoomsTable>());// /hotel/rooms/elements/table
+    routes.push_back(std::make_unique<HotelRoomDetails>());// /hotel/rooms/elements/details
     routes.push_back(std::make_unique<HotelMakeReservationPage>());// /hotel/make_reservation
     routes.push_back(std::make_unique<HotelEditReservationPage>());// /hotel/edit_reservation
     routes.push_back(std::make_unique<HotelRoomsSelection>()); // /hotel/make_reservation/hotelrooms_table
     routes.push_back(std::make_unique<HotelMakeReservationPost>());// /post/hotel/make_reservation
     routes.push_back(std::make_unique<HotelEditReservationPost>());// /post/hotel/edit_reservation
-    routes.push_back(std::make_unique<HotelDeleteReservationPost>()); // //post/hotel/delete_reservation
+    routes.push_back(std::make_unique<HotelDeleteRoomPost>()); // //post/hotel/delete_room
     routes.push_back(std::make_unique<RestaurantMakeReservationPage>());// /restaurant/make_reservation
     routes.push_back(std::make_unique<RestaurantEditReservationPage>()); // /restaurant/edit_reservation
     routes.push_back(std::make_unique<RestaurantReservationsPage>());// /restaurant/reservations
@@ -45,6 +54,10 @@ int main() {
     routes.push_back(std::make_unique<RestaurantDeleteReservationPost>());// post/restaurant/delete_reservation
     routes.push_back(std::make_unique<RestaurantInsideTablesSelection>());// /restaurant/make_reservation/inside_tables
     routes.push_back(std::make_unique<RestaurantOutsideTablesSelection>());// /restaurant/make_reservation/outside_tables
+    routes.push_back(std::make_unique<RestaurantDashboardPage>());// /restaurant/dashboard
+    routes.push_back(std::make_unique<RestaurantInsideReservationsDayTable>());// /restaurant/dashboard/inside_tables
+    routes.push_back(std::make_unique<RestaurantOutsideReservationsDayTable>());// /restaurant/dashboard/outside_tables
+    routes.push_back(std::make_unique<RestaurantGetReservationJson>());// /restaurant/get_reservation_json
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 
     // instantiate http server
