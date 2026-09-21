@@ -41,7 +41,7 @@ json MolvenoUtil::restaurantReservationToJSON(const RestaurantReservation &reser
     std::string duration = (timeDifference == std::floor(timeDifference) ?  std::format("{:.0f}", timeDifference) : std::format("{:.1f}", timeDifference)) + " uur";
     return json{
         {"startDate", std::format("{:%Y-%m-%d}", reservation.date)},
-        {"startTime", std::format("{:02}:{:02}", reservation.startTime.hours().count(), reservation.startTime.minutes().count())},
+        {"startTime", MolvenoUtil::hh_mm_ssToString(reservation.startTime)},
         {"duration", duration},
         {"numberOfGuests", reservation.numberOfGuests},
         {"guestName", reservation.name},

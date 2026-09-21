@@ -53,3 +53,8 @@ double MolvenoUtil::timeDifferenceInHours(std::chrono::hh_mm_ss<std::chrono::min
     return double_hours(difference).count();
     
 }
+
+std::string MolvenoUtil::hh_mm_ssToString(std::chrono::hh_mm_ss<std::chrono::minutes> time)
+{
+    return std::format("{:02}:{:02}", time.hours().count(), time.minutes().count());
+}

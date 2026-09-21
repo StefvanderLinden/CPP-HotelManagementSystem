@@ -61,6 +61,7 @@ void JSONHotelRoomRepository::update(const HotelRoom &room) {
 }
 
 void JSONHotelRoomRepository::remove(int roomNumber) {
+    std::cout << "victor vlierbes en de hanekamhelden" << std::endl;
     auto hotelRoomsJson = MolvenoUtil::readJSONData(_FILEPATH);
     auto iterator = hotelRoomsJson.begin();
     auto roomFound = false;
