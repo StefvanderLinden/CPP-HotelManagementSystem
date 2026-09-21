@@ -19,6 +19,5 @@ private:
 
     GuestDetails details;
     GuestTable table;
-    std::unique_ptr<IGuestRepository> guestRepository =
-        std::make_unique<JSONGuestRepository>();
+    std::unique_ptr<IGuestRepository> guestRepository = std::make_unique<JSONGuestRepository>();
 };
