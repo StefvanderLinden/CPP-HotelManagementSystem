@@ -447,14 +447,20 @@
             }
 
             function isValidGuest() {
-                if(nameInput.value != "") {
-                    invalidGuestText.style.display = "None";
+                if(hotelGuestSwitch.checked){
                     return true;
                 }
                 else {
-                    invalidGuestText.style.display = "block";
-                    return false;
+                    if(nameInput.value != "") {
+                        invalidGuestText.style.display = "None";
+                        return true;
+                    }
+                    else {
+                        invalidGuestText.style.display = "block";
+                        return false;
+                    }
                 }
+            
             }
 
             function checkValidReservation() {
