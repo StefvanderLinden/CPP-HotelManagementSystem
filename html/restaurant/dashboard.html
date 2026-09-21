@@ -121,8 +121,13 @@
                     row.setAttribute('data-selected', String(!isSelected));
                     row.classList.toggle('table-primary');
 
-                    currently_selected_reservation_id = row.getAttribute('data-id');
-                    console.log('selectedReservation:', currently_selected_reservation_id);
+                    if (!isSelected) {
+                        currently_selected_reservation_id = row.getAttribute('data-id');
+                        console.log('selectedReservation:', currently_selected_reservation_id);
+                    } else {
+                        currently_selected_reservation_id = null;
+                        resetPreview();
+                    }
 
                     updatePreview();
                 });
@@ -164,7 +169,13 @@
 
                 document.getElementById("outsideTables").innerHTML = outsideTablesHTML;
                 addTableSelectionListeners();
-                previewDiv.innerHTML = `
+                resetPreview();
+            }
+            currently_selected_reservation_id = null;
+        }
+
+        function resetPreview() {
+            previewDiv.innerHTML = `
                     <h6 class="text-muted text-center">
                         Selecteer een reservering
                     </h6>
@@ -175,7 +186,6 @@
                     Dieetrestricties: <br>
                     Opmerkingen: 
                 `;
-            }
         }
 
         async function updatePreview() {
