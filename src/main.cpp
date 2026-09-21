@@ -22,6 +22,9 @@
 #include "business/routes/post/RestaurantMakeReservationPost.h"
 #include "business/routes/post/RestaurantEditReservationPost.h"
 #include "business/routes/post/RestaurantDeleteReservationPost.h"
+#include "business/routes/get/management/ManagementPage.h"
+#include "business/routes/get/management/AccountsElement.h"
+#include "business/routes/get/management/LogElement.h"
 
 #include "business/Routes/get/assets/ImageLogo.h"
 
@@ -50,6 +53,9 @@ int main() {
     routes.push_back(std::make_unique<RestaurantDeleteReservationPost>());// post/restaurant/delete_reservation
     routes.push_back(std::make_unique<RestaurantInsideTablesSelection>());// /restaurant/make_reservation/inside_tables
     routes.push_back(std::make_unique<RestaurantOutsideTablesSelection>());// /restaurant/make_reservation/outside_tables
+    routes.push_back(std::make_unique<ManagementPage>());// /management
+    routes.push_back(std::make_unique<AccountsElement>());// /management/accounts
+    routes.push_back(std::make_unique<LogElement>());// /management/log
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 
     // instantiate http server
