@@ -74,20 +74,8 @@
 
         <!-- Selected reservation + orders -->
         <div class="row g-3 mx-4 mt-3">
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-12">
                 <div class="bg-light border rounded-3 p-3 h-100 small lh-lg" id="previewDiv">
-                    Tafel 7: (Tafels 7 en 8)<br>
-                    Naam: Hendrix<br>
-                    Hotelgast: Ja<br>
-                    Starttijd: 18:00<br>
-                    Eindtijd: 20:30<br>
-                    Dieetrestricties: 1x gluten-allergie<br>
-                    Opmerkingen: geen
-                </div>
-            </div>
-            <div class="col-12 col-md-6">
-                <div class="bg-light border rounded-3 p-3 h-100 small lh-lg">
-                    <div class="text-secondary mb-2">Bestellingen:</div>
                 </div>
             </div>
         </div>
@@ -97,7 +85,6 @@
             <button type="button" class="btn btn-outline-primary px-4" onclick="onEditButtonClick()">Aanpassen</button>
             
             <div class="d-flex gap-2">
-                <button type="button" class="btn btn-primary px-4">Bestellen</button>
                 <button type="button" class="btn btn-primary px-4">Betalen</button>
             </div>
         </div>
@@ -177,6 +164,17 @@
 
                 document.getElementById("outsideTables").innerHTML = outsideTablesHTML;
                 addTableSelectionListeners();
+                previewDiv.innerHTML = `
+                    <h6 class="text-muted text-center">
+                        Selecteer een reservering
+                    </h6>
+                    Tafels: <br>
+                    Naam: <br>
+                    Starttijd: <br>
+                    Duur: <br>
+                    Dieetrestricties: <br>
+                    Opmerkingen: 
+                `;
             }
         }
 
@@ -186,7 +184,7 @@
                 Tafels: ${reservationJSON.tableList.join(", ")}<br>
                 Naam: ${reservationJSON.guestName}<br>
                 Starttijd: ${reservationJSON.startTime}<br>
-                Eindtijd: ${reservationJSON.duration}<br>
+                Duur: ${reservationJSON.duration}<br>
                 Dieetrestricties: ${reservationJSON.diet}<br>
                 Opmerkingen: ${reservationJSON.comments}
             `;

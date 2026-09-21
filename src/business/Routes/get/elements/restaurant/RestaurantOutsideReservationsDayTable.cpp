@@ -60,7 +60,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantOut
         std::string html = R"(
                 <thead>
                     <tr>
-                        <th class="sticky-top bg-light small">Binnen:</th>
+                        <th class="sticky-top bg-light small">Terras:</th>
                     </tr>
                 </thead>
                 <tbody>
