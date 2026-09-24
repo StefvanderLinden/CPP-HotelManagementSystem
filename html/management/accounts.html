@@ -1,1 +1,306 @@
-accounts
+<!-- edit password modal -->
+<div class="modal" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Wacthwoord bewerken</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- New account being created (hidden by default, interactive) -->
+                <div id="new-account-form" class="border border-primary rounded-3 p-2 mb-3">
+                    <div class="row g-2">
+                        <div class="col-3">
+                            <label class="form-label small text-secondary mb-1 d-block">Naam:</label>
+                            <input type="text" class="form-control form-control-sm mb-2" id="modal-name">
+                            <label class="form-label small text-secondary mb-1 d-block">Wachtwoord:</label>
+                            <input type="text" class="form-control form-control-sm" id="modal-password">
+                        </div>
+                        <div class="col-3">
+                            <div class="form-check form-switch mb-1">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-hotel-reservation-edit">
+                                <label class="form-check-label small">Hotel reservering bewerken</label>
+                            </div>
+                            <div class="form-check form-switch mb-1">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-hotel-reservation-delete">
+                                <label class="form-check-label small">Hotel reserveringverwijderen</label>
+                            </div>
+                            <div class="form-check form-switch mb-1">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-hotel-rooms-edit">
+                                <label class="form-check-label small">Hotel kamers bewerken</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-hotel-rooms-delete">
+                                <label class="form-check-label small">Hotel kamers verwijderen</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-view-log">
+                                <label class="form-check-label small">Log inzien</label>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="form-check form-switch mb-1">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-restaurant-reservation-edit">
+                                <label class="form-check-label small">restaurant reservering bewerken</label>
+                            </div>
+                            <div class="form-check form-switch mb-1">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-restaurant-reservation-delete">
+                                <label class="form-check-label small">restaurant reservering verwijderen</label></div>
+                            <div class="form-check form-switch mb-1">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-restaurant-guests-edit">
+                                <label class="form-check-label small">Gasten bewerken</label>
+                            </div>
+                            <div class="form-check form-switch mb-1">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-restaurant-guests-delete">
+                                <label class="form-check-label small">Gasten verwijderen</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-edit-password">
+                                <label class="form-check-label small">Wachtwoorden beheren</label>
+                            </div>
+                        </div>
+                        <div class="col-3 d-flex flex-column gap-2 justify-content-center">
+                            <button type="button" onclick="confirmAccount()"
+                                class="btn btn-primary btn-sm">Bevestig</button>
+                            <button type="button" onclick="closeForm()"
+                                class="btn btn-danger btn-sm">Annuleer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+
+<div class="d-flex justify-content-center p-4">
+
+    <div class="bg-white border rounded-3 shadow-sm p-3" style="width:1100px;">
+
+        <h1 class="text-center fw-normal mb-3 fs-3">Wachtwoorden Accounts</h1>
+
+        <button type="button" id="add-account-btn" class="btn btn-primary w-100 mb-3">+</button>
+
+        <!-- Existing account: spongebob -->
+        <div class="border rounded-3 p-2 mb-2">
+            <div class="row g-2">
+                <div class="col-3">
+                    <label class="form-label small text-secondary mb-1 d-block">Naam:</label>
+                    <input type="text" class="form-control form-control-sm mb-2 text-secondary" value="spongebob"
+                        disabled>
+                    <label class="form-label small text-secondary mb-1 d-block">Wachtwoord:</label>
+                    <input type="text" class="form-control form-control-sm text-secondary" value="8916" disabled>
+                </div>
+                <div class="col-3">
+                    <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox"
+                            role="switch" disabled><label class="form-check-label small text-secondary">Hotel
+                            reservering bewerken</label></div>
+                    <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox"
+                            role="switch" disabled><label class="form-check-label small text-secondary">Hotel
+                            reservering verwijderen</label></div>
+                    <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox"
+                            role="switch" disabled><label class="form-check-label small text-secondary">Hotel kamers
+                            bewerken</label></div>
+                    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch"
+                            disabled><label class="form-check-label small text-secondary">Hotel kamers
+                            verwijderen</label></div>
+                </div>
+                <div class="col-3">
+                    <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox"
+                            role="switch" checked disabled><label
+                            class="form-check-label small text-secondary">restaurant reservering bewerken</label>
+                    </div>
+                    <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox"
+                            role="switch" disabled><label class="form-check-label small text-secondary">restaurant
+                            reservering verwijderen</label></div>
+                    <div class="form-check form-switch mb-1"><input class="form-check-input" type="checkbox"
+                            role="switch" disabled><label class="form-check-label small text-secondary">Log
+                            inzien</label></div>
+                    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch"
+                            disabled><label class="form-check-label small text-secondary">Wachtwoorden
+                            beheren</label>
+                    </div>
+                </div>
+                <div class="col-3 d-flex flex-column gap-2 justify-content-center">
+                    <button type="button" id="edit-account-btn" class="btn btn-primary btn-sm"
+                        data-id="1">Bewerk</button>
+                    <button type="button" id="delete-account-btn" class="btn btn-danger btn-sm"
+                        data-id="1">Verwijder</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Existing account: Jane doe -->
+        <div class="account-card border rounded-3 p-2">
+            <div class="row g-2">
+                <div class="col-3">
+                    <label class="form-label small text-secondary mb-1 d-block">Naam:</label>
+                    <input type="text" class="name-input form-control form-control-sm mb-2 text-secondary" value="Jane doe" disabled>
+                    <label class="form-label small text-secondary mb-1 d-block">Wachtwoord:</label>
+                    <input type="text" class="password-input form-control form-control-sm text-secondary" value="2467" disabled>
+                </div>
+                <div class="col-3">
+                    <div class="form-check form-switch mb-1">
+                        <input class="hotel-reservation-edit form-check-input" type="checkbox" role="switch" disabled>
+                        <label class="form-check-label small text-secondary">Hotel reservering bewerken</label>
+                    </div>
+                    <div class="form-check form-switch mb-1">
+                        <input class="hotel-reservation-delete form-check-input" type="checkbox" role="switch" disabled>
+                        <label class="form-check-label small text-secondary">Hotel reservering verwijderen</label>
+                    </div>
+                    <div class="form-check form-switch mb-1">
+                        <input class="hotel-rooms-edit form-check-input" type="checkbox" role="switch" disabled checked>
+                        <label class="form-check-label small text-secondary">Hotel kamers bewerken</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="hotel-rooms-delete form-check-input" type="checkbox" role="switch" disabled>
+                        <label class="form-check-label small text-secondary">Hotel kamers verwijderen</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="view-log form-check-input" type="checkbox" role="switch" disabled>
+                        <label class="form-check-label small text-secondary">Log inzien</label>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="form-check form-switch mb-1">
+                        <input class="restaurant-reservation-edit form-check-input" type="checkbox" role="switch" disabled>
+                        <label class="form-check-label small text-secondary">restaurant reservering bewerken</label>
+                    </div>
+                    <div class="form-check form-switch mb-1">
+                        <input class="restaurant-reservation-delete form-check-input" type="checkbox" role="switch" disabled>
+                        <label class="form-check-label small text-secondary">restaurant reservering verwijderen</label></div>
+                    <div class="form-check form-switch mb-1">
+                        <input class="guests-edit form-check-input" type="checkbox" role="switch" disabled checked>
+                        <label class="form-check-label small text-secondary">Gasten Bewerken</label>
+                    </div>
+                    <div class="form-check form-switch mb-1">
+                        <input class="guests-delete form-check-input" type="checkbox" role="switch" disabled checked>
+                        <label class="form-check-label small text-secondary">Gasten Verwijderen</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="view-password form-check-input" type="checkbox" role="switch" disabled>
+                        <label class="form-check-label small text-secondary">Wachtwoorden beheren</label>
+                    </div>
+                </div>
+                <div class="col-3 d-flex flex-column gap-2 justify-content-center">
+                    <button type="button" id="edit-account-btn" class="btn btn-primary btn-sm"
+                        data-id="2">Bewerk</button>
+                    <button type="button" id="delete-account-btn" class="btn btn-danger btn-sm"
+                        data-id="2">Verwijder</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    // modal elements
+    const modalNameInput = document.getElementById("modal-name");
+    const modalPasswordInput = document.getElementById("modal-password");
+    const modalHotelReservationEdit = document.getElementById("modal-hotel-reservation-edit");
+    const modalHotelReservationDelete = document.getElementById("modal-hotel-reservation-delete");
+    const modalHotelRoomsEdit = document.getElementById("modal-hotel-rooms-edit");
+    const modalHotelRoomsDelete = document.getElementById("modal-hotel-rooms-delete");
+    const modalViewLog = document.getElementById("modal-view-log");
+    const modalRestaurantReservationEdit = document.getElementById("modal-restaurant-reservation-edit");
+    const modalRestaurantReservationDelete = document.getElementById("modal-restaurant-reservation-delete");
+    const modalGuestsEdit = document.getElementById("modal-restaurant-guests-edit");
+    const modalGuestsDelete = document.getElementById("modal-restaurant-guests-delete");
+    const modalViewPassword = document.getElementById("modal-edit-password");
+
+    const addBtn = document.getElementById('add-account-btn');
+    const form = document.getElementById('new-account-form');
+    const cancelBtn = document.getElementById('cancel-account-btn');
+    const confirmBtn = document.getElementById('confirm-account-btn');
+
+    // edit password modal
+    const modalEl = document.getElementById("editModal");
+    const bsModal = new bootstrap.Modal(modalEl);
+
+    let IS_EDITING = false;
+    let post_url = "/post/restaurant/make_reservation";
+
+
+    addBtn.addEventListener('click', () => {
+        newAccount();
+        // addBtn.disabled = true;
+    });
+
+    function closeForm() {
+        bsModal.hide();
+    }
+
+    
+
+    function confirmAccount() {
+        alert("TODO: save account");
+        closeForm();
+    }
+
+    function addButtonBehaviour() {
+        // add button behaviour
+        document.querySelectorAll('button[id="edit-account-btn"]').forEach(button => {
+            button.addEventListener('click', function (e) {
+                console.log("HI");
+                e.preventDefault();
+                // get id from button data attribute
+                const id = parseInt(button.dataset.id);
+
+                editAccount(id, button);
+            })
+        });
+    }
+
+    function newAccount() {
+        // clear all inputs in modal
+        modalNameInput.value = "";
+        modalPasswordInput.value = "";
+        modalHotelReservationEdit.checked = false;
+        modalHotelReservationDelete.checked = false;
+        modalHotelRoomsEdit.checked = false;
+        modalHotelRoomsDelete.checked = false;
+        modalViewLog.checked = false;
+        modalRestaurantReservationEdit.checked = false;
+        modalRestaurantReservationDelete.checked = false;
+        modalGuestsEdit.checked = false;
+        modalGuestsDelete.checked = false;
+        modalViewPassword.checked = false;
+
+        bsModal.show();
+    }
+
+    function editAccount(id, button) {
+        console.log("id: " + id);
+
+        // get account container parent element
+        const accountContainer = button.closest(".account-card");
+
+        // get name from account container
+        console.log(accountContainer.querySelector(".name-input").value);
+
+        modalNameInput.value = accountContainer.querySelector(".name-input").value;
+        modalPasswordInput.value = accountContainer.querySelector(".password-input").value;
+        modalHotelReservationEdit.checked = accountContainer.querySelector(".hotel-reservation-edit").checked;
+        modalHotelReservationDelete.checked = accountContainer.querySelector(".hotel-reservation-delete").checked;
+        modalHotelRoomsEdit.checked = accountContainer.querySelector(".hotel-rooms-edit").checked;
+        modalHotelRoomsDelete.checked = accountContainer.querySelector(".hotel-rooms-delete").checked;
+        modalViewLog.checked = accountContainer.querySelector(".view-log").checked;
+        modalRestaurantReservationEdit.checked = accountContainer.querySelector(".restaurant-reservation-edit").checked;
+        modalRestaurantReservationDelete.checked = accountContainer.querySelector(".restaurant-reservation-delete").checked;
+        modalGuestsEdit.checked = accountContainer.querySelector(".guests-edit").checked;
+        modalGuestsDelete.checked = accountContainer.querySelector(".guests-delete").checked;
+        modalViewPassword.checked = accountContainer.querySelector(".view-password").checked;
+
+        bsModal.show();
+
+    }
+
+    // when page loads (IIFE function to avoid polluting global scope)
+    (() => {
+        addButtonBehaviour();
+    })();
+
+</script>
