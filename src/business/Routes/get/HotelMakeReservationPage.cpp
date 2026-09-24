@@ -23,6 +23,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelMakeRese
         std::string html = PageBuilder()
             .withTemplate("../html/hotel/make_reservation.html")
             .fillPlaceHolders({
+                {"password_modal", MolvenoUtil::getStringFromFile("../html/passwordmodal.html")},
                 {"navbar", MolvenoUtil::getStringFromFile("../html/navigationBar.html")},
                 {"guestOptions", OptionsBuilder()
                     .withOptions(getGuestsOptions())

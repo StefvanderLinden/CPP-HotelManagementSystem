@@ -38,3 +38,14 @@ void AuthorizationCheck::logAuthorization(std::string message) {
     // TODO: implement
     std::cout << message << std::endl;
 }
+
+std::string AuthorizationCheck::getAuthorizationAccountName()
+{
+    auto accounts = JSONAuthorizationRepository{}.findAll();
+    for (auto &account : accounts) {
+        if (account.second.id == __ID) {
+            return account.second.user;
+        }
+    }
+    return "ERROR: no account found";
+}

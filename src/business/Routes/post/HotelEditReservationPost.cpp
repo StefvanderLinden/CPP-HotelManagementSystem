@@ -1,6 +1,8 @@
 #include "business/Routes/post/HotelEditReservationPost.h"
 #include "model/HotelReservationJson.h"
 #include "data/JSONHotelReservationRepository.h"
+#include "business/authorization/AuthorizationCheck.h"
+#include "json.hpp"
 
 RouteType HotelEditReservationPost::getRouteType()
 {
@@ -17,13 +19,29 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelEditRese
     return [](const httplib::Request& req, httplib::Response& res) {
         // Http request handling
 
-        // JSON body
-        std::string hotelReservationJSON = req.body;
+        // parse body into json object
+        nlohmann::json responseJSON = nlohmann::json::parse(req.body);
+
+        // get the password from the response json
+        std::string password = responseJSON.at("password").get<std::string>();
+
+        // make an authorization object to check if the password matches an account
+        auto authCheck = AuthorizationCheck{password, AuthorizationType::EDIT_RESERVATIONS};
+
+        // return an unauthorized message if the password doesn't match
+        if (!authCheck.isAuthorized())
+        {
+            res.set_content("Unauthorized", "text/plain");
+            return;
+        }
+
+        // get the reservation json from the response json
+        std::string hotelReservationJSON = responseJSON.at("reservation").dump();
 
         // turn JSON into HotelReservation Struct
         HotelReservation hotelReservation = HotelReservationJson::JSONToHotelReservation(hotelReservationJSON);
 
-        // TODO: save the hotel reservation
+        // update the hotel reservation
         JSONHotelReservationRepository{}.update(hotelReservation);
 
         std::cout << "updated hotelreservation: " << hotelReservation.bookingNumber << std::endl;
