@@ -7,7 +7,7 @@
 RouteType GuestDetails::getRouteType() { return RouteType::GET; }
 
 std::string GuestDetails::getPath() {
-    return "/guests/elements/details";
+    return "/guests/overview/elements/details";
 }
 
 std::function<void(const httplib::Request &, httplib::Response &)>
@@ -28,5 +28,9 @@ std::string GuestDetails::getDetails(int guestID) {
     replacements["surname"] = selected.surname;
     replacements["mailAddress"] = selected.mailAddress;
     replacements["homeAddress"] = selected.homeAddress;
-    replacements["phoneNum"] = selected.phoneNum;   
+    replacements["phoneNum"] = selected.phoneNum;
+
+    return pageBuilder.withTemplate("../html/Guests/Details.html")
+        .fillPlaceHolders(replacements)
+        .build();
 }

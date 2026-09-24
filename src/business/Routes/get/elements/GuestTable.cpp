@@ -5,7 +5,7 @@
 RouteType GuestTable::getRouteType() { return RouteType::GET; }
 
 std::string GuestTable::getPath() {
-    return "/guests/elements/table";
+    return "/guests/overview/elements/table";
 }
 
 std::function<void(const httplib::Request &, httplib::Response &)>
@@ -34,7 +34,7 @@ GuestTable::getHandler() {
         }
 
         res.set_content(
-            getTable(guests, selected, "/guests?selected=", sortColumn, ascending),
+            getTable(guests, selected, "/guests/overview?selected=", sortColumn, ascending),
             "text/html");
     };
 }

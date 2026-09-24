@@ -61,8 +61,8 @@ int main() {
     routes.push_back(std::make_unique<RestaurantInsideReservationsDayTable>());// /restaurant/dashboard/inside_tables
     routes.push_back(std::make_unique<RestaurantOutsideReservationsDayTable>());// /restaurant/dashboard/outside_tables
     routes.push_back(std::make_unique<RestaurantGetReservationJson>());// /restaurant/get_reservation_json
-    routes.push_back(std::make_unique<GuestOverviewPage>());// /guests
-    routes.push_back(std::make_unique<GuestTable>());// /guests/elements/table
+    routes.push_back(std::make_unique<GuestOverviewPage>());// /guests/overview
+    routes.push_back(std::make_unique<GuestTable>());// /guests/overview/elements/table
     routes.push_back(std::make_unique<GuestDetails>());// /guests/elements/details
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 

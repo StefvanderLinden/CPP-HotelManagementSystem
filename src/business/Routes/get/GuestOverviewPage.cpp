@@ -9,21 +9,21 @@
 
 RouteType GuestOverviewPage::getRouteType() { return RouteType::GET; }
 
-std::string GuestOverviewPage::getPath() { return "/guests"; }
+std::string GuestOverviewPage::getPath() { return "/guests/overview"; }
 
 std::function<void(const httplib::Request &, httplib::Response &)>
 GuestOverviewPage::getHandler() {
     return [&](const httplib::Request &req, httplib::Response &res) {
         PageBuilder pageBuilder;
-        pageBuilder.withTemplate("../html/guests.html");
+        pageBuilder.withTemplate("../html/guests/overview.html");
 
         std::unordered_map<std::string, std::string> htmlInserts;
         std::unordered_map<std::string, std::string> replacements;
         auto guests = guestRepository->findAll();
 
         selected = Guest{};
-        //std::string makeReservationLink = "/hotel/make_reservation";
-        //replacements["makeReservationLink"] = makeReservationLink;
+        // std::string newGuestLink = "/guests/new_guest";
+        // replacements["newGuestLink"] = newGuestLink;
         htmlInserts["guestDetails"] = R"(
         <div class="border rounded-3 p-3 h-100
                     d-flex align-items-center
@@ -35,7 +35,7 @@ GuestOverviewPage::getHandler() {
 
         </div>)";
     
-        std::string tableHtml = table.getTable(guests, -1, "/guests?guestID=", -1, false);
+        std::string tableHtml = table.getTable(guests, -1, "/guests/overview?guestID=", -1, false);
         htmlInserts["table"] = tableHtml;
         htmlInserts["navbar"] = MolvenoUtil::getStringFromFile("../html/navigationBar.html");
         pageBuilder.fillPlaceHolders(htmlInserts).fillPlaceHolders(replacements);

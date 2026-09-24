@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Overzicht gasten</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .sort-button {
+            border: none;
+            background: transparent;
+            padding: 4px 6px;
+            margin-left: 2px;
+            font-size: 0.9em;
+            line-height: 1;
+            color: #adb5bd;
+            cursor: pointer;
+        }
+
+        .sort-button:hover {
+            color: #495057;
+        }
+
+        .sort-button.active {
+            color: #0d6efd;
+        }
+    </style>
+</head>
+
+<body>
+    <$navbar$>
+        <div class="row g-3">
+
+            <div class="col-md-4" id="guest-details">
+                <$guestDetails$>
+            </div>
+
+            <div class="col-md-8">
+
+                <div class="row g-3">
+                    <input id="search" class="form-control"
+                        placeholder="Zoek hier gasten op naam of email">
+                </div>
+
+                <div id="gasten-table">
+                    <$table$>
+                </div>
+
+                <a href="<$newGuestLink$>" class="btn btn-primary w-100 mt-3">
+                    Nieuwe Gast
+                </a>
+
+            </div>
+
+        </div>
+
+</body>
+
+<script>
+    let busy = false;
+
+    function reload() {
+        window.location.replace("/guests/overview");
+    }
+
+    function addEditBehaviour() {
+        // ADD LOGIC TO EDIT guest BUTTON
+        document.getElementById("btnEditGuest").addEventListener("click", function (e) {
+            e.preventDefault();
+            const url = new URL("/guests/edit_guest", window.location.origin);
+            // Check if current URL has a guest ID parameter
+            let guestID = parseInt(document.getElementById("guestID").innerText);
+            url.searchParams.append("guestID", bookingNumber);
+
+            window.location.replace(url);
+        })
+    }
+
+    function addDeleteBehaviour() {
+        document.getElementById("btnDeleteGuest").addEventListener("click", function (e) {
+            e.preventDefault();
+            if (!busy) {
+                if (confirm("Weet je zeker dat je deze gast wil verwijderen?")) {
+                    busy = true;
+                    let bookingNumber = parseInt(document.getElementById("guestID").innerText);
+
+                    // POST JSON TO SERVER
+                    const response = fetch("/post/guests/delete_guest", {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json; charset=utf8'
+                        },
+                        body: JSON.stringify(guestID)
+                    })
+
+                    setTimeout(reload, 1000);
+                }
+            }
+        })
+    }
+
+    //table loading/sorting/selection
+    let tableState = {
+        search: "",
+        selected: null,
+        sortColumn: null,
+        ascending: true
+    };
+
+    async function loadTable() {
+        const params = new URLSearchParams();
+
+        if (tableState.search !== "") {
+            params.set("search", tableState.search);
+        }
+
+        if (tableState.selected !== null) {
+            params.set("selected", tableState.selected);
+        }
+
+        if (tableState.sortColumn !== null) {
+            params.set("sortColumn", tableState.sortColumn);
+            params.set("ascending", tableState.ascending);
+        }
+
+        const response = await fetch(
+            "/guests/overview/elements/table?" + params.toString()
+        );
+
+        document.getElementById("reserveringen-table").innerHTML =
+            await response.text();
+
+    }
+
+    const search = document.getElementById("search");
+
+    let timeout;
+
+    search.addEventListener("input", () => {
+        clearTimeout(timeout);
+
+        timeout = setTimeout(() => {
+            tableState.search = search.value;
+            loadTable();
+        }, 150);
+    });
+
+    document.addEventListener("click", (event) => {
+        const button = event.target.closest(".sort-button");
+
+        if (!button) {
+            return;
+        }
+
+        tableState.sortColumn = parseInt(button.dataset.column);
+        tableState.ascending = button.dataset.ascending === "true";
+
+        loadTable();
+    });
+
+    async function selectGuest(guestID) {
+
+        tableState.selected = guestID;
+
+        const detailsResponse = await fetch(
+            "/guests/overview/elements/details?guestID=" +
+            guestID
+        );
+
+        document.getElementById("guest-details").innerHTML =
+            await detailsResponse.text();
+
+        addEditBehaviour();
+        addDeleteBehaviour();
+
+        loadTable();
+    }
+
+</script>
+
+</html>
