@@ -85,6 +85,7 @@ int main() {
         }
     }
 
+    std::cout<< "App running on http://localhost:8080/home";
     // open server on localhost:8080
     svr.listen("0.0.0.0", 8080);
 }
