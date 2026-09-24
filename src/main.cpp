@@ -29,6 +29,7 @@
 #include "business/Routes/get/GuestOverviewPage.h"
 #include "business/Routes/get/elements/GuestTable.h"
 #include "business/Routes/get/elements/GuestDetails.h"
+#include "business/routes/get/HomePage.h"
 #include "business/routes/get/management/ManagementPage.h"
 #include "business/routes/get/management/AccountsElement.h"
 #include "business/routes/get/management/LogElement.h"
@@ -70,6 +71,7 @@ int main() {
     routes.push_back(std::make_unique<GuestOverviewPage>());// /guests/overview
     routes.push_back(std::make_unique<GuestTable>());// /guests/overview/elements/table
     routes.push_back(std::make_unique<GuestDetails>());// /guests/overview/elements/details
+    routes.push_back(std::make_unique<HomePage>());// /home
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 
     // instantiate http server
@@ -89,6 +91,7 @@ int main() {
         }
     }
 
+    std::cout<< "App running on http://localhost:8080/home";
     // open server on localhost:8080
     svr.listen("0.0.0.0", 8080);
 }
