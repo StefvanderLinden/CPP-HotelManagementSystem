@@ -12,8 +12,8 @@ std::function<void(const httplib::Request &, httplib::Response &)>
 GuestTable::getHandler() {
     return [&](const httplib::Request &req, httplib::Response &res) {
         int selected = -1;
-        int sortColumn = -1;
-        bool ascending = false;
+        int sortColumn = 0;
+        bool ascending = true;
 
         if (req.has_param("selected")) {
             selected = std::stoi(req.get_param_value("selected"));

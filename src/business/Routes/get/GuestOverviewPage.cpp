@@ -35,7 +35,7 @@ GuestOverviewPage::getHandler() {
 
         </div>)";
     
-        std::string tableHtml = table.getTable(guests, -1, "/guests/overview?guestID=", -1, false);
+        std::string tableHtml = table.getTable(guests, -1, "/guests/overview?guestID=", 0, true);
         htmlInserts["table"] = tableHtml;
         htmlInserts["navbar"] = MolvenoUtil::getStringFromFile("../html/navigationBar.html");
         pageBuilder.fillPlaceHolders(htmlInserts).fillPlaceHolders(replacements);

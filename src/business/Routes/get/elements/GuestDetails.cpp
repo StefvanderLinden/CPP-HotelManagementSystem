@@ -22,7 +22,7 @@ std::string GuestDetails::getDetails(int guestID) {
     Guest selected = guestRepository->findByGuestId(guestID);
     PageBuilder pageBuilder;
     std::unordered_map<std::string, std::string> replacements;
-    replacements["guestID"] = selected.id;
+    replacements["guestID"] = std::to_string(guestID);
     replacements["idType"] = EnumToString::getIDTypeString(selected.idType);
     replacements["firstName"] = selected.firstName;
     replacements["surname"] = selected.surname;

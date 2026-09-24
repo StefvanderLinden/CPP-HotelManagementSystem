@@ -110,6 +110,7 @@
 
     async function loadTable() {
         const params = new URLSearchParams();
+        console.log(tableState.sortColumn);
 
         if (tableState.search !== "") {
             params.set("search", tableState.search);
@@ -128,9 +129,8 @@
             "/guests/overview/elements/table?" + params.toString()
         );
 
-        document.getElementById("reserveringen-table").innerHTML =
+        document.getElementById("gasten-table").innerHTML =
             await response.text();
-
     }
 
     const search = document.getElementById("search");
