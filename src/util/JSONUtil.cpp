@@ -3,6 +3,9 @@
 #include <string>
 #include <fstream>
 #include "util/FormatUtil.h"
+#include "model/AuthorizationAccount.h"
+#include "data/JSONAuthorizationRepository.h"
+#include <set>
 
 using json = nlohmann::json;
 
@@ -48,4 +51,22 @@ json MolvenoUtil::restaurantReservationToJSON(const RestaurantReservation &reser
         {"diet", reservation.diet},
         {"comments", reservation.comments},
         {"tableList", reservation.tableList}};
+}
+
+AuthorizationAccount MolvenoUtil::jsonToNewAuthorizationAccount(const json &accountJSON)
+{
+    return AuthorizationAccount{
+        .id = JSONAuthorizationRepository{}.getNewId(),
+        .password = accountJSON.at("password").get<std::string>(),
+        .user = accountJSON.at("user").get<std::string>(),
+        .authorizations = accountJSON.at("authorizations").get<std::set<AuthorizationType>>()};
+}
+
+AuthorizationAccount MolvenoUtil::jsonToExistingAuthorizationAccount(const json &accountJSON)
+{
+    return AuthorizationAccount{
+        .id = accountJSON.at("id").get<long>(),
+        .password = accountJSON.at("password").get<std::string>(),
+        .user = accountJSON.at("user").get<std::string>(),
+        .authorizations = accountJSON.at("authorizations").get<std::set<AuthorizationType>>()};
 }
