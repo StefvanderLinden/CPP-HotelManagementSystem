@@ -29,6 +29,7 @@
 </head>
 
 <body>
+    <$password_modal$>
     <$navbar$>
         <div class="row g-3">
 
@@ -58,8 +59,6 @@
 </body>
 
 <script>
-    let busy = false;
-
     function reload() {
         window.location.replace("/guests/overview");
     }
@@ -71,7 +70,7 @@
             const url = new URL("/guests/edit_guest", window.location.origin);
             // Check if current URL has a guest ID parameter
             let guestID = parseInt(document.getElementById("guestID").innerText);
-            url.searchParams.append("guestID", bookingNumber);
+            url.searchParams.append("guestID", guestID);
 
             window.location.replace(url);
         })
@@ -80,24 +79,38 @@
     function addDeleteBehaviour() {
         document.getElementById("btnDeleteGuest").addEventListener("click", function (e) {
             e.preventDefault();
-            if (!busy) {
-                if (confirm("Weet je zeker dat je deze gast wil verwijderen?")) {
-                    busy = true;
-                    let bookingNumber = parseInt(document.getElementById("guestID").innerText);
-
-                    // POST JSON TO SERVER
-                    const response = fetch("/post/guests/delete_guest", {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json; charset=utf8'
-                        },
-                        body: JSON.stringify(guestID)
-                    })
-
-                    setTimeout(reload, 1000);
-                }
-            }
+            delete_guest();
         })
+    }
+
+    async function delete_guest() {
+        let guestID = parseInt(document.getElementById("guestID").innerText);
+        console.log("test");
+
+        // Ask for password, if not given cancel the request
+        password = await askPassword();
+        if (password == "-1") {
+            return;
+        }
+
+        // POST JSON TO SERVER
+        const response = await fetch("/post/guests/delete_guest", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json; charset=utf8'
+            },
+            body: JSON.stringify({
+                password: password,
+                guestID: guestID
+            })
+        })
+
+        if (await response.text() == "Unauthorized") {
+            alert("Incorrect password!");
+            return;
+        } else {
+            setTimeout(reload, 1000);
+        }
     }
 
     //table loading/sorting/selection
