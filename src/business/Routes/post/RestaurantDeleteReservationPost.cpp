@@ -1,5 +1,7 @@
 #include "business/Routes/post/RestaurantDeleteReservationPost.h"
 #include "data/JSONRestaurantReservationRepository.h"
+#include "business/authorization/AuthorizationCheck.h"
+#include "json.hpp"
 
 RouteType RestaurantDeleteReservationPost::getRouteType() {
     return RouteType::POST;
@@ -11,7 +13,23 @@ std::string RestaurantDeleteReservationPost::getPath() {
 
 std::function<void(const httplib::Request &, httplib::Response &)> RestaurantDeleteReservationPost::getHandler() {
     return [](const httplib::Request &req, httplib::Response &res) {
-        long bookingNumber = std::stoi(req.body);
+        // parse body into json object
+        nlohmann::json responseJSON = nlohmann::json::parse(req.body);
+
+        // get the password from the response json
+        std::string password = responseJSON.at("password").get<std::string>();
+
+        // make an authorization object to check if the password matches an account
+        auto authCheck = AuthorizationCheck{password, AuthorizationType::EDIT_RESERVATIONS};
+
+        // return an unauthorized message if the password doesn't match
+        if (!authCheck.isAuthorized()) {
+            res.set_content("Unauthorized", "text/plain");
+            return;
+        }
+
+        // get the booking number from the response json
+        long bookingNumber = responseJSON.at("bookingNumber").get<long>();
 
         JSONRestaurantReservationRepository{}.remove(bookingNumber);
         std::cout << "Deleted restaurantreservation: " << bookingNumber << std::endl;

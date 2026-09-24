@@ -13,6 +13,6 @@ std::string ImageLogo::getPath()
 std::function<void(const httplib::Request &, httplib::Response &)> ImageLogo::getHandler()
 {
     return [](const auto& req, auto& res) {
-        res.set_file_content("../assets/PlaceholderLogo.png", "image/png");
+        res.set_file_content("../assets/MolvenoLogo.png", "image/png");
     };
 }

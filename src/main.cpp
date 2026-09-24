@@ -29,6 +29,9 @@
 #include "business/Routes/get/GuestOverviewPage.h"
 #include "business/Routes/get/elements/GuestTable.h"
 #include "business/Routes/get/elements/GuestDetails.h"
+#include "business/routes/get/management/ManagementPage.h"
+#include "business/routes/get/management/AccountsElement.h"
+#include "business/routes/get/management/LogElement.h"
 
 #include "business/Routes/get/assets/ImageLogo.h"
 
@@ -57,13 +60,16 @@ int main() {
     routes.push_back(std::make_unique<RestaurantDeleteReservationPost>());// post/restaurant/delete_reservation
     routes.push_back(std::make_unique<RestaurantInsideTablesSelection>());// /restaurant/make_reservation/inside_tables
     routes.push_back(std::make_unique<RestaurantOutsideTablesSelection>());// /restaurant/make_reservation/outside_tables
+    routes.push_back(std::make_unique<ManagementPage>());// /management
+    routes.push_back(std::make_unique<AccountsElement>());// /management/accounts
+    routes.push_back(std::make_unique<LogElement>());// /management/log
     routes.push_back(std::make_unique<RestaurantDashboardPage>());// /restaurant/dashboard
     routes.push_back(std::make_unique<RestaurantInsideReservationsDayTable>());// /restaurant/dashboard/inside_tables
     routes.push_back(std::make_unique<RestaurantOutsideReservationsDayTable>());// /restaurant/dashboard/outside_tables
     routes.push_back(std::make_unique<RestaurantGetReservationJson>());// /restaurant/get_reservation_json
     routes.push_back(std::make_unique<GuestOverviewPage>());// /guests/overview
     routes.push_back(std::make_unique<GuestTable>());// /guests/overview/elements/table
-    routes.push_back(std::make_unique<GuestDetails>());// /guests/elements/details
+    routes.push_back(std::make_unique<GuestDetails>());// /guests/overview/elements/details
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 
     // instantiate http server

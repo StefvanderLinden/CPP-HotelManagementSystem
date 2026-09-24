@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Make Reservation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-body-secondary">
+    <$navbar$>
+
+    <nav class="navbar navbar-expand-sm  px-3 py-0" style="background-color: #bbd8ee;"> <!--- sub nav bar --->
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="loadAccountsPage()">accounts</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="loadLogPage()">log</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div id="subpage_container"></div>
+
+    <script>
+        const subpageContainer = document.getElementById("subpage_container");
+
+        const accountsElementUrl = new URL("/management/accounts", window.location.origin);
+        const logElementUrl = new URL("/management/log", window.location.origin);
+
+        async function loadSubPage(url) {
+            const responseInside = await fetch(url);
+                    
+            if (!responseInside.ok) {
+                throw new Error(`HTTP error! Status: ${responseInside.status}`);
+            }
+
+            const subpageHTML = await responseInside.text();
+
+            subpageContainer.innerHTML = subpageHTML;
+        }
+
+        function loadAccountsPage() {
+            loadSubPage(accountsElementUrl);
+        }
+
+        function loadLogPage() {
+            loadSubPage(logElementUrl);
+        }
+    </script>
+
+</body>
+
+</html>

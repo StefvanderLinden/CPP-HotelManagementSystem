@@ -29,6 +29,7 @@
 </head>
 
 <body>
+    <$password_modal$>
     <$navbar$>
         <div class="row g-3">
 
@@ -57,8 +58,6 @@
 </body>
 
 <script>
-    let busy = false;
-
     function reload() {
         window.location.replace("/hotel/reservations");
     }
@@ -80,25 +79,37 @@
     function addDeleteBehaviour() {
         document.getElementById("btnDeleteReservation").addEventListener("click", function (e) {
             e.preventDefault();
-            console.log("HI");
-            if (!busy) {
-                if (confirm("Weet je zeker dat je deze reservering wil verwijderen?")) {
-                    busy = true;
-                    let bookingNumber = parseInt(document.getElementById("bookingNumber").innerText);
-
-                    // POST JSON TO SERVER
-                    const response = fetch("/post/hotel/delete_reservation", {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json; charset=utf8'
-                        },
-                        body: JSON.stringify(bookingNumber)
-                    })
-
-                    setTimeout(reload, 1000);
-                }
-            }
+            deleteReservation();
         })
+    }
+
+    async function deleteReservation() {
+        let bookingNumber = parseInt(document.getElementById("bookingNumber").innerText);
+
+        // Ask for password, if not given cancel the request
+        password = await askPassword();
+        if (password == "-1") {
+            return;
+        }
+
+        // POST JSON TO SERVER
+        const response = await fetch("/post/hotel/delete_reservation", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json; charset=utf8'
+            },
+            body: JSON.stringify({
+                password: password,
+                bookingNumber: bookingNumber
+            })
+        })
+
+        if (await response.text() == "Unauthorized") {
+            alert("Incorrect password!");
+            return;
+        } else {
+            setTimeout(reload, 1000);
+        }
     }
 
     //table loading/sorting/selection
