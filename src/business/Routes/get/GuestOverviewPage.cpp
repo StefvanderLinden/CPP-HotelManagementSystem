@@ -22,8 +22,8 @@ GuestOverviewPage::getHandler() {
         auto guests = guestRepository->findAll();
 
         selected = Guest{};
-        // std::string newGuestLink = "/guests/new_guest";
-        // replacements["newGuestLink"] = newGuestLink;
+        std::string newGuestLink = "/guests/new_guest";
+        replacements["newGuestLink"] = newGuestLink;
         htmlInserts["guestDetails"] = R"(
         <div class="border rounded-3 p-3 h-100
                     d-flex align-items-center

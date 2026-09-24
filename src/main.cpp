@@ -29,7 +29,9 @@
 #include "business/Routes/get/GuestOverviewPage.h"
 #include "business/Routes/get/elements/GuestTable.h"
 #include "business/Routes/get/elements/GuestDetails.h"
-#include "business/Routes/post/DeleteGuest.h"
+#include "business/Routes/post/DeleteGuestPost.h"
+#include "business/Routes/get/NewGuestPage.h"
+#include "business/Routes/post/NewGuestPost.h"
 #include "business/routes/get/HomePage.h"
 #include "business/routes/get/management/ManagementPage.h"
 #include "business/routes/get/management/AccountsElement.h"
@@ -73,6 +75,8 @@ int main() {
     routes.push_back(std::make_unique<GuestTable>());// /guests/overview/elements/table
     routes.push_back(std::make_unique<GuestDetails>());// /guests/overview/elements/details
     routes.push_back(std::make_unique<DeleteGuestPost>()); // /post/guests/delete_guest
+    routes.push_back(std::make_unique<NewGuestPage>());    // /guests/new_guest
+    routes.push_back(std::make_unique<NewGuestPost>()); // /post/guests/new_guest
     routes.push_back(std::make_unique<HomePage>());// /home
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 

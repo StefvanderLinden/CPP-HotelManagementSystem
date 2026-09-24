@@ -31,31 +31,27 @@
 <body>
     <$password_modal$>
     <$navbar$>
-        <div class="row g-3">
+    <div class="row g-3">
 
-            <div class="col-md-4" id="guest-details">
-                <$guestDetails$>
-            </div>
-
-            <div class="col-md-8">
-
-                <div class="row g-3">
-                    <input id="search" class="form-control"
-                        placeholder="Zoek hier gasten op naam of email">
-                </div>
-
-                <div id="gasten-table">
-                    <$table$>
-                </div>
-
-                <a href="<$newGuestLink$>" class="btn btn-primary w-100 mt-3">
-                    Nieuwe Gast
-                </a>
-
-            </div>
-
+        <div class="col-md-4" id="guest-details">
+            <$guestDetails$>
         </div>
 
+        <div class="col-md-8">
+            <div class="row g-3">
+                <input id="search" class="form-control"
+                    placeholder="Zoek hier gasten op naam of email">
+            </div>
+
+            <div id="gasten-table">
+                <$table$>
+            </div>
+
+            <a href="<$newGuestLink$>" class="btn btn-primary w-100 mt-3">
+                Nieuwe Gast
+            </a>
+        </div>
+    </div>
 </body>
 
 <script>
