@@ -41,6 +41,8 @@ HotelReservationsPage::getHandler() {
     htmlInserts["table"] = tableHtml;
     htmlInserts["navbar"] =
         MolvenoUtil::getStringFromFile("../html/navigationBar.html");
+    htmlInserts["password_modal"] =
+        MolvenoUtil::getStringFromFile("../html/passwordmodal.html");
     pageBuilder.fillPlaceHolders(htmlInserts).fillPlaceHolders(replacements);
     res.set_content(pageBuilder.build(), "text/html");
   };

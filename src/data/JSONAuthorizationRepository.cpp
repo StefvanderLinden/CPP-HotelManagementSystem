@@ -8,7 +8,8 @@ JSONAuthorizationRepository::JSONAuthorizationRepository()
 {
     if(!std::ifstream{_FILEPATH}){
         auto fileToMake = std::ofstream{_FILEPATH};
-        fileToMake << "[\n \n]\n" << std::endl;
+        auto defaultAuthorizationAccounts = MolvenoUtil::readJSONData("../assets/presets/default_authorization_repository.json");
+        fileToMake << defaultAuthorizationAccounts << std::endl;
         fileToMake.close();
     }
 }

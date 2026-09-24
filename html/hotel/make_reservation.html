@@ -9,6 +9,7 @@
 </head>
 
 <body>
+    <$password_modal$>
     <$navbar$>
         <div class="container pb-3 pt-5">
             <div class="text-center pb-2">
@@ -318,8 +319,6 @@
         return (total_price + breakfast_price_total) * reservationDuration;
     }
 
-    let busy = false;
-
     // url to save the reservation to (will be changed on edit mode)
     let post_url = "/post/hotel/make_reservation";
 
@@ -332,48 +331,63 @@
         // Disable default behaviour of sending a multipartform
         e.preventDefault();
 
-        if (!busy) {
-            busy = true;
-            const formData = new FormData(e.target);
-            const data = {};
+        saveReservation(e);
+    })
 
-            for (const [key, value] of formData.entries()) {
-                if (key == "phone_number") {
-                    data[key] = value;
-                    continue;
-                }
-                if (value === "true") {
-                    data[key] = true;
-                } else if (value === "false") {
-                    data[key] = false;
-                } else if (!isNaN(value) && value.trim() !== "") {
-                    data[key] = Number(value); // Converts numeric strings to actual numbers
-                } else {
-                    data[key] = value;
-                }
-            }
+    async function saveReservation(form) {
+        const formData = new FormData(form.target);
+        const data = {};
 
-            data.rooms = [...selected_rows];
-            data.total_price = getTotalPrice();
-            if (bookingNumToAdd > 0) {
-                data.bookingNumber = bookingNumToAdd;
+        for (const [key, value] of formData.entries()) {
+            if (key == "phone_number") {
+                data[key] = value;
+                continue;
             }
-            if (guestIdToAdd > 0) {
-                data.guestID = guestIdToAdd;
+            if (value === "true") {
+                data[key] = true;
+            } else if (value === "false") {
+                data[key] = false;
+            } else if (!isNaN(value) && value.trim() !== "") {
+                data[key] = Number(value); // Converts numeric strings to actual numbers
+            } else {
+                data[key] = value;
             }
+        }
 
-            // POST JSON TO SERVER
-            const response = fetch(post_url, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json; charset=utf8'
-                },
-                body: JSON.stringify(data)
+        data.rooms = [...selected_rows];
+        data.total_price = getTotalPrice();
+        if (bookingNumToAdd > 0) {
+            data.bookingNumber = bookingNumToAdd;
+        }
+        if (guestIdToAdd > 0) {
+            data.guestID = guestIdToAdd;
+        }
+
+        // Ask for password, if not given cancel the request
+        password = await askPassword();
+        if (password == "-1") {
+            return;
+        }
+
+        // POST JSON TO SERVER
+        const response = await fetch(post_url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json; charset=utf8'
+            },
+            body: JSON.stringify({
+                password: password, 
+                reservation: data
             })
+        })
 
+        if (await response.text() == "Unauthorized") {
+            alert("Incorrect password!");
+            return;
+        } else {
             setTimeout(reload, 1000)
         }
-    })
+    }
 
     function reload() {
         window.location.replace("/hotel/reservations");

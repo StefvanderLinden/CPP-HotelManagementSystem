@@ -24,6 +24,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantMak
             .withTemplate("../html/restaurant/make_reservation.html")
             .fillPlaceHolders({
                 {"navbar", MolvenoUtil::getStringFromFile("../html/navigationBar.html")},
+                {"password_modal", MolvenoUtil::getStringFromFile("../html/passwordmodal.html")},
                 {"guestOptions", OptionsBuilder()
                     .withOptions(getGuestsOptions())
                     .build()
