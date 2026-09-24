@@ -32,17 +32,34 @@
         const logElementUrl = new URL("/management/log", window.location.origin);
 
         async function loadSubPage(url) {
-            const responseInside = await fetch(url);
-                    
-            if (!responseInside.ok) {
-                throw new Error(`HTTP error! Status: ${responseInside.status}`);
+
+            // ask for password
+            password = await askPassword();
+            if (password == "-1") {
+                return;
             }
 
-            const subpageHTML = await responseInside.text();
+            const responseInside = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ password: password })
+            });
 
-            const fragment = document.createRange().createContextualFragment(subpageHTML);
+            let responseText = await responseInside.text();
 
-            subpageContainer.replaceChildren(fragment);
+            if (responseText == "Unauthorized") {
+                alert("Incorrect password!");
+                return;
+            } else {
+                const subpageHTML = responseText;
+
+                const fragment = document.createRange().createContextualFragment(subpageHTML);
+
+                subpageContainer.replaceChildren(fragment);
+            }
+            
         }
 
         function loadAccountsPage() {
