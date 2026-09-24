@@ -27,6 +27,7 @@ HotelReservation HotelReservationJson::JSONToHotelReservation(std::string reserv
             }
             else{
                 std::cout << "guest email not found (" << guestData << ")" << std::endl;
+                guestID = -1;
             }
         }
         else

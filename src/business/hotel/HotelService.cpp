@@ -9,20 +9,20 @@
 
 std::unordered_map<int, HotelRoom> HotelService::getAvailableHotelRoomsDuring(std::chrono::year_month_day selectedStartDate, std::chrono::year_month_day selectedEndDate, int reservationToExclude)
 {
-    auto reservations = JSONHotelReservationRepository{}.findAll();
+    /*auto reservations = JSONHotelReservationRepository{}.findAll();
 
     if (reservationToExclude != -1) {
         reservations.erase(reservationToExclude);
-    }
+    }*/
 
-    std::set<int> blockedRooms;
+    std::set<int> blockedRooms = getUnavailableHotelRoomsDuring(selectedStartDate, selectedEndDate, reservationToExclude);
     
     // add rooms to blockedrooms if reservation overlaps given time range
-    for (const auto& [resNum, reservation] : reservations) {
+    /*for (const auto& [resNum, reservation] : reservations) {
         if (selectedStartDate <= reservation.endDate && reservation.startDate <= selectedEndDate) {
             blockedRooms.insert(reservation.roomList.begin(), reservation.roomList.end());
         }
-    }
+    }*/
 
     auto hotelRooms = JSONHotelRoomRepository{}.findAll();
 
@@ -59,4 +59,47 @@ std::string HotelService::getHtmlTableFromHotelrooms(std::unordered_map<int, Hot
     });
 
     return tableBuilder.withHeaders(headers).withData(data).build();
+}
+
+bool HotelService::isValidReservation(const HotelReservation &reservation, std::string& invalidResOutputMessage, long reservationToExclude)
+{
+    //check rooms
+    std::set<int> blockedRooms = getUnavailableHotelRoomsDuring(reservation.startDate, reservation.endDate, reservationToExclude);
+
+    for (auto& blockedRoom : blockedRooms) {
+        for(auto& reservationRooms : reservation.roomList){
+            if(blockedRoom == reservationRooms){
+                invalidResOutputMessage = "invalid rooms selected";
+                return false;
+            }
+        }
+    }
+
+    //check guest id
+    if(reservation.contactGuestID == -1){
+        invalidResOutputMessage = "invalid guest selected";
+        return false;
+    }
+
+    return true;
+}
+
+std::set<int> HotelService::getUnavailableHotelRoomsDuring(std::chrono::year_month_day startDate, std::chrono::year_month_day endDate, long reservationToExclude)
+{
+    auto reservations = JSONHotelReservationRepository{}.findAll();
+
+    if (reservationToExclude != -1) {
+        reservations.erase(reservationToExclude);
+    }
+
+    std::set<int> blockedRooms;
+    
+    // add rooms to blockedrooms if reservation overlaps given time range
+    for (const auto& [resNum, reservation] : reservations) {
+        if (startDate <= reservation.endDate && reservation.startDate <= endDate) {
+            blockedRooms.insert(reservation.roomList.begin(), reservation.roomList.end());
+        }
+    }
+
+    return blockedRooms;
 }

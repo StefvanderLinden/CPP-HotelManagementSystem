@@ -3,6 +3,7 @@
 #include "data/JSONHotelReservationRepository.h"
 #include "business/authorization/AuthorizationCheck.h"
 #include "json.hpp"
+#include "business/hotel/HotelService.h"
 
 RouteType HotelEditReservationPost::getRouteType()
 {
@@ -40,6 +41,13 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelEditRese
 
         // turn JSON into HotelReservation Struct
         HotelReservation hotelReservation = HotelReservationJson::JSONToHotelReservation(hotelReservationJSON);
+
+        std::string invalidResOutputMessage{};
+        if(!HotelService{}.isValidReservation(hotelReservation, invalidResOutputMessage, hotelReservation.bookingNumber)){
+            res.status = httplib::StatusCode::Conflict_409;
+            res.set_content(invalidResOutputMessage, "text/plain");
+            return;
+        }
 
         // update the hotel reservation
         JSONHotelReservationRepository{}.update(hotelReservation);

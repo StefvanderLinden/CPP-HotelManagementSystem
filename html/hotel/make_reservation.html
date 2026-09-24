@@ -384,6 +384,13 @@
         if (await response.status == 401){//Unauthorized
             alert("Incorrect password!");
             return;
+        } else if(response.status == 409) {//Conflict
+            const message = await response.text();
+            if(message == "invalid rooms selected"){
+                onDateChange();
+            }
+            alert(message);
+            return;
         } else {
             setTimeout(reload, 1000)
         }
