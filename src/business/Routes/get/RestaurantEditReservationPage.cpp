@@ -22,7 +22,10 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantEdi
         // Get reservation form html from file
         std::string html = PageBuilder()
             .withTemplate("../html/restaurant/make_reservation.html")
-            .fillPlaceHolders({{"navbar", MolvenoUtil::getStringFromFile("../html/navigationBar.html")}})
+            .fillPlaceHolders({
+                {"navbar", MolvenoUtil::getStringFromFile("../html/navigationBar.html")}, 
+                {"password_modal", MolvenoUtil::getStringFromFile("../html/passwordmodal.html")}
+            })
             .build();
         html += "<script>";
 
