@@ -31,7 +31,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantEdi
         // return an unauthorized message if the password doesn't match
         if (!authCheck.isAuthorized())
         {
-            res.set_content("Unauthorized", "text/plain");
+            res.status = httplib::StatusCode::Unauthorized_401;
             return;
         }
 

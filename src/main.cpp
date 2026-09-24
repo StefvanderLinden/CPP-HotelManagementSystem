@@ -47,6 +47,7 @@ int main() {
     routes.push_back(std::make_unique<HotelRoomsSelection>()); // /hotel/make_reservation/hotelrooms_table
     routes.push_back(std::make_unique<HotelMakeReservationPost>());// /post/hotel/make_reservation
     routes.push_back(std::make_unique<HotelEditReservationPost>());// /post/hotel/edit_reservation
+    routes.push_back(std::make_unique<HotelDeleteReservationPost>());// /post/hotel/delete_reservation
     routes.push_back(std::make_unique<HotelDeleteRoomPost>()); // //post/hotel/delete_room
     routes.push_back(std::make_unique<RestaurantMakeReservationPage>());// /restaurant/make_reservation
     routes.push_back(std::make_unique<RestaurantEditReservationPage>()); // /restaurant/edit_reservation
