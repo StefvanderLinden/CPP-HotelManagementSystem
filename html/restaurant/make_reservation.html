@@ -323,6 +323,10 @@
                 if (await response.status == 401){//Unauthorized
                     alert("Incorrect password!");
                     return;
+                } else if(response.status == 409) {//Conflict
+                    onTimeChange();
+                    alert(await response.text());
+                    return;
                 } else {
                     setTimeout(redirectToReservations, 1000); // Redirect after 1 second
                 }

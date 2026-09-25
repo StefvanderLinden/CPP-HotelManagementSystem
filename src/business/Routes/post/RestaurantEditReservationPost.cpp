@@ -3,6 +3,7 @@
 #include "data/JSONRestaurantReservationRepository.h"
 #include "business/authorization/AuthorizationCheck.h"
 #include "json.hpp"
+#include "business/restaurant/RestaurantService.h"
 
 RouteType RestaurantEditReservationPost::getRouteType()
 {
@@ -40,6 +41,14 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantEdi
 
         // turn JSON into RestaurantReservation Struct
         RestaurantReservation restaurantReservation = RestaurantReservationJson::fromJSON(restaurantReservationJSON);
+
+        // validation
+        std::string invalidResOutputMessage{};
+        if(!RestaurantService{}.isValidReservation(restaurantReservation, invalidResOutputMessage)){
+            res.status = httplib::StatusCode::Conflict_409;
+            res.set_content(invalidResOutputMessage, "text/plain");
+            return;
+        }
 
         // update the restaurant reservation
         JSONRestaurantReservationRepository{}.update(restaurantReservation);

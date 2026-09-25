@@ -42,6 +42,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelEditRese
         // turn JSON into HotelReservation Struct
         HotelReservation hotelReservation = HotelReservationJson::JSONToHotelReservation(hotelReservationJSON);
 
+        // validation
         std::string invalidResOutputMessage{};
         if(!HotelService{}.isValidReservation(hotelReservation, invalidResOutputMessage, hotelReservation.bookingNumber)){
             res.status = httplib::StatusCode::Conflict_409;

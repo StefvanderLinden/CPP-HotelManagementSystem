@@ -9,20 +9,7 @@
 
 std::unordered_map<int, HotelRoom> HotelService::getAvailableHotelRoomsDuring(std::chrono::year_month_day selectedStartDate, std::chrono::year_month_day selectedEndDate, int reservationToExclude)
 {
-    /*auto reservations = JSONHotelReservationRepository{}.findAll();
-
-    if (reservationToExclude != -1) {
-        reservations.erase(reservationToExclude);
-    }*/
-
     std::set<int> blockedRooms = getUnavailableHotelRoomsDuring(selectedStartDate, selectedEndDate, reservationToExclude);
-    
-    // add rooms to blockedrooms if reservation overlaps given time range
-    /*for (const auto& [resNum, reservation] : reservations) {
-        if (selectedStartDate <= reservation.endDate && reservation.startDate <= selectedEndDate) {
-            blockedRooms.insert(reservation.roomList.begin(), reservation.roomList.end());
-        }
-    }*/
 
     auto hotelRooms = JSONHotelRoomRepository{}.findAll();
 
@@ -69,7 +56,7 @@ bool HotelService::isValidReservation(const HotelReservation &reservation, std::
     for (auto& blockedRoom : blockedRooms) {
         for(auto& reservationRooms : reservation.roomList){
             if(blockedRoom == reservationRooms){
-                invalidResOutputMessage = "invalid rooms selected";
+                invalidResOutputMessage = "invalid room(s) selected";
                 return false;
             }
         }
