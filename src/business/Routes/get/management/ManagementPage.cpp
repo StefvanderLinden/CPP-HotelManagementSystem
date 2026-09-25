@@ -22,7 +22,8 @@ std::function<void(const httplib::Request &, httplib::Response &)> ManagementPag
         std::string html = PageBuilder()
             .withTemplate("../html/management/management.html")
             .fillPlaceHolders({
-                {"navbar", MolvenoUtil::getStringFromFile("../html/navigationBar.html")},
+                {"password_modal", MolvenoUtil::getStringFromFile("../html/passwordmodal.html")},
+                {"navbar", MolvenoUtil::getStringFromFile("../html/navigationBar.html")}
             })
             .build();
 

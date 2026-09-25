@@ -4,9 +4,16 @@
         "password": "1234",
         "user": "admin",
         "authorizations": [
-            "edit_prices",
-            "edit_reservations",
-            "edit_guests"
+            "hotel_reservation_edit",
+            "hotel_reservation_delete",
+            "hotel_rooms_edit",
+            "hotel_rooms_delete",
+            "view_log",
+            "restaurant_reservation_edit",
+            "restaurant_reservation_delete",
+            "guests_edit",
+            "guests_delete",
+            "edit_password"
         ]
     }
 ]

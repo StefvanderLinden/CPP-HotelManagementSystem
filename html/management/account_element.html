@@ -1,0 +1,70 @@
+{% if rows %}
+{% for row in rows %}
+<!-- Existing account: Jane doe -->
+<div class="account-card border rounded-3 p-2">
+    <div class="row g-2">
+        <div class="col-3">
+            <label class="form-label small text-secondary mb-1 d-block">Naam:</label>
+            <input type="text" class="name-input form-control form-control-sm mb-2 text-secondary" value="{{ row.user }}"
+                disabled>
+            <label class="form-label small text-secondary mb-1 d-block">Wachtwoord:</label>
+            <input type="text" class="password-input form-control form-control-sm text-secondary" value="{{ row.password }}" disabled>
+        </div>
+        <div class="col-3">
+            <div class="form-check form-switch mb-1">
+                <input class="hotel-reservation-edit form-check-input" type="checkbox" role="switch" disabled {{
+                    row.hotel_reservation_edit }}>
+                <label class="form-check-label small text-secondary">Hotel reservering bewerken</label>
+            </div>
+            <div class="form-check form-switch mb-1">
+                <input class="hotel-reservation-delete form-check-input" type="checkbox" role="switch" disabled {{
+                    row.hotel_reservation_delete }}>
+                <label class="form-check-label small text-secondary">Hotel reservering verwijderen</label>
+            </div>
+            <div class="form-check form-switch mb-1">
+                <input class="hotel-rooms-edit form-check-input" type="checkbox" role="switch" disabled {{
+                    row.hotel_rooms_edit }}>
+                <label class="form-check-label small text-secondary">Hotel kamers bewerken</label>
+            </div>
+            <div class="form-check form-switch">
+                <input class="hotel-rooms-delete form-check-input" type="checkbox" role="switch" disabled {{
+                    row.hotel_rooms_delete }}>
+                <label class="form-check-label small text-secondary">Hotel kamers verwijderen</label>
+            </div>
+            <div class="form-check form-switch">
+                <input class="view-log form-check-input" type="checkbox" role="switch" disabled {{ row.view_log }}>
+                <label class="form-check-label small text-secondary">Log inzien</label>
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="form-check form-switch mb-1">
+                <input class="restaurant-reservation-edit form-check-input" type="checkbox" role="switch" disabled {{ row.restaurant_reservation_edit }}>
+                <label class="form-check-label small text-secondary">restaurant reservering bewerken</label>
+            </div>
+            <div class="form-check form-switch mb-1">
+                <input class="restaurant-reservation-delete form-check-input" type="checkbox" role="switch" disabled {{ row.restaurant_reservation_delete }}>
+                <label class="form-check-label small text-secondary">restaurant reservering verwijderen</label>
+            </div>
+            <div class="form-check form-switch mb-1">
+                <input class="guests-edit form-check-input" type="checkbox" role="switch" disabled {{ row.guests_edit }}>
+                <label class="form-check-label small text-secondary">Gasten Bewerken</label>
+            </div>
+            <div class="form-check form-switch mb-1">
+                <input class="guests-delete form-check-input" type="checkbox" role="switch" disabled {{ row.guests_delete }}>
+                <label class="form-check-label small text-secondary">Gasten Verwijderen</label>
+            </div>
+            <div class="form-check form-switch">
+                <input class="edit-password form-check-input" type="checkbox" role="switch" disabled {{ row.edit_password }}>
+                <label class="form-check-label small text-secondary">Wachtwoorden beheren</label>
+            </div>
+        </div>
+        <div class="col-3 d-flex flex-column gap-2 justify-content-center">
+            <button type="button" id="edit-account-btn" class="btn btn-primary btn-sm" data-id="{{ row.id }}">Bewerk</button>
+            <button type="button" id="delete-account-btn" class="btn btn-danger btn-sm" data-id="{{ row.id }}">Verwijder</button>
+        </div>
+    </div>
+</div>
+
+
+{% endfor %}
+{% endif %}

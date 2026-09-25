@@ -5,9 +5,11 @@
     <title>Make Reservation</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
 </head>
 
 <body class="bg-body-secondary">
+    <$password_modal$>
     <$navbar$>
 
     <nav class="navbar navbar-expand-sm  px-3 py-0" style="background-color: #bbd8ee;"> <!--- sub nav bar --->
@@ -30,15 +32,34 @@
         const logElementUrl = new URL("/management/log", window.location.origin);
 
         async function loadSubPage(url) {
-            const responseInside = await fetch(url);
-                    
-            if (!responseInside.ok) {
-                throw new Error(`HTTP error! Status: ${responseInside.status}`);
+
+            // ask for password
+            password = await askPassword();
+            if (password == "-1") {
+                return;
             }
 
-            const subpageHTML = await responseInside.text();
+            const responseInside = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ password: password })
+            });
 
-            subpageContainer.innerHTML = subpageHTML;
+            let responseText = await responseInside.text();
+
+            if (responseText == "Unauthorized") {
+                alert("Incorrect password!");
+                return;
+            } else {
+                const subpageHTML = responseText;
+
+                const fragment = document.createRange().createContextualFragment(subpageHTML);
+
+                subpageContainer.replaceChildren(fragment);
+            }
+            
         }
 
         function loadAccountsPage() {
