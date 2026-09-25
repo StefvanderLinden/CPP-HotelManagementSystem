@@ -41,7 +41,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> EditAccountPo
         // update account
         JSONAuthorizationRepository{}.update(account);
 
-        std::cout << "account updated: " << account.id << std::endl;
+        authCheck.logAuthorization("updated account: " + account.user);
 
         res.set_content("Account updated", "text/plain");
     };

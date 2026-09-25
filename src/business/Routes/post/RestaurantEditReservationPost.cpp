@@ -53,6 +53,6 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantEdi
         // update the restaurant reservation
         JSONRestaurantReservationRepository{}.update(restaurantReservation);
 
-        std::cout << "updated restaurantreservation: " << restaurantReservation.id << std::endl;
+        authCheck.logAuthorization("edited restaurant reservation: " + std::to_string(restaurantReservation.id));
     };
 }

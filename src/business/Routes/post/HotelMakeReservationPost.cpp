@@ -53,7 +53,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelMakeRese
         // TODO: save the hotel reservation
         JSONHotelReservationRepository{}.save(hotelReservation);
 
-        std::cout << "saved hotelreservation: " << hotelReservation.bookingNumber << std::endl;
+        authCheck.logAuthorization("made hotel reservation: " + std::to_string(hotelReservation.bookingNumber));
         res.set_content("saved hotelreservation", "text/plain");
     };
 }

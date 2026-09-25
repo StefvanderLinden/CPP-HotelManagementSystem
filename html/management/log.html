@@ -1,1 +1,17 @@
-log
+<table>
+    <tbody>
+        {% for log in logData %}
+        <tr>
+            <td>{{ log }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+    // when page loads (IIFE function to avoid polluting global scope)
+    (() => {
+        const container = document.getElementById("subpage_container");
+        container.scrollTop = container.scrollHeight;
+    })();    
+</script>

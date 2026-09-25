@@ -54,6 +54,6 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantMak
         // Save the reservation
         JSONRestaurantReservationRepository{}.save(restaurantReservation);
 
-        std::cout << "Saved restaurant reservation: " << restaurantReservation.id << std::endl;
+        authCheck.logAuthorization("made restaurant reservation: " + std::to_string(restaurantReservation.id));
     };
 }
