@@ -3,6 +3,7 @@
 #include "business/authorization/AuthorizationCheck.h"
 #include "util/JSONUtil.h"
 #include "json.hpp"
+#include "business/authorization/AuthorizationService.h"
 
 RouteType EditAccountPost::getRouteType()
 {
@@ -28,7 +29,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> EditAccountPo
         auto authCheck = AuthorizationCheck{password, AuthorizationType::EDIT_PASSWORD};
 
         if (!authCheck.isAuthorized()) {
-            res.set_content("Unauthorized", "text/plain");
+            res.status = httplib::StatusCode::Unauthorized_401;
             return;
         }
 
@@ -37,6 +38,14 @@ std::function<void(const httplib::Request &, httplib::Response &)> EditAccountPo
 
         // turn json into account object
         auto account = MolvenoUtil::jsonToExistingAuthorizationAccount(json.at("account"));
+
+        // validation
+        std::string invalidResOutputMessage{};
+        if(!AuthorizationService{}.isValidAccount(account, invalidResOutputMessage)){
+            res.status = httplib::StatusCode::Conflict_409;
+            res.set_content(invalidResOutputMessage, "text/plain");
+            return;
+        }
 
         // update account
         JSONAuthorizationRepository{}.update(account);

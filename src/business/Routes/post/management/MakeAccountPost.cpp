@@ -3,6 +3,7 @@
 #include "json.hpp"
 #include "util/JSONUtil.h"
 #include "data/JSONAuthorizationRepository.h"
+#include "business/authorization/AuthorizationService.h"
 
 RouteType MakeAccountPost::getRouteType()
 {
@@ -31,7 +32,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> MakeAccountPo
         // return an unauthorized message if the password doesn't match
         if (!authCheck.isAuthorized())
         {
-            res.set_content("Unauthorized", "text/plain"); // TODO: change to 401
+            res.status = httplib::StatusCode::Unauthorized_401;
             return;
         }
 
@@ -40,6 +41,14 @@ std::function<void(const httplib::Request &, httplib::Response &)> MakeAccountPo
 
         // turn JSON into Account Struct
         auto account = MolvenoUtil::jsonToNewAuthorizationAccount(accountJSON);
+
+        // validation
+        std::string invalidResOutputMessage{};
+        if(!AuthorizationService{}.isValidAccount(account, invalidResOutputMessage)){
+            res.status = httplib::StatusCode::Conflict_409;
+            res.set_content(invalidResOutputMessage, "text/plain");
+            return;
+        }
 
         // save the account
         JSONAuthorizationRepository{}.save(account);

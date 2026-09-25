@@ -149,8 +149,12 @@
             body: JSON.stringify(data)
         })
 
-        if (await response.text() == "Unauthorized") {
+        if (await response.status == 401) {//Unauthorized
             alert("Incorrect password!");
+            return;
+        } else if(response.status == 409) {//Conflict
+            const message = await response.text();
+            alert(message);
             return;
         } else {
             closeForm();
