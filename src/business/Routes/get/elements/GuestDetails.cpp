@@ -1,6 +1,7 @@
 #include "business/Routes/get/elements/GuestDetails.h"
 #include "presentation/htmlBuilders/PageBuilder.h"
 #include "presentation/htmlBuilders/TableBuilder.h"
+#include "business/guests/GuestService.h"
 #include "util/EnumToString.h"
 #include <unordered_map>
 
@@ -29,6 +30,10 @@ std::string GuestDetails::getDetails(int guestID) {
     replacements["mailAddress"] = selected.mailAddress;
     replacements["homeAddress"] = selected.homeAddress;
     replacements["phoneNum"] = selected.phoneNum;
+
+    std::string comingReservations = GuestService{}.getComingReservations(selected.id);
+    replacements["reservations"] = comingReservations.empty() ? "geen" : comingReservations;
+
 
     return pageBuilder.withTemplate("../html/Guests/Details.html")
         .fillPlaceHolders(replacements)
