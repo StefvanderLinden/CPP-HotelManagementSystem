@@ -17,10 +17,10 @@ std::function<void(const httplib::Request &, httplib::Response &)> NewGuestPost:
         nlohmann::json responseJSON = nlohmann::json::parse(req.body);
 
         std::string password = responseJSON.at("password").get<std::string>();
-        auto authCheck = AuthorizationCheck{password, AuthorizationType::EDIT_GUESTS};
+        auto authCheck = AuthorizationCheck{password, AuthorizationType::GUESTS_EDIT};
 
         if (!authCheck.isAuthorized()) {
-            res.set_content("Unauthorized", "text/plain");
+            res.status = httplib::StatusCode::Unauthorized_401;
             return;
         }
 
@@ -28,8 +28,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> NewGuestPost:
         Guest newGuest = GuestJson::JSONToGuest(guestJSON);
 
         JSONGuestRepository{}.save(newGuest);
-
-        std::cout << "saved guest: " << newGuest.id << std::endl;
+        authCheck.logAuthorization("created new guest: " + std::to_string(newGuest.id));
         res.set_content("saved guest", "text/plain");
     };
 }

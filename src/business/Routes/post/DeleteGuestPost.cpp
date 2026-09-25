@@ -14,26 +14,18 @@ std::string DeleteGuestPost::getPath() {
 
 std::function<void(const httplib::Request &, httplib::Response &)> DeleteGuestPost::getHandler() {
     return [](const httplib::Request &req, httplib::Response &res) {
-        // parse body into json object
         nlohmann::json responseJSON = nlohmann::json::parse(req.body);
 
-        std::cout << responseJSON << std::endl;
-
-        // get the password from the response json
         std::string password = responseJSON.at("password").get<std::string>();
+        auto authCheck = AuthorizationCheck{password, AuthorizationType::GUESTS_DELETE};
 
-        // make an authorization object to check if the password matches an account
-        auto authCheck = AuthorizationCheck{password, AuthorizationType::EDIT_GUESTS};
-
-        // return an unauthorized message if the password doesn't match
         if (!authCheck.isAuthorized()) {
-            res.set_content("Unauthorized", "text/plain");
+            res.status = httplib::StatusCode::Unauthorized_401;
             return;
         }
 
-        // get the booking number from the response json
         long guestID = responseJSON.at("guestID").get<long>();
-
         JSONGuestRepository{}.remove(guestID);
+        authCheck.logAuthorization("deleted guest: " + std::to_string(guestID));
     };
 }

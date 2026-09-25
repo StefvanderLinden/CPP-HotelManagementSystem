@@ -98,7 +98,7 @@
             })
         })
 
-        if (await response.text() == "Unauthorized") {
+        if (await response.status == 401) {
             alert("Incorrect password!");
             return;
         } else {
