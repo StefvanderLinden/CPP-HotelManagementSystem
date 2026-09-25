@@ -50,7 +50,8 @@ json MolvenoUtil::restaurantReservationToJSON(const RestaurantReservation &reser
         {"guestName", reservation.name},
         {"diet", reservation.diet},
         {"comments", reservation.comments},
-        {"tableList", reservation.tableList}};
+        {"tableList", reservation.tableList},
+        {"isHotelGuest", reservation.isHotelGuest}};
 }
 
 AuthorizationAccount MolvenoUtil::jsonToNewAuthorizationAccount(const json &accountJSON)
