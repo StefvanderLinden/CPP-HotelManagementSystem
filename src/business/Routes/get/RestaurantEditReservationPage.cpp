@@ -1,8 +1,10 @@
 #include "business/Routes/get/RestaurantEditReservationPage.h"
 #include "presentation/htmlBuilders/PageBuilder.h"
+#include "presentation/htmlBuilders/OptionsBuilder.h"
 #include "util/FileUtil.h"
 #include "util/JSONUtil.h"
 #include "data/JSONRestaurantReservationRepository.h"
+#include "data/JSONGuestRepository.h"
 
 RouteType RestaurantEditReservationPage::getRouteType()
 {
@@ -16,7 +18,7 @@ std::string RestaurantEditReservationPage::getPath()
 
 std::function<void(const httplib::Request &, httplib::Response &)> RestaurantEditReservationPage::getHandler()
 {
-    return [](const auto& req, auto& res){
+    return [&](const auto& req, auto& res){
         // Http request handling
 
         // Get reservation form html from file
@@ -24,7 +26,11 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantEdi
             .withTemplate("../html/restaurant/make_reservation.html")
             .fillPlaceHolders({
                 {"navbar", MolvenoUtil::getStringFromFile("../html/navigationBar.html")}, 
-                {"password_modal", MolvenoUtil::getStringFromFile("../html/passwordmodal.html")}
+                {"password_modal", MolvenoUtil::getStringFromFile("../html/passwordmodal.html")},
+                {"guestOptions", OptionsBuilder()
+                    .withOptions(getGuestsOptions())
+                    .build()
+                }
             })
             .build();
         html += "<script>";
@@ -46,4 +52,18 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantEdi
 
         res.set_content(html, "text/html");
     };
+}
+
+std::vector<std::string> RestaurantEditReservationPage::getGuestsOptions()
+{
+    std::unordered_map<long, Guest> guests = JSONGuestRepository{}.findAll();
+    std::vector<std::string> guestOptions{};
+    std::transform(
+        guests.begin(), guests.end(),
+        std::back_inserter(guestOptions),
+        [](const auto &guest)
+        {
+            return guest.second.firstName + " " + guest.second.surname;
+        });
+    return guestOptions;
 }

@@ -18,7 +18,6 @@ date_input.value = reservation_data.startDate;
 start_time_input.value = reservation_data.startTime;
 duration_input.value = reservation_data.duration;
 guest_num_input.value = reservation_data.numberOfGuests;
-name_input.value = reservation_data.guestName;
 diet_input.value = reservation_data.diet;
 comments_textarea_input.value = reservation_data.comments;
 
@@ -38,6 +37,15 @@ onTimeChange().then(() => {
   });
   updatePreview();
 });
+
+// select guest
+if(reservation_data.isHotelGuest){
+  hotelGuestSwitch.checked = true;
+  toggleHotelGuest();
+  selectHotelGuest.value = reservation_data.guestName;
+} else{
+  name_input.value = reservation_data.guestName;
+}
 
 
 
