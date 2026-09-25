@@ -22,8 +22,8 @@ GuestOverviewPage::getHandler() {
         auto guests = guestRepository->findAll();
 
         selected = Guest{};
-        // std::string newGuestLink = "/guests/new_guest";
-        // replacements["newGuestLink"] = newGuestLink;
+        std::string newGuestLink = "/guests/new_guest";
+        replacements["newGuestLink"] = newGuestLink;
         htmlInserts["guestDetails"] = R"(
         <div class="border rounded-3 p-3 h-100
                     d-flex align-items-center
@@ -34,10 +34,10 @@ GuestOverviewPage::getHandler() {
             </h5>
 
         </div>)";
-    
-        std::string tableHtml = table.getTable(guests, -1, "/guests/overview?guestID=", 0, true);
-        htmlInserts["table"] = tableHtml;
+
+        htmlInserts["table"] = table.getTable(guests, -1, "/guests/overview?guestID=", 0, true);
         htmlInserts["navbar"] = MolvenoUtil::getStringFromFile("../html/navigationBar.html");
+        htmlInserts["password_modal"] = MolvenoUtil::getStringFromFile("../html/passwordmodal.html");
         pageBuilder.fillPlaceHolders(htmlInserts).fillPlaceHolders(replacements);
         res.set_content(pageBuilder.build(), "text/html");
     };
