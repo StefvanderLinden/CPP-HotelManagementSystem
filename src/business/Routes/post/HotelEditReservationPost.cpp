@@ -44,6 +44,6 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelEditRese
         // update the hotel reservation
         JSONHotelReservationRepository{}.update(hotelReservation);
 
-        std::cout << "updated hotelreservation: " << hotelReservation.bookingNumber << std::endl;
+        authCheck.logAuthorization("edited hotel reservation: " + std::to_string(hotelReservation.bookingNumber));
     };
 }
