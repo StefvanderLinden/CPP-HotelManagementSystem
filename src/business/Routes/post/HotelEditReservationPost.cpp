@@ -3,6 +3,7 @@
 #include "data/JSONHotelReservationRepository.h"
 #include "business/authorization/AuthorizationCheck.h"
 #include "json.hpp"
+#include "business/hotel/HotelService.h"
 
 RouteType HotelEditReservationPost::getRouteType()
 {
@@ -31,7 +32,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelEditRese
         // return an unauthorized message if the password doesn't match
         if (!authCheck.isAuthorized())
         {
-            res.set_content("Unauthorized", "text/plain");
+            res.status = httplib::StatusCode::Unauthorized_401;
             return;
         }
 
@@ -40,6 +41,14 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelEditRese
 
         // turn JSON into HotelReservation Struct
         HotelReservation hotelReservation = HotelReservationJson::JSONToHotelReservation(hotelReservationJSON);
+
+        // validation
+        std::string invalidResOutputMessage{};
+        if(!HotelService{}.isValidReservation(hotelReservation, invalidResOutputMessage, hotelReservation.bookingNumber)){
+            res.status = httplib::StatusCode::Conflict_409;
+            res.set_content(invalidResOutputMessage, "text/plain");
+            return;
+        }
 
         // update the hotel reservation
         JSONHotelReservationRepository{}.update(hotelReservation);

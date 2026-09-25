@@ -3,6 +3,7 @@
 #include "data/JSONRestaurantReservationRepository.h"
 #include "business/authorization/AuthorizationCheck.h"
 #include "json.hpp"
+#include "business/restaurant/RestaurantService.h"
 
 RouteType RestaurantMakeReservationPost::getRouteType()
 {
@@ -32,7 +33,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantMak
         // return an unauthorized message if the password doesn't match
         if (!authCheck.isAuthorized())
         {
-            res.set_content("Unauthorized", "text/plain");
+            res.status = httplib::StatusCode::Unauthorized_401;
             return;
         }
         
@@ -41,6 +42,14 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantMak
 
         // turn JSON into RestaurantReservation Struct
         RestaurantReservation restaurantReservation = RestaurantReservationJson::fromJSON(restaurantReservationJSON);
+
+        // validation
+        std::string invalidResOutputMessage{};
+        if(!RestaurantService{}.isValidReservation(restaurantReservation, invalidResOutputMessage)){
+            res.status = httplib::StatusCode::Conflict_409;
+            res.set_content(invalidResOutputMessage, "text/plain");
+            return;
+        }
 
         // Save the reservation
         JSONRestaurantReservationRepository{}.save(restaurantReservation);
