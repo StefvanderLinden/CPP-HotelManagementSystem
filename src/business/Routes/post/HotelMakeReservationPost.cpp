@@ -25,7 +25,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelMakeRese
         std::string password = responseJSON.at("password").get<std::string>();
 
         // make an authorization object to check if the password matches an account
-        auto authCheck = AuthorizationCheck{password, AuthorizationType::EDIT_RESERVATIONS};
+        auto authCheck = AuthorizationCheck{password, AuthorizationType::HOTEL_RESERVATION_EDIT};
 
         // return an unauthorized message if the password doesn't match
         if (!authCheck.isAuthorized())

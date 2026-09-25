@@ -2,6 +2,7 @@
 #include <fstream>
 #include "model/AuthorizationEnums.h"
 #include "util/JSONUtil.h"
+#include <set>
 
 JSONAuthorizationRepository::JSONAuthorizationRepository()
    : _FILEPATH{"../assets/authorization_repository.json"} 
@@ -25,12 +26,11 @@ json JSONAuthorizationRepository::accountToJson(const AuthorizationAccount &acco
 }
 
 AuthorizationAccount JSONAuthorizationRepository::jsonToAccount(const json &account) {
-    return {
-        account["id"].get<long>(),
-        account["password"].get<std::string>(),
-        account["user"].get<std::string>(),
-        account["authorizations"].get<std::vector<AuthorizationType>>()
-    };
+    return AuthorizationAccount{
+        .id = account.at("id").get<long>(),
+        .password = account.at("password").get<std::string>(),
+        .user = account.at("user").get<std::string>(),
+        .authorizations = account.at("authorizations").get<std::set<AuthorizationType>>()};
 }
 
 void JSONAuthorizationRepository::save(const AuthorizationAccount &account) {

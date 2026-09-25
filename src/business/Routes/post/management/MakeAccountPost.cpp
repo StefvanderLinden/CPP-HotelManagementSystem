@@ -1,0 +1,50 @@
+#include "business/routes/post/management/MakeAccountPost.h"
+#include "business/authorization/AuthorizationCheck.h"
+#include "json.hpp"
+#include "util/JSONUtil.h"
+#include "data/JSONAuthorizationRepository.h"
+
+RouteType MakeAccountPost::getRouteType()
+{
+    return RouteType::POST;
+}
+
+std::string MakeAccountPost::getPath()
+{
+    return std::string("/post/management/make_account");
+}
+
+std::function<void(const httplib::Request &, httplib::Response &)> MakeAccountPost::getHandler()
+{
+    return [](const httplib::Request& req, httplib::Response& res) {
+        // Http request handling
+
+        // parse body into json object
+        nlohmann::json responseJSON = nlohmann::json::parse(req.body);
+
+        // get the password from the response json
+        std::string password = responseJSON.at("password").get<std::string>();
+
+        // make an authorization object to check if the password matches an account
+        auto authCheck = AuthorizationCheck{password, AuthorizationType::EDIT_PASSWORD};
+
+        // return an unauthorized message if the password doesn't match
+        if (!authCheck.isAuthorized())
+        {
+            res.set_content("Unauthorized", "text/plain"); // TODO: change to 401
+            return;
+        }
+
+        // get the account json from the response json
+        json accountJSON = responseJSON.at("account");
+
+        // turn JSON into Account Struct
+        auto account = MolvenoUtil::jsonToNewAuthorizationAccount(accountJSON);
+
+        // save the account
+        JSONAuthorizationRepository{}.save(account);
+
+        std::cout << "saved account: " << account.id << std::endl;
+        res.set_content("saved account", "text/plain");
+    };
+}

@@ -38,6 +38,10 @@
 #include "business/routes/get/management/ManagementPage.h"
 #include "business/routes/get/management/AccountsElement.h"
 #include "business/routes/get/management/LogElement.h"
+#include "business/routes/post/management/DeleteAccountPost.h"
+#include "business/routes/post/management/EditAccountPost.h"
+#include "business/routes/get/management/AccountListElements.h"
+#include "business/routes/post/management/MakeAccountPost.h"
 
 #include "business/Routes/get/assets/ImageLogo.h"
 
@@ -73,6 +77,10 @@ int main() {
     routes.push_back(std::make_unique<RestaurantInsideReservationsDayTable>());// /restaurant/dashboard/inside_tables
     routes.push_back(std::make_unique<RestaurantOutsideReservationsDayTable>());// /restaurant/dashboard/outside_tables
     routes.push_back(std::make_unique<RestaurantGetReservationJson>());// /restaurant/get_reservation_json
+    routes.push_back(std::make_unique<DeleteAccountPost>());// /post/management/delete_account
+    routes.push_back(std::make_unique<EditAccountPost>());// /post/management/edit_account
+    routes.push_back(std::make_unique<AccountListElements>());// /get/management/accountlist
+    routes.push_back(std::make_unique<MakeAccountPost>());// /post/management/make_account
     routes.push_back(std::make_unique<GuestOverviewPage>());// /guests/overview
     routes.push_back(std::make_unique<GuestTable>());// /guests/overview/elements/table
     routes.push_back(std::make_unique<GuestDetails>());// /guests/overview/elements/details
