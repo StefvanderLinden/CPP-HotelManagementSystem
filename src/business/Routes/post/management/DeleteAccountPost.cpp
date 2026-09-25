@@ -34,9 +34,11 @@ std::function<void(const httplib::Request &, httplib::Response &)> DeleteAccount
         // get id from json
         long id = json.at("id").get<long>();
 
+        auto name = JSONAuthorizationRepository{}.findById(id).user;
+
         JSONAuthorizationRepository{}.remove(id);
         
-        std::cout << "account deleted: " << id << std::endl;
+        authCheck.logAuthorization("deleted account: " + name);
 
         res.set_content("Account deleted", "text/plain");
     };

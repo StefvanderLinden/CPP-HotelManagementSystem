@@ -1,5 +1,6 @@
  #include "util/EnumToString.h"
  #include <unordered_map>
+ #include "model/AuthorizationEnums.h"
 
     std::string EnumToString::getIDTypeString(IDType idType) {
         static std::unordered_map<IDType, std::string> idTypeMap = 

@@ -26,3 +26,8 @@ target_include_directories(${CMAKE_PROJECT_NAME} PUBLIC
 if(WIN32)
     target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE ws2_32 wsock32)
 endif()
+
+# ignore time thread warnings (not that important)
+if(MSVC)
+    add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
+endif()

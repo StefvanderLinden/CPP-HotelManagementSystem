@@ -25,7 +25,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelDeleteRe
 
         // return an unauthorized message if the password doesn't match
         if (!authCheck.isAuthorized()) {
-            res.set_content("Unauthorized", "text/plain");
+            res.status = httplib::StatusCode::Unauthorized_401;
             return;
         }
 
@@ -33,5 +33,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelDeleteRe
         long bookingNumber = responseJSON.at("bookingNumber").get<long>();
 
         JSONHotelReservationRepository{}.remove(bookingNumber);
+
+        authCheck.logAuthorization("deleted hotel reservation: " + std::to_string(bookingNumber));
     };
 }

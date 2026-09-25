@@ -1,6 +1,7 @@
 #include "business/authorization/AuthorizationCheck.h"
 #include "data/JSONAuthorizationRepository.h"
-#include <iostream> // TODO: remove
+#include "data/JSONLogRepository.h"
+#include "util/TimeUtil.h"
 
 
 
@@ -34,9 +35,10 @@ bool AuthorizationCheck::isAuthorized()
     return false;
 }
 
-void AuthorizationCheck::logAuthorization(std::string message) {
-    // TODO: implement
-    std::cout << message << std::endl;
+void AuthorizationCheck::logAuthorization(std::string action) {
+    std::string message = "[" + TimeUtil::getCurrentTimeStamp() + "] " + 
+    getAuthorizationAccountName() + " has " + action;
+    JSONLogRepository{}.add(message);
 }
 
 std::string AuthorizationCheck::getAuthorizationAccountName()
