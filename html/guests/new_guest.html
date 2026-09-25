@@ -76,20 +76,12 @@
 
 <script>
     let currentMode = "CREATE";
-
     let selected_rows = new Set();
-
-    // url to save the guest to (will be changed on edit mode)
     let post_url = "/post/guests/new_guest";
+    let guestIdToAdd = -1; // Guest id that will be changed on edit mode
 
-    // booking number and guest id that will be changed and added on edit mode
-    let guestIdToAdd = -1;
-
-    // TODO: OVERWRITE NORMAL FORM POST AND DO IT WITH JSON
     document.getElementById("new_guest_form").addEventListener('submit', function (e) {
-        // Disable default behaviour of sending a multipartform
         e.preventDefault();
-
         saveGuest(e);
     })
 
@@ -151,15 +143,20 @@
         window.location.replace("/guests/overview");
     }
 
+    const inputFirstName = document.getElementById("inputFirstName")
+    const inputLastName = document.getElementById("inputLastName")
+    const inputEmail = document.getElementById("inputEmail")
+    const inputPhoneNumber = document.getElementById("inputPhoneNumber")
+    const inputAddress = document.getElementById("inputAddress")
     const submitButton = document.getElementById("submitButton");
     const invalidGuestInput = document.getElementById("InvalidGuestInput")
 
     function checkValidGuest() {
-        if ((document.getElementById("inputFirstName").value == "") ||
-            (document.getElementById("inputLastName").value == "") ||
-            (document.getElementById("inputEmail").value == "") ||
-            (document.getElementById("inputPhoneNumber").value == "") ||
-            (document.getElementById("inputAddress").value == ""))
+        if ((inputFirstName.value == "") ||
+            (inputLastName.value == "") ||
+            (inputEmail.value == "") ||
+            (inputPhoneNumber.value == "") ||
+            (inputAddress.value == ""))
         {
             invalidGuestInput.style.display = "block";
             submitButton.setAttribute("disabled", true);
@@ -172,11 +169,11 @@
         }
     }
 
-    document.getElementById("inputFirstName").addEventListener("change", checkValidGuest);
-    document.getElementById("inputLastName").addEventListener("change", checkValidGuest);
-    document.getElementById("inputEmail").addEventListener("change", checkValidGuest);
-    document.getElementById("inputPhoneNumber").addEventListener("change", checkValidGuest);
-    document.getElementById("inputAddress").addEventListener("change", checkValidGuest);
+    inputFirstName.addEventListener("change", checkValidGuest);
+    inputLastName.addEventListener("change", checkValidGuest);
+    inputEmail.addEventListener("change", checkValidGuest);
+    inputPhoneNumber.addEventListener("change", checkValidGuest);
+    inputAddress.addEventListener("change", checkValidGuest);
 
 </script>
 

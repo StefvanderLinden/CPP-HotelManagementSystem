@@ -60,14 +60,11 @@
     }
 
     function addEditBehaviour() {
-        // ADD LOGIC TO EDIT guest BUTTON
         document.getElementById("btnEditGuest").addEventListener("click", function (e) {
             e.preventDefault();
             const url = new URL("/guests/edit_guest", window.location.origin);
-            // Check if current URL has a guest ID parameter
             let guestID = parseInt(document.getElementById("guestID").innerText);
             url.searchParams.append("guestID", guestID);
-
             window.location.replace(url);
         })
     }

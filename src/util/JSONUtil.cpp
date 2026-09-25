@@ -49,3 +49,15 @@ json MolvenoUtil::restaurantReservationToJSON(const RestaurantReservation &reser
         {"comments", reservation.comments},
         {"tableList", reservation.tableList}};
 }
+
+json MolvenoUtil::guestToJSON(const Guest &guest) {
+    return json{
+        {"guestID", guest.id},
+        {"id_type", guest.idType},
+        {"first_name", guest.firstName},
+        {"last_name", guest.surname},
+        {"email", guest.mailAddress},
+        {"adress", guest.homeAddress},
+        {"phone_number", guest.phoneNum}
+    };
+}
