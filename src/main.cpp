@@ -26,6 +26,9 @@
 #include "business/routes/get/elements/restaurant/RestaurantOutsideReservationsDayTable.h"
 #include "business/routes/get/restaurant/RestaurantGetReservationJson.h"
 #include "business/routes/post/RestaurantDeleteReservationPost.h"
+#include "business/Routes/get/GuestOverviewPage.h"
+#include "business/Routes/get/elements/GuestTable.h"
+#include "business/Routes/get/elements/GuestDetails.h"
 #include "business/routes/get/HomePage.h"
 #include "business/routes/get/management/ManagementPage.h"
 #include "business/routes/get/management/AccountsElement.h"
@@ -73,6 +76,9 @@ int main() {
     routes.push_back(std::make_unique<EditAccountPost>());// /post/management/edit_account
     routes.push_back(std::make_unique<AccountListElements>());// /get/management/accountlist
     routes.push_back(std::make_unique<MakeAccountPost>());// /post/management/make_account
+    routes.push_back(std::make_unique<GuestOverviewPage>());// /guests/overview
+    routes.push_back(std::make_unique<GuestTable>());// /guests/overview/elements/table
+    routes.push_back(std::make_unique<GuestDetails>());// /guests/overview/elements/details
     routes.push_back(std::make_unique<HomePage>());// /home
     routes.push_back(std::make_unique<ImageLogo>());// //assets/logo
 
@@ -93,6 +99,7 @@ int main() {
         }
     }
 
+    std::cout<< "App running on http://localhost:8080/home";
     // open server on localhost:8080
     svr.listen("0.0.0.0", 8080);
 }
