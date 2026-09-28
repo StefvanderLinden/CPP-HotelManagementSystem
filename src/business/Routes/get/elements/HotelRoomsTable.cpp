@@ -69,7 +69,7 @@ std::string HotelRoomsTable::getTable(
       .withData(data)
       .withRowClick("selectRoom")
       .withSelectedRows(selectedRows)
-      .withColumnSorting({headers[0], headers[1], headers[2], headers[3]})
+      .withColumnSorting({headers[0], headers[2], headers[3]})
       .sortByColumn(sortColumn, ascending);
   return "<table class=\"table\">" + tableBuilder.build() + "</table>";
 }
