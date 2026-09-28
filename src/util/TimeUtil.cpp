@@ -9,3 +9,10 @@ std::string TimeUtil::getCurrentTimeStamp()
     std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M:%S", std::localtime(&now));
     return std::string(buf);
 }
+
+std::chrono::year_month_day TimeUtil::getCurrentDate()
+{
+    return std::chrono::year_month_day{
+        std::chrono::floor<std::chrono::days>(std::chrono::system_clock::now())
+    };
+}

@@ -181,6 +181,12 @@
         addDeleteBehaviour();
 
         loadTable();
+
+        let upcomingReservations = document.getElementById("upcoming-reservations").innerHTML;
+        if(upcomingReservations !== "geen"){
+            document.getElementById("btnDeleteGuest").disabled = true;
+        }
+
     }
 
 </script>
