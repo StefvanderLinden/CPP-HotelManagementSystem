@@ -2,6 +2,7 @@
 #include <fstream>
 #include "model/AuthorizationEnums.h"
 #include "util/JSONUtil.h"
+#include "util/CounterUtil.h"
 #include <set>
 
 JSONAuthorizationRepository::JSONAuthorizationRepository()
@@ -101,12 +102,7 @@ void JSONAuthorizationRepository::remove(long id) {
 }
 
 long JSONAuthorizationRepository::getNewId() {
-    auto accountData = MolvenoUtil::readJSONData(_FILEPATH);
+    std::string COUNTER_PATH = "../assets/counters/authorization_repository_counter.txt";
 
-    if (accountData.size() < 1) {
-        return 1;
-    }
-
-    auto lastAccount = accountData.at(accountData.size() - 1);
-    return (long)lastAccount.at("id") + 1;
+    return MolvenoUtil::getNewCounterValue(COUNTER_PATH);
 }

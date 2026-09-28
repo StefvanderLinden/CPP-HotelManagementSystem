@@ -46,9 +46,9 @@
                     <$table$>
                 </div>
 
-                <a href="<$makeReservationLink$>" class="btn btn-primary w-100 mt-3">
+                <!-- <a href="<$makeReservationLink$>" class="btn btn-primary w-100 mt-3">
                     Nieuwe Hotelkamer
-                </a>
+                </a> -->
 
             </div>
 
@@ -63,43 +63,43 @@
         window.location.replace("/hotel/rooms");
     }
 
-    function addEditBehaviour() {
-        // ADD LOGIC TO EDIT RESERVATION BUTTON
-        document.getElementById("btnEditRoom").addEventListener("click", function (e) {
-            e.preventDefault();
-            console.log("HI");
-            const url = new URL("/hotel/edit_room", window.location.origin);
-            // Check if current URL has a booking number parameter
-            let bookingNumber = parseInt(document.getElementById("roomNumber").innerText);
-            url.searchParams.append("roomNumber", bookingNumber);
+    // function addEditBehaviour() {
+    //     // ADD LOGIC TO EDIT RESERVATION BUTTON
+    //     document.getElementById("btnEditRoom").addEventListener("click", function (e) {
+    //         e.preventDefault();
+    //         console.log("HI");
+    //         const url = new URL("/hotel/edit_room", window.location.origin);
+    //         // Check if current URL has a booking number parameter
+    //         let bookingNumber = parseInt(document.getElementById("roomNumber").innerText);
+    //         url.searchParams.append("roomNumber", bookingNumber);
 
-            window.location.replace(url);
-        })
-    }
+    //         window.location.replace(url);
+    //     })
+    // }
 
-    function addDeleteBehaviour() {
-        document.getElementById("btnDeleteRoom").addEventListener("click", function (e) {
-            e.preventDefault();
-            console.log("HI");
-            if (!busy) {
-                if (confirm("Weet je zeker dat je deze hotelkamer wil verwijderen?")) {
-                    busy = true;
-                    let roomNumber = parseInt(document.getElementById("roomNumber").innerText);
+    // function addDeleteBehaviour() {
+    //     document.getElementById("btnDeleteRoom").addEventListener("click", function (e) {
+    //         e.preventDefault();
+    //         console.log("HI");
+    //         if (!busy) {
+    //             if (confirm("Weet je zeker dat je deze hotelkamer wil verwijderen?")) {
+    //                 busy = true;
+    //                 let roomNumber = parseInt(document.getElementById("roomNumber").innerText);
 
-                    // POST JSON TO SERVER
-                    const response = fetch("/post/hotel/delete_room", {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json; charset=utf8'
-                        },
-                        body: JSON.stringify(roomNumber)
-                    })
+    //                 // POST JSON TO SERVER
+    //                 const response = fetch("/post/hotel/delete_room", {
+    //                     method: 'POST',
+    //                     headers: {
+    //                         'Content-Type': 'application/json; charset=utf8'
+    //                     },
+    //                     body: JSON.stringify(roomNumber)
+    //                 })
 
-                    setTimeout(reload, 1000);
-                }
-            }
-        })
-    }
+    //                 setTimeout(reload, 1000);
+    //             }
+    //         }
+    //     })
+    // }
 
     //table loading/sorting/selection
 
@@ -172,8 +172,8 @@
         document.getElementById("room-details").innerHTML =
             await detailsResponse.text();
 
-        addEditBehaviour();
-        addDeleteBehaviour();
+        // addEditBehaviour();
+        // addDeleteBehaviour();
 
         loadTable();
     }
