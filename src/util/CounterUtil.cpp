@@ -1,6 +1,7 @@
 #include "util/CounterUtil.h"
 #include "util/FileUtil.h"
 #include <fstream>
+#include <string>
 
 long MolvenoUtil::getNewCounterValue(const std::string &counterPath) {
     if(!std::ifstream{counterPath}){
