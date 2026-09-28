@@ -2,6 +2,7 @@
 #include "model/RestaurantReservation.h"
 #include "util/FormatUtil.h"
 #include "util/JSONUtil.h"
+#include "util/CounterUtil.h"
 #include <iostream>
 #include <fstream>
 
@@ -115,12 +116,7 @@ void JSONRestaurantReservationRepository::remove(long id) {
 }
 
 long JSONRestaurantReservationRepository::getNewId() {
-    auto reservationData = MolvenoUtil::readJSONData(_FILEPATH);
+    std::string COUNTER_PATH = "../assets/counters/restaurant_reservation_repository_counter.txt";
 
-    if (reservationData.size() < 1) {
-        return 1;
-    }
-
-    auto lastReservation = reservationData.at(reservationData.size() - 1);
-    return (long)lastReservation.at("id") + 1;
+    return MolvenoUtil::getNewCounterValue(COUNTER_PATH);
 }
