@@ -80,3 +80,4 @@ assets/hotel_reservations_repository.json
 assets/authorization_repository.json
 assets/log.json
 assets/counters/
+assets/counters/hotel_reservation_repository_counter.txt
