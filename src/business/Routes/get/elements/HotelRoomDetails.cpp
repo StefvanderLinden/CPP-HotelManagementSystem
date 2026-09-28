@@ -38,6 +38,29 @@ std::string HotelRoomDetails::getDetails(int roomNumber) {
     replacements["hasMiniBar"] = selected.hasMiniBar ? "" : "<p>- Minibar</p>";
     replacements["hasSauna"] = selected.hasSauna ? "" : "<p>- Sauna</p>";
     replacements["hasChildBed"] = selected.hasChildBed ? "" : "<p>- Kinderbed</p>";
+    std::string bedTypesString;
+  int sing = 0;
+  int doub = 0;
+  int unkn = 0;
+  for (const auto &bedType : selected.bedList) {
+    if (bedType == BedType::SINGLE) {
+      sing++;
+    } else if (bedType == BedType::DOUBLE) {
+      doub++;
+    } else {
+      unkn++;
+    }
+  }
+  if (sing > 0) {
+    bedTypesString += "<p>- " + std::to_string(sing) + "x single</p>";
+  }
+  if (doub > 0) {
+    bedTypesString += "<p>- " + std::to_string(doub) + "x double</p>";
+  }
+  if (unkn > 0) {
+    bedTypesString += "<p>- " + std::to_string(unkn) + "x onbekend</p>";
+  }
+  replacements["bedTypes"] = bedTypesString;
     replacements["comments"] = selected.comments.empty() ? "<p>Geen opmerkingen</p>" : selected.comments;
   
   return pageBuilder.withTemplate("../html/hotel/HotelRoomDetails.html")
