@@ -35,7 +35,7 @@ HotelRoomsPage::getHandler() {
         </div>
     )";
     std::string tableHtml = table.getTable(
-        rooms, -1, "/hotel/rooms?roomNumber=", -1, false);
+        rooms, -1, "/hotel/rooms?roomNumber=", 0, true);
     htmlInserts["table"] = tableHtml;
     htmlInserts["navbar"] =
         MolvenoUtil::getStringFromFile("../html/navigationBar.html");
