@@ -38,7 +38,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> DeleteAccount
 
         JSONAuthorizationRepository{}.remove(id);
         
-        authCheck.logAuthorization("deleted account: " + name);
+        authCheck.logAuthorization("Account verwijderd: " + name + ", id = " + std::to_string(id));
 
         res.set_content("Account deleted", "text/plain");
     };

@@ -28,7 +28,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> NewGuestPost:
         Guest newGuest = GuestJson::JSONToGuest(guestJSON);
 
         JSONGuestRepository{}.save(newGuest);
-        authCheck.logAuthorization("created new guest: " + std::to_string(newGuest.id));
+        authCheck.logAuthorization("Nieuwe gast: " + newGuest.firstName + " " + newGuest.surname + ", id = " + std::to_string(newGuest.id));
         res.set_content("saved guest", "text/plain");
     };
 }

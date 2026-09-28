@@ -1,6 +1,7 @@
 #include "business/Routes/post/HotelEditReservationPost.h"
 #include "model/HotelReservationJson.h"
 #include "data/JSONHotelReservationRepository.h"
+#include "data/JSONGuestRepository.h"
 #include "business/authorization/AuthorizationCheck.h"
 #include "json.hpp"
 #include "business/hotel/HotelService.h"
@@ -53,6 +54,12 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelEditRese
         // update the hotel reservation
         JSONHotelReservationRepository{}.update(hotelReservation);
 
-        authCheck.logAuthorization("edited hotel reservation: " + std::to_string(hotelReservation.bookingNumber));
+        auto guestID = JSONHotelReservationRepository{}.findByBookingNumber(hotelReservation.bookingNumber).contactGuestID;
+
+        auto guest = JSONGuestRepository{}.findByGuestId(guestID);
+
+        auto guestName = guest.firstName + " " + guest.surname;
+
+        authCheck.logAuthorization("Hotel boeking bijgewerkt: " + guestName + ", nr = " + std::to_string(hotelReservation.bookingNumber));
     };
 }

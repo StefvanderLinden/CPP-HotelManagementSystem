@@ -2,6 +2,7 @@
 #include "model/HotelReservationJson.h"
 #include "data/JSONHotelReservationRepository.h"
 #include "business/authorization/AuthorizationCheck.h"
+#include "data/JSONGuestRepository.h"
 #include "json.hpp"
 #include "business/hotel/HotelService.h"
 
@@ -53,7 +54,11 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelMakeRese
         // TODO: save the hotel reservation
         JSONHotelReservationRepository{}.save(hotelReservation);
 
-        authCheck.logAuthorization("made hotel reservation: " + std::to_string(hotelReservation.bookingNumber));
+        auto guest = JSONGuestRepository{}.findByGuestId(hotelReservation.contactGuestID);
+
+        auto guestName = guest.firstName + " " + guest.surname;
+
+        authCheck.logAuthorization("Hotel boeking gemaakt: " + guestName + ", nr = " + std::to_string(hotelReservation.bookingNumber));
         res.set_content("saved hotelreservation", "text/plain");
     };
 }
