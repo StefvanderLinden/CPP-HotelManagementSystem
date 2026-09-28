@@ -58,7 +58,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelMakeRese
 
         auto guestName = guest.firstName + " " + guest.surname;
 
-        authCheck.logAuthorization("Hotel boeking gemaakt: " + guestName + ", nr = " + std::to_string(hotelReservation.bookingNumber));
+        authCheck.logAuthorization("hotel boeking gemaakt: " + guestName + ", nr = " + std::to_string(hotelReservation.bookingNumber));
         res.set_content("saved hotelreservation", "text/plain");
     };
 }

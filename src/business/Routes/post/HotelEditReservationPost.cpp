@@ -60,6 +60,6 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelEditRese
 
         auto guestName = guest.firstName + " " + guest.surname;
 
-        authCheck.logAuthorization("Hotel boeking bijgewerkt: " + guestName + ", nr = " + std::to_string(hotelReservation.bookingNumber));
+        authCheck.logAuthorization("hotel boeking bijgewerkt: " + guestName + ", nr = " + std::to_string(hotelReservation.bookingNumber));
     };
 }

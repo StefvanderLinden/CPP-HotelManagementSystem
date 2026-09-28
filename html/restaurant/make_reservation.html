@@ -368,7 +368,7 @@
                 })
 
                 if (await response.status == 401){//Unauthorized
-                    alert("Incorrect password!");
+                    alert("Ongeldig wachtwoord!");
                     return;
                 } else if(response.status == 409) {//Conflict
                     onTimeChange();

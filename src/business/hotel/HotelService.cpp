@@ -56,7 +56,7 @@ bool HotelService::isValidReservation(const HotelReservation &reservation, std::
     for (auto& blockedRoom : blockedRooms) {
         for(auto& reservationRooms : reservation.roomList){
             if(blockedRoom == reservationRooms){
-                invalidResOutputMessage = "invalid room(s) selected";
+                invalidResOutputMessage = "Dubbele kamer boeking: kamer nr. " + std::to_string(blockedRoom);
                 return false;
             }
         }

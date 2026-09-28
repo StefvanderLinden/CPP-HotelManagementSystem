@@ -50,7 +50,7 @@
             let responseText = await responseInside.text();
 
             if (responseText == "Unauthorized") {
-                alert("Incorrect password!");
+                alert("Ongeldig wachtwoord!");
                 return;
             } else {
                 const subpageHTML = responseText;

@@ -35,6 +35,6 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantDel
 
         JSONRestaurantReservationRepository{}.remove(bookingNumber);
 
-        authCheck.logAuthorization("Restaurant reservatie verwijderd: " + guestName + ", nr = " + std::to_string(bookingNumber));
+        authCheck.logAuthorization("restaurant reservatie verwijderd: " + guestName + ", nr = " + std::to_string(bookingNumber));
     };
 }

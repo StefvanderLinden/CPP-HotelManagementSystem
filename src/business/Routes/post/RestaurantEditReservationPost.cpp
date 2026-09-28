@@ -44,7 +44,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantEdi
 
         // validation
         std::string invalidResOutputMessage{};
-        if(!RestaurantService{}.isValidReservation(restaurantReservation, invalidResOutputMessage)){
+        if(!RestaurantService{}.isValidReservation(restaurantReservation, invalidResOutputMessage, restaurantReservation.id)){
             res.status = httplib::StatusCode::Conflict_409;
             res.set_content(invalidResOutputMessage, "text/plain");
             return;
