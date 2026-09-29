@@ -441,7 +441,18 @@
             // make it so the headers stay at the top
             document.getElementById("rooms_table").querySelector("thead").classList.add("sticky-top");
 
+            // reselect the previously selected rooms
+            let previousRows = selected_rows;
             selected_rows = new Set();
+            document.querySelectorAll('tr').forEach(row => {
+                if (Array.from(previousRows).includes(parseInt(row.cells[0].textContent))) {
+                    row.classList.add(table_selected);
+                    selected_rows.add(parseInt(row.cells[0].textContent));
+                    updateTotalRoomsSelected(1);
+                updateTotalPrice(room_price * room_capacity);
+                updateGuestCapacity(parseInt(row.cells[2].textContent));
+                }
+            });
 
             total_selected = 0;
             rooms_selected_div.innerHTML = "Aantal kamers: " + total_selected;
