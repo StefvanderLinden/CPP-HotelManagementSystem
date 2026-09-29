@@ -28,6 +28,6 @@ std::function<void(const httplib::Request &, httplib::Response &)> EditGuestPost
         Guest guest = GuestJson::JSONToGuest(guestJSON);
 
         JSONGuestRepository{}.update(guest);
-        authCheck.logAuthorization("updated guest: " + std::to_string(guest.id));
+        authCheck.logAuthorization("gast bijgewerkt : " + guest.firstName + " " + guest.surname + ", id = " + std::to_string(guest.id));
     };
 }

@@ -53,7 +53,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> MakeAccountPo
         // save the account
         JSONAuthorizationRepository{}.save(account);
 
-        authCheck.logAuthorization("made account: " + account.user);
+        authCheck.logAuthorization("account gemaakt: " + account.user + ", id = " + std::to_string(account.id));
 
         res.set_content("saved account", "text/plain");
     };

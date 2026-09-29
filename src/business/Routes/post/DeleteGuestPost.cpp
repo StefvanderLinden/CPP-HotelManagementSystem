@@ -25,7 +25,10 @@ std::function<void(const httplib::Request &, httplib::Response &)> DeleteGuestPo
         }
 
         long guestID = responseJSON.at("guestID").get<long>();
+
+        auto guestName = JSONGuestRepository{}.findByGuestId(guestID).firstName + " " + JSONGuestRepository{}.findByGuestId(guestID).surname;
+
         JSONGuestRepository{}.remove(guestID);
-        authCheck.logAuthorization("deleted guest: " + std::to_string(guestID));
+        authCheck.logAuthorization("gast verwijderd : " + guestName + ", id = " + std::to_string(guestID));
     };
 }

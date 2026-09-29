@@ -50,7 +50,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> EditAccountPo
         // update account
         JSONAuthorizationRepository{}.update(account);
 
-        authCheck.logAuthorization("updated account: " + account.user);
+        authCheck.logAuthorization("account bijgewerkt: " + account.user + ", id = " + std::to_string(account.id));
 
         res.set_content("Account updated", "text/plain");
     };

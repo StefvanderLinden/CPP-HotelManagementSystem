@@ -75,7 +75,7 @@ bool RestaurantService::isValidReservation(const RestaurantReservation &reservat
     for (auto& blockedTable : blockedTables) {
         for(auto& reservationTable : reservation.tableList){
             if(blockedTable == reservationTable){
-                invalidResOutputMessage = "invalid table(s) selected";
+                invalidResOutputMessage = "Dubbele tafel boeking: tafel nr. " + std::to_string(blockedTable);
                 return false;
             }
         }

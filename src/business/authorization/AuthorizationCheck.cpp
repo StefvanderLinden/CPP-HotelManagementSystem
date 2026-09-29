@@ -37,7 +37,7 @@ bool AuthorizationCheck::isAuthorized()
 
 void AuthorizationCheck::logAuthorization(std::string action) {
     std::string message = "[" + TimeUtil::getCurrentTimeStamp() + "] " + 
-    getAuthorizationAccountName() + " has " + action;
+    getAuthorizationAccountName() + " heeft " + action;
     JSONLogRepository{}.add(message);
 }
 

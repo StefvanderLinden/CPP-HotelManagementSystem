@@ -25,20 +25,14 @@
                                 <input class="form-check-input" type="checkbox" role="switch" id="modal-hotel-reservation-delete">
                                 <label class="form-check-label small">Hotel reserveringverwijderen</label>
                             </div>
-                            <div class="form-check form-switch mb-1">
+                            <div class="form-check form-switch mb-1" hidden>
                                 <input class="form-check-input" type="checkbox" role="switch" id="modal-hotel-rooms-edit">
                                 <label class="form-check-label small">Hotel kamers bewerken</label>
                             </div>
-                            <div class="form-check form-switch">
+                            <div class="form-check form-switch" hidden>
                                 <input class="form-check-input" type="checkbox" role="switch" id="modal-hotel-rooms-delete">
                                 <label class="form-check-label small">Hotel kamers verwijderen</label>
                             </div>
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" role="switch" id="modal-view-log">
-                                <label class="form-check-label small">Log inzien</label>
-                            </div>
-                        </div>
-                        <div class="col-3">
                             <div class="form-check form-switch mb-1">
                                 <input class="form-check-input" type="checkbox" role="switch" id="modal-restaurant-reservation-edit">
                                 <label class="form-check-label small">restaurant reservering bewerken</label>
@@ -46,6 +40,8 @@
                             <div class="form-check form-switch mb-1">
                                 <input class="form-check-input" type="checkbox" role="switch" id="modal-restaurant-reservation-delete">
                                 <label class="form-check-label small">restaurant reservering verwijderen</label></div>
+                        </div>
+                        <div class="col-3">
                             <div class="form-check form-switch mb-1">
                                 <input class="form-check-input" type="checkbox" role="switch" id="modal-restaurant-guests-edit">
                                 <label class="form-check-label small">Gasten bewerken</label>
@@ -53,6 +49,10 @@
                             <div class="form-check form-switch mb-1">
                                 <input class="form-check-input" type="checkbox" role="switch" id="modal-restaurant-guests-delete">
                                 <label class="form-check-label small">Gasten verwijderen</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modal-view-log">
+                                <label class="form-check-label small">Log inzien</label>
                             </div>
                             <div class="form-check form-switch">
                                 <input class="form-check-input" type="checkbox" role="switch" id="modal-edit-password">
@@ -250,7 +250,7 @@
         })
 
         if (await response.text() == "Unauthorized") {
-            alert("Incorrect password!");
+            alert("Ongeldig wachtwoord!");
             return;
         } else {
             reloadAccountList();

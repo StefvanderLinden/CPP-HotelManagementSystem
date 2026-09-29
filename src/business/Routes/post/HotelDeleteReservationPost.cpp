@@ -2,6 +2,7 @@
 #include "model/HotelReservationJson.h"
 #include "data/JSONHotelReservationRepository.h"
 #include "business/authorization/AuthorizationCheck.h"
+#include "data/JSONGuestRepository.h"
 #include "json.hpp"
 
 RouteType HotelDeleteReservationPost::getRouteType() {
@@ -32,8 +33,14 @@ std::function<void(const httplib::Request &, httplib::Response &)> HotelDeleteRe
         // get the booking number from the response json
         long bookingNumber = responseJSON.at("bookingNumber").get<long>();
 
+        auto guestID = JSONHotelReservationRepository{}.findByBookingNumber(bookingNumber).contactGuestID;
+
+        auto guest = JSONGuestRepository{}.findByGuestId(guestID);
+
+        auto guestName = guest.firstName + " " + guest.surname;
+
         JSONHotelReservationRepository{}.remove(bookingNumber);
 
-        authCheck.logAuthorization("deleted hotel reservation: " + std::to_string(bookingNumber));
+        authCheck.logAuthorization("hotel boeking verwijderd: " + guestName + ", nr = " + std::to_string(bookingNumber));
     };
 }

@@ -44,7 +44,7 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantEdi
 
         // validation
         std::string invalidResOutputMessage{};
-        if(!RestaurantService{}.isValidReservation(restaurantReservation, invalidResOutputMessage)){
+        if(!RestaurantService{}.isValidReservation(restaurantReservation, invalidResOutputMessage, restaurantReservation.id)){
             res.status = httplib::StatusCode::Conflict_409;
             res.set_content(invalidResOutputMessage, "text/plain");
             return;
@@ -53,6 +53,6 @@ std::function<void(const httplib::Request &, httplib::Response &)> RestaurantEdi
         // update the restaurant reservation
         JSONRestaurantReservationRepository{}.update(restaurantReservation);
 
-        authCheck.logAuthorization("edited restaurant reservation: " + std::to_string(restaurantReservation.id));
+        authCheck.logAuthorization("restaurant reservatie bijgewerkt: " + restaurantReservation.name + ", nr = " + std::to_string(restaurantReservation.id));
     };
 }

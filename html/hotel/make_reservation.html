@@ -3,7 +3,7 @@
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Make Reservation</title>
+    <title>Boek Hotelkamer</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
@@ -104,7 +104,7 @@
 
                 <div class="text-center row pt-5"> <!-- ROOMS TABLE HEADER ROW -->
                     <p class="col"></p>
-                    <h3 class="col">HotelKamers</h3>
+                    <h3 class="col">Hotelkamers</h3>
                     <h5 class="col pt-2" id="guest_capacity">Geboekte ruimte/Gasten: 0/0</h3>
                         <div class="row" style="display: none;" id="invalidRoomText">
                         <p class="text-danger">Onvoldoende kamers geselecteerd voor aantal gasten</p>
@@ -382,13 +382,11 @@
         })
 
         if (await response.status == 401){//Unauthorized
-            alert("Incorrect password!");
+            alert("Ongeldig wachtwoord!");
             return;
         } else if(response.status == 409) {//Conflict
             const message = await response.text();
-            if(message == "invalid rooms selected"){
-                onDateChange();
-            }
+            onDateChange();
             alert(message);
             return;
         } else {
@@ -443,7 +441,18 @@
             // make it so the headers stay at the top
             document.getElementById("rooms_table").querySelector("thead").classList.add("sticky-top");
 
+            // reselect the previously selected rooms
+            let previousRows = selected_rows;
             selected_rows = new Set();
+            document.querySelectorAll('tr').forEach(row => {
+                if (Array.from(previousRows).includes(parseInt(row.cells[0].textContent))) {
+                    row.classList.add(table_selected);
+                    selected_rows.add(parseInt(row.cells[0].textContent));
+                    updateTotalRoomsSelected(1);
+                updateTotalPrice(room_price * room_capacity);
+                updateGuestCapacity(parseInt(row.cells[2].textContent));
+                }
+            });
 
             total_selected = 0;
             rooms_selected_div.innerHTML = "Aantal kamers: " + total_selected;
