@@ -6,7 +6,7 @@ In our Software Engineering course we had a few simulated client cases.
 This case was for a client that had a Hotel with Restaurant and wanted to move from an old paper system to a digital one to prevent mistakes such as double bookings
 
 ## Tech Stack
-This project was made with C++ for the backend server with [CMake](https://cmake.org/) as it's build system and HTML/JavaScript for the web frontend it also uses the [BootStrap](https://getbootstrap.com/) web framework for its UI
+This project was made with C++ for the backend server with [CMake](https://cmake.org/) as it's build system and HTML/JavaScript for the web frontend, it also uses the [BootStrap](https://getbootstrap.com/) web framework for its UI
 Used C++ Libraries: 
 1. [httplib](https://github.com/yhirose/cpp-httplib) for the web server
 2. [nlohmann json](https://github.com/nlohmann/json) for JSON serialization and deserialization
