@@ -6,14 +6,14 @@ In our Software Engineering course we had a few simulated client cases.
 This case was for a client that had a Hotel with Restaurant and wanted to move from an old paper system to a digital one to prevent mistakes such as double bookings
 
 ## Tech Stack
-This project was made with C++ for the backend server with [CMake](https://cmake.org/)) as it's build system and HTML/JavaScript for the web frontend it also uses the [BootStrap](https://getbootstrap.com/) web framework for its UI
+This project was made with C++ for the backend server with [CMake](https://cmake.org/) as it's build system and HTML/JavaScript for the web frontend it also uses the [BootStrap](https://getbootstrap.com/) web framework for its UI
 Used C++ Libraries: 
 1. [httplib](https://github.com/yhirose/cpp-httplib) for the web server
 2. [nlohmann json](https://github.com/nlohmann/json) for JSON serialization and deserialization
 3. [inja](https://github.com/pantor/inja) for HTML Templates
 
 ## Architecture
-The system needed to be able to have multiple users working on it so we chose was to make a web application because it is relatively easy to install and access compared to standalone applications install on one pc / server and acces it on any device through a web browser with an URL).
+The system needed to be able to have multiple users working on it so we chose was to make a web application because it is relatively easy to install and access compared to standalone applications, install on one pc / server and access it on any device through a web browser with an URL.
 That also forced us to store our data on a central device/server so we could have multiple users working with the same data and resolve race conditions without much complexity
 
 We used httplib for the HTTP server because it was easy to setup and required little boilerplate which was important for us at the time since our team had varied experience with HTTP.
@@ -21,7 +21,7 @@ Looking back we could have better went for a different framework like [crow](htt
 
 
 ## How to Install
-1. prerequisites: CMake
+1. prerequisites: CMake, Windows(We haven't tested on mac/linux)
 2. clone the repository with git
 4. build the executable: 
    ```
