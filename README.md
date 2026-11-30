@@ -18,7 +18,7 @@ The system needed to be able to have multiple users working on it so we chose to
 That also forced us to store our data on a central device/server so we could have multiple users working with the same data and resolve race conditions without much complexity
 
 We used httplib for the HTTP server because it was easy to setup and required little boilerplate which was important for us at the time since our team had varied experience with HTTP.
-Looking back we could have better went for a different framework like [crow](https://github.com/crowcpp/crow) or [drogon](https://github.com/drogonframework/drogon) because they already have JSON, Routing and Templating Support built in whereas [httplib](https://github.com/yhirose/cpp-httplib) did not
+Looking back we could have better went for a different framework like [crow](https://github.com/crowcpp/crow) or [drogon](https://github.com/drogonframework/drogon) because they already have JSON, Routing and Templating Support built in whereas we had to find solutions for that ourselves since [httplib](https://github.com/yhirose/cpp-httplib) did not
 
 
 ## How to Install
