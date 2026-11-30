@@ -14,7 +14,7 @@ Used C++ Libraries:
 3. [inja](https://github.com/pantor/inja) for HTML Templates
 
 ## Architecture
-The system needed to be able to have multiple users working on it so we chose was to make a web application because it is relatively easy to install and access compared to standalone applications, install on one pc / server and access it on any device through a web browser with an URL.
+The system needed to be able to have multiple users working on it so we chose to make a web application because it is relatively easy to install and access compared to standalone applications, install on one pc / server and access it on any device through a web browser with an URL.
 That also forced us to store our data on a central device/server so we could have multiple users working with the same data and resolve race conditions without much complexity
 
 We used httplib for the HTTP server because it was easy to setup and required little boilerplate which was important for us at the time since our team had varied experience with HTTP.
